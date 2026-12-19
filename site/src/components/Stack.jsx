@@ -68,6 +68,27 @@ const PARTNER_ITEMS = [
     disclosure: 'Paid partner link',
     href: '',
   },
+  {
+    number: '07',
+    eyebrow: 'Disguised Alpha',
+    title: '10% off your first order.',
+    body: 'Use code MOGLIFE at checkout for 10% off your first Disguised Alpha order.',
+    note: 'Verify each product’s status, intended use, quality information, and legality before purchasing. This is not medical advice; discuss health and treatment decisions with a qualified healthcare provider.',
+    action: 'Shop Disguised Alpha',
+    disclosure: 'Discount code',
+    href: 'https://disguisedalpha.com/',
+    code: 'MOGLIFE',
+  },
+  {
+    number: '08',
+    eyebrow: 'Versa Gripps',
+    title: 'Stop losing the set to your grip.',
+    body: 'All-in-one lifting grips that replace straps, hooks, and gloves. Your grip stays locked in so your back and target muscles do the work. Quick to set and release. Sized by wrist measurement.',
+    note: 'Measure your wrist and pick the right size. A discount code is coming soon.',
+    action: 'Shop Versa Gripps',
+    disclosure: 'Partner link',
+    href: 'https://www.versagripps.com/',
+  },
 ];
 
 function PromoCode({ code }) {

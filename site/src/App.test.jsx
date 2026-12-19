@@ -188,6 +188,57 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
   });
 
+  it('renders Disguised Alpha and Versa Gripps partner cards on The Stack', () => {
+    window.history.pushState({}, '', '/the-stack');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /disguised alpha/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /10% off your first order/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /use code moglife at checkout for 10% off your first disguised alpha order/i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /verify each product’s status, intended use, quality information, and legality before purchasing\. this is not medical advice/i
+      )
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('MOGLIFE')).toHaveLength(2);
+    expect(
+      screen.getByRole('link', { name: /shop disguised alpha/i })
+    ).toHaveAttribute('href', 'https://disguisedalpha.com/');
+    expect(screen.queryByText(/xmas/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/glps?/i)).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /versa gripps/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /stop losing the set to your grip/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /all-in-one lifting grips that replace straps, hooks, and gloves/i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/a discount code is coming soon/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop versa gripps/i })
+    ).toHaveAttribute('href', 'https://www.versagripps.com/');
+    expect(screen.queryByText(/versa gripps code/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/link coming soon/i)).toHaveLength(1);
+  });
+
   it('organizes the complete Amazon edit on The Stack', async () => {
     const user = userEvent.setup();
     const products = AMAZON_CATEGORIES.flatMap((category) => category.products);
