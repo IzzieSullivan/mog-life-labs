@@ -87,6 +87,15 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Planet Fitness').should('be.visible');
       cy.contains('h2', 'Tesla').should('be.visible');
       cy.contains('h2', 'REP Fitness').should('be.visible');
+      cy.contains('h2', 'Disguised Alpha').should('be.visible');
+      cy.contains('h3', '10% off your first order.').should('be.visible');
+      cy.contains(
+        'Use code MOGLIFE at checkout for 10% off your first Disguised Alpha order.'
+      ).should('be.visible');
+      cy.contains('h2', 'Versa Grips').should('be.visible');
+      cy.contains(
+        'The Versa Grips partner link and discount code are coming soon.'
+      ).should('be.visible');
       cy.contains('button', 'Copy code').should('be.visible');
       cy.contains('As an Amazon Associate').should('be.visible');
       cy.contains('h3', 'Brian’s shortlist.').should('be.visible');

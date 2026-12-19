@@ -68,6 +68,27 @@ const PARTNER_ITEMS = [
     disclosure: 'Paid partner link',
     href: '',
   },
+  {
+    number: '07',
+    eyebrow: 'Disguised Alpha',
+    title: '10% off your first order.',
+    body: 'Use code MOGLIFE at checkout for 10% off your first Disguised Alpha order.',
+    note: 'Verify each product’s status, intended use, quality information, and legality before purchasing. This is not medical advice; discuss health and treatment decisions with a qualified healthcare provider.',
+    action: 'Shop Disguised Alpha',
+    disclosure: 'Discount code',
+    href: '',
+    code: 'MOGLIFE',
+  },
+  {
+    number: '08',
+    eyebrow: 'Versa Grips',
+    title: 'Partner link and code coming soon.',
+    body: 'The Versa Grips partner link and discount code are coming soon.',
+    note: 'Check the fit and how they feel on the bar before you buy a pair.',
+    action: 'Shop Versa Grips',
+    disclosure: 'Partner link',
+    href: '',
+  },
 ];
 
 function PromoCode({ code }) {

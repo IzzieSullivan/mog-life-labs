@@ -188,6 +188,54 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
   });
 
+  it('renders Disguised Alpha and Versa Grips partner cards on The Stack', () => {
+    window.history.pushState({}, '', '/the-stack');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /disguised alpha/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /10% off your first order/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /use code moglife at checkout for 10% off your first disguised alpha order/i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /verify each product’s status, intended use, quality information, and legality before purchasing\. this is not medical advice/i
+      )
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('MOGLIFE')).toHaveLength(2);
+    expect(
+      screen.queryByRole('link', { name: /shop disguised alpha/i })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/xmas/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/glps?/i)).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /versa grips/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /partner link and code coming soon/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /the versa grips partner link and discount code are coming soon/i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /shop versa grips/i })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/versa gripps/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/link coming soon/i)).toHaveLength(3);
+  });
+
   it('organizes the complete Amazon edit on The Stack', async () => {
     const user = userEvent.setup();
     const products = AMAZON_CATEGORIES.flatMap((category) => category.products);
