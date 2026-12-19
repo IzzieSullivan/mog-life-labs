@@ -92,10 +92,22 @@ describe('responsive landing page', () => {
       cy.contains(
         'Use code MOGLIFE at checkout for 10% off your first Disguised Alpha order.'
       ).should('be.visible');
-      cy.contains('h2', 'Versa Grips').should('be.visible');
+      cy.contains('a', 'Shop Disguised Alpha').should(
+        'have.attr',
+        'href',
+        'https://disguisedalpha.com/'
+      );
+      cy.contains('h2', 'Versa Gripps').should('be.visible');
+      cy.contains('h3', 'Stop losing the set to your grip.').should('be.visible');
       cy.contains(
-        'The Versa Grips partner link and discount code are coming soon.'
+        'All-in-one lifting grips that replace straps, hooks, and gloves.'
       ).should('be.visible');
+      cy.contains('A discount code is coming soon.').should('be.visible');
+      cy.contains('a', 'Shop Versa Gripps').should(
+        'have.attr',
+        'href',
+        'https://www.versagripps.com/'
+      );
       cy.contains('button', 'Copy code').should('be.visible');
       cy.contains('As an Amazon Associate').should('be.visible');
       cy.contains('h3', 'Brian’s shortlist.').should('be.visible');

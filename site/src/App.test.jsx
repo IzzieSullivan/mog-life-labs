@@ -188,7 +188,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
   });
 
-  it('renders Disguised Alpha and Versa Grips partner cards on The Stack', () => {
+  it('renders Disguised Alpha and Versa Gripps partner cards on The Stack', () => {
     window.history.pushState({}, '', '/the-stack');
     render(<App />);
 
@@ -210,30 +210,33 @@ describe('MOG LIFE LABS app', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText('MOGLIFE')).toHaveLength(2);
     expect(
-      screen.queryByRole('link', { name: /shop disguised alpha/i })
-    ).not.toBeInTheDocument();
+      screen.getByRole('link', { name: /shop disguised alpha/i })
+    ).toHaveAttribute('href', 'https://disguisedalpha.com/');
     expect(screen.queryByText(/xmas/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/glps?/i)).not.toBeInTheDocument();
 
     expect(
-      screen.getByRole('heading', { level: 2, name: /versa grips/i })
+      screen.getByRole('heading', { level: 2, name: /versa gripps/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /partner link and code coming soon/i,
+        name: /stop losing the set to your grip/i,
       })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /the versa grips partner link and discount code are coming soon/i
+        /all-in-one lifting grips that replace straps, hooks, and gloves/i
       )
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole('link', { name: /shop versa grips/i })
-    ).not.toBeInTheDocument();
-    expect(screen.queryByText(/versa gripps/i)).not.toBeInTheDocument();
-    expect(screen.getAllByText(/link coming soon/i)).toHaveLength(3);
+      screen.getByText(/a discount code is coming soon/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop versa gripps/i })
+    ).toHaveAttribute('href', 'https://www.versagripps.com/');
+    expect(screen.queryByText(/versa gripps code/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/link coming soon/i)).toHaveLength(1);
   });
 
   it('organizes the complete Amazon edit on The Stack', async () => {
