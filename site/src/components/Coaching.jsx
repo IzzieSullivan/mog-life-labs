@@ -185,14 +185,17 @@ export default function Coaching({ source = 'coaching-page' }) {
         </div>
       </section>
 
-      <section className="band--paper coaching-pillars" aria-label="Coaching pillars">
-        <div className="shell pillar-row">
-        {PILLARS.map((pillar) => (
-          <article className="coaching-pillar" key={pillar.title}>
-            <h2>{pillar.title}</h2>
-            <p>{pillar.body}</p>
-          </article>
-        ))}
+      <section className="band--white coaching-pillars" aria-label="Coaching pillars">
+        <div className="shell">
+          <div className="pillar-grid">
+            {PILLARS.map((pillar) => (
+              <article className="coaching-pillar" key={pillar.title}>
+                <p className="pillar-grid__num">{pillar.number} / {pillar.title}</p>
+                <h2>{pillar.title}</h2>
+                <p>{pillar.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -249,7 +252,7 @@ export default function Coaching({ source = 'coaching-page' }) {
         </div>
       </section>
 
-      <section className="band--paper coaching-process">
+      <section className="band--raised coaching-process">
         <div className="shell">
         <div className="coaching-section-heading">
           <p className="kicker">How it works</p>
@@ -309,7 +312,7 @@ export default function Coaching({ source = 'coaching-page' }) {
         </section>
       </div>
 
-      <section className="band--paper coaching-expectation">
+      <section className="band--raised coaching-expectation">
         <div className="shell">
         <div>
           <p className="kicker">Your side of the deal</p>
@@ -325,16 +328,16 @@ export default function Coaching({ source = 'coaching-page' }) {
       </section>
 
       <div id="coaching-apply">
-        <Apply source={source} landingPage="/coaching" />
+        <Apply source={source} landingPage="/coaching" band="white" />
       </div>
 
-      <section className="band--paper">
-        <div className="shell closing-split">
+      <section className="band--orange close-band">
+        <div className="shell close-band__grid">
           <div>
             <h2>Not ready for coaching? Start with the manual.</h2>
             <p>The Mog Life Manual is the practical reference I originally wrote for clients.</p>
           </div>
-          <a className="btn btn--dark" href="/manual">
+          <a className="btn btn--ink" href="/manual">
             Get the free manual
           </a>
         </div>

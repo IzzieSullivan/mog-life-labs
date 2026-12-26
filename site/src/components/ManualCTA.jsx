@@ -125,7 +125,7 @@ export default function ManualCTA() {
         />
         I&apos;d also like to receive future Mog Life tips and updates by email.
       </label>
-      {isPreview ? (
+      {isPreview && status !== 'preview' ? (
         <p className="manual-form__banner">
           Design preview only. No information is collected.
         </p>

@@ -23,7 +23,7 @@ describe('MOG LIFE LABS app', () => {
       /build a great physique/i
     );
     expect(
-      screen.getByRole('link', { name: /get the free manual/i })
+      screen.getAllByRole('link', { name: /get the free manual/i })[0]
     ).toHaveAttribute('href', '/manual');
     expect(
       screen.getAllByRole('link', { name: /explore coaching/i })[0]

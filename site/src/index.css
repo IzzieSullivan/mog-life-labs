@@ -24,6 +24,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/dm-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-bg: var(--ml-ink);
   --color-bg-soft: var(--ml-dark-surface);
@@ -43,7 +51,7 @@
   --font-display: var(--ml-font-display);
   --font-body: var(--ml-font-body);
   --font-condensed: var(--ml-font-display);
-  --font-mono: var(--ml-font-body);
+  --font-mono: var(--ml-font-data);
 }
 
 * {
@@ -94,6 +102,7 @@ button {
 }
 
 .band--dark :where(a, button, input, textarea, select, summary):focus-visible,
+.band--raised :where(a, button, input, textarea, select, summary):focus-visible,
 .site-header :where(a, button):focus-visible,
 .site-footer :where(a, button):focus-visible {
   outline-color: var(--ml-focus-dark);

@@ -12,6 +12,7 @@ export default function Apply({
   source = 'website',
   landingPage = window.location.pathname,
   compact = false,
+  band = 'paper',
 }) {
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [contactMethod, setContactMethod] = useState('email');
@@ -59,7 +60,7 @@ export default function Apply({
   return (
     <section
       id="apply"
-      className={`band--paper apply${compact ? ' apply--compact' : ''}`}
+      className={`band--${band} apply${compact ? ' apply--compact' : ''}`}
     >
       <div className="shell apply__grid">
       <div>

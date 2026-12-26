@@ -173,7 +173,7 @@ export default function Stack() {
         </div>
       </section>
 
-      <section className="band--paper amazon" aria-labelledby="amazon-title">
+      <section className="band--white amazon" aria-labelledby="amazon-title">
         <div className="shell">
           <div className="amazon__header">
             <div className="amazon__eyebrow">THE MOG LIFE AMAZON EDIT · {AMAZON_PRODUCT_COUNT} PICKS</div>
@@ -269,7 +269,7 @@ export default function Stack() {
         </div>
         </section>
 
-      <section className="band--paper stack-close">
+      <section className="band--orange close-band stack-close">
         <div className="shell">
         <h2>Use your judgment.</h2>
         <p>

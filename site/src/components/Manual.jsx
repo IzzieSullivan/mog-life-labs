@@ -60,23 +60,25 @@ export default function Manual() {
       <section className="band--dark manual-hero">
         <div className="shell manual-hero__grid">
           <div className="manual-hero__visual">
-            <img
-              className="manual-hero__cover"
-              src="/manual-preview/manual-cover.jpg"
-              alt="Cover of The Mog Life Manual by Brian Sullivan"
-              width="749"
-              height="983"
-            />
-            <img
-              className="manual-hero__page"
-              src="/manual-preview/kitchen-scale.jpg"
-              alt="Sample interior page from The Mog Life Manual on using a kitchen scale"
-              width="749"
-              height="983"
-            />
+            <div className="book-stage book-stage--manual">
+              <img
+                className="manual-hero__page"
+                src="/manual-preview/kitchen-scale.jpg"
+                alt="Sample interior page from The Mog Life Manual on using a kitchen scale"
+                width="749"
+                height="983"
+              />
+              <img
+                className="manual-hero__cover"
+                src="/manual-preview/manual-cover.jpg"
+                alt="Cover of The Mog Life Manual by Brian Sullivan"
+                width="749"
+                height="983"
+              />
+            </div>
             <p className="home-hero__edition">
               Free launch edition
-              <span>Digital manual / 122 pages</span>
+              <span>Digital manual · 122 pages</span>
             </p>
           </div>
           <div className="manual-hero__copy">
@@ -101,29 +103,41 @@ export default function Manual() {
 
       <section className="band--paper">
         <div className="shell">
+          <p className="kicker">Real pages from the manual</p>
           <div className="section-intro">
-            <div>
-              <p className="kicker">Real pages from the manual</p>
-              <h2>Not another five-page ebook.</h2>
-            </div>
+            <h2>Not another five-page ebook.</h2>
             <p>
               Dip into whatever interests you. Keep it as a reference. You
               don&apos;t need to read it cover to cover.
             </p>
           </div>
           <ManualPreviewGrid items={MANUAL_LANDING_PREVIEWS} showCaptions={false} />
+        </div>
+      </section>
+
+      <section className="band--white">
+        <div className="shell">
+          <p className="kicker">What&apos;s inside</p>
+          <h2>Questions</h2>
           <ul className="topic-list">
             {TOPICS.map((topic) => (
               <li key={topic}>{topic}</li>
             ))}
           </ul>
+          <div className="faq">
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="band--paper">
-        <div className="shell closing-split">
+      <section className="band--orange close-band">
+        <div className="shell close-band__grid">
           <div>
-            <p className="kicker">The missing pieces</p>
             <h2>Already have a plan? Good.</h2>
             <p>
               This manual isn&apos;t a personalized protocol. It&apos;s the
@@ -132,21 +146,9 @@ export default function Manual() {
               for.
             </p>
           </div>
-          <a className="btn btn--dark" href="/coaching">
+          <a className="btn btn--ink" href="/coaching">
             Explore coaching
           </a>
-        </div>
-      </section>
-
-      <section className="band--paper">
-        <div className="shell faq">
-          <h2>Questions</h2>
-          {faqs.map((item) => (
-            <details key={item.q}>
-              <summary>{item.q}</summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
         </div>
       </section>
     </>
