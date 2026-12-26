@@ -36,8 +36,9 @@ If `ALLOWED_ORIGINS` is empty, the handler allows:
 
 - `https://moglifelabs.com`
 - `https://www.moglifelabs.com`
-- the current `VERCEL_URL`
-- localhost origins outside production
+- `https://${VERCEL_URL}` and `https://${VERCEL_BRANCH_URL}` when those env vars are set
+- outside production, `http://localhost:*` and `http://127.0.0.1:*`
+- outside production, same-origin Vercel preview requests whose `Origin` matches `https://${Host}` or `https://${X-Forwarded-Host}` and whose hostname ends with `.vercel.app`
 
 Any other Origin receives `403`.
 

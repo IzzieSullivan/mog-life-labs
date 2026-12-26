@@ -36,6 +36,11 @@ function getClientIp(req) {
   return req.socket?.remoteAddress || req.connection?.remoteAddress || 'unknown';
 }
 
+function vercelHttpsOrigin(value) {
+  if (!value) return '';
+  return value.startsWith('http') ? value : `https://${value}`;
+}
+
 function allowedOrigins(env) {
   const configured = readEnv(env, 'ALLOWED_ORIGINS');
   if (configured) {
@@ -46,23 +51,54 @@ function allowedOrigins(env) {
     'https://moglifelabs.com',
     'https://www.moglifelabs.com',
   ];
-  const vercelUrl = readEnv(env, 'VERCEL_URL');
-  if (vercelUrl) {
-    origins.push(vercelUrl.startsWith('http') ? vercelUrl : `https://${vercelUrl}`);
-  }
-
-  const nodeEnv = readEnv(env, 'NODE_ENV') || process.env.NODE_ENV || '';
-  const vercelEnv = readEnv(env, 'VERCEL_ENV');
-  if (nodeEnv !== 'production' && vercelEnv !== 'production') {
-    origins.push('http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173');
-  }
+  const vercelUrl = vercelHttpsOrigin(readEnv(env, 'VERCEL_URL'));
+  const vercelBranchUrl = vercelHttpsOrigin(readEnv(env, 'VERCEL_BRANCH_URL'));
+  if (vercelUrl) origins.push(vercelUrl);
+  if (vercelBranchUrl) origins.push(vercelBranchUrl);
 
   return origins;
 }
 
-function originAllowed(origin, env) {
+function requestHosts(req) {
+  return [getHeader(req, 'host'), getHeader(req, 'x-forwarded-host')]
+    .flatMap((value) => value.split(','))
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function isLocalDevOrigin(origin) {
+  try {
+    const url = new URL(origin);
+    return (
+      url.protocol === 'http:' &&
+      (url.hostname === 'localhost' || url.hostname === '127.0.0.1')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isPreviewSameOrigin(origin, req) {
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== 'https:' || !url.hostname.endsWith('.vercel.app')) {
+      return false;
+    }
+    return requestHosts(req).some((host) => origin === `https://${host}`);
+  } catch {
+    return false;
+  }
+}
+
+function originAllowed(origin, env, req) {
   if (!origin) return false;
-  return allowedOrigins(env).includes(origin);
+  if (allowedOrigins(env).includes(origin)) return true;
+  if (readEnv(env, 'ALLOWED_ORIGINS')) return false;
+
+  const vercelEnv = readEnv(env, 'VERCEL_ENV');
+  if (vercelEnv === 'production') return false;
+  if (isLocalDevOrigin(origin)) return true;
+  return isPreviewSameOrigin(origin, req);
 }
 
 async function readBody(req) {
@@ -158,7 +194,7 @@ export default async function handler(req, res, options = {}) {
   }
 
   const origin = getHeader(req, 'origin');
-  if (!originAllowed(origin, env)) {
+  if (!originAllowed(origin, env, req)) {
     return json(res, 403, { ok: false, error: 'Origin is not allowed.' });
   }
 

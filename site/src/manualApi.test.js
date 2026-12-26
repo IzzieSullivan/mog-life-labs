@@ -124,6 +124,35 @@ describe('POST /api/manual-download', () => {
     expect(res.statusCode).toBe(403);
   });
 
+  it('allows a Vercel preview branch alias that matches the request host', async () => {
+    const previewHost =
+      'mog-life-labs-git-cursor-mog-life-rebrand-8a18.vercel.app';
+    const env = {
+      ...TEST_ENV,
+      VERCEL_ENV: 'preview',
+      VERCEL_URL: 'mog-life-labs-abc123.vercel.app',
+    };
+
+    const allowed = await invoke(
+      createReq({
+        origin: `https://${previewHost}`,
+        headers: { host: previewHost },
+      }),
+      env
+    );
+    expect(allowed.statusCode).toBe(200);
+
+    const rejected = await invoke(
+      createReq({
+        origin: 'https://evil.example',
+        headers: { host: previewHost },
+      }),
+      env
+    );
+    expect(rejected.statusCode).toBe(403);
+    expect(rejected.body.error).toMatch(/origin/i);
+  });
+
   it('rejects honeypot submissions without minting a link', async () => {
     const res = await invoke(
       createReq({
