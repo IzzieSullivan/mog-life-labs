@@ -1,3 +1,4 @@
+import dnsPromises from 'node:dns/promises';
 import { subscribeManualLead } from './_lib/kit.js';
 import {
   createManualDownloadLink,
@@ -8,6 +9,9 @@ const MAX_BODY_BYTES = 4096;
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DNS_TIMEOUT_MS = 1500;
+const MAIL_DOMAIN_ERROR = "That email domain can't receive mail. Check for a typo.";
+const DEFINITIVE_DNS_MISSES = new Set(['ENOTFOUND', 'ENODATA']);
 
 const hits = new Map();
 
@@ -147,6 +151,85 @@ export function resetRateLimitForTests() {
   hits.clear();
 }
 
+function dnsErrorCode(error) {
+  return typeof error?.code === 'string' ? error.code : '';
+}
+
+function withDnsTimeout(promise, timeoutMs) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const error = new Error('DNS lookup timed out');
+      error.code = 'ETIMEOUT';
+      reject(error);
+    }, timeoutMs);
+  });
+
+  return Promise.race([promise, timeout]).finally(() => {
+    clearTimeout(timer);
+  });
+}
+
+function mxExchange(record) {
+  return typeof record?.exchange === 'string' ? record.exchange.trim() : '';
+}
+
+function hasDeliverableMx(records) {
+  return (
+    Array.isArray(records) &&
+    records.some((record) => {
+      const exchange = mxExchange(record);
+      return Boolean(exchange) && exchange !== '.';
+    })
+  );
+}
+
+function isNullMxOnly(records) {
+  return (
+    Array.isArray(records) &&
+    records.length > 0 &&
+    records.every((record) => {
+      const exchange = mxExchange(record);
+      return !exchange || exchange === '.';
+    })
+  );
+}
+
+async function lookupAddresses(dns, domain, timeoutMs) {
+  const lookups = await Promise.allSettled([
+    withDnsTimeout(dns.resolve4(domain), timeoutMs),
+    withDnsTimeout(dns.resolve6(domain), timeoutMs),
+  ]);
+
+  let sawTransient = false;
+  for (const lookup of lookups) {
+    if (lookup.status === 'fulfilled' && Array.isArray(lookup.value) && lookup.value.length > 0) {
+      return { ok: true };
+    }
+    if (lookup.status === 'rejected' && !DEFINITIVE_DNS_MISSES.has(dnsErrorCode(lookup.reason))) {
+      sawTransient = true;
+    }
+  }
+
+  return sawTransient ? { ok: true } : { ok: false };
+}
+
+async function emailDomainCanReceiveMail(email, dns, timeoutMs = DNS_TIMEOUT_MS) {
+  const domain = email.slice(email.lastIndexOf('@') + 1).toLowerCase();
+
+  try {
+    const records = await withDnsTimeout(dns.resolveMx(domain), timeoutMs);
+    if (hasDeliverableMx(records)) return { ok: true };
+    if (isNullMxOnly(records)) return { ok: false };
+    return lookupAddresses(dns, domain, timeoutMs);
+  } catch (error) {
+    const code = dnsErrorCode(error);
+    if (code === 'ENOTFOUND') return { ok: false };
+    if (code === 'ENODATA') return lookupAddresses(dns, domain, timeoutMs);
+    return { ok: true };
+  }
+}
+
 async function verifyTurnstile(token, ip, env, fetchImpl) {
   const secret = readEnv(env, 'TURNSTILE_SECRET_KEY');
   if (!secret) return true;
@@ -170,6 +253,10 @@ async function verifyTurnstile(token, ip, env, fetchImpl) {
 export default async function handler(req, res, options = {}) {
   const env = options.env || process.env;
   const fetchImpl = options.fetchImpl || fetch;
+  const dns = options.dns || dnsPromises;
+  const dnsTimeoutMs = Number.isFinite(options.dnsTimeoutMs)
+    ? options.dnsTimeoutMs
+    : DNS_TIMEOUT_MS;
 
   res.setHeader('Cache-Control', 'no-store');
 
@@ -225,6 +312,11 @@ export default async function handler(req, res, options = {}) {
 
   if (!EMAIL_PATTERN.test(email)) {
     return json(res, 400, { ok: false, error: 'Enter a valid email address.' });
+  }
+
+  const mailDomain = await emailDomainCanReceiveMail(email, dns, dnsTimeoutMs);
+  if (!mailDomain.ok) {
+    return json(res, 400, { ok: false, error: MAIL_DOMAIN_ERROR });
   }
 
   let instant;

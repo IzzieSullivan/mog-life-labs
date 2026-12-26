@@ -59,9 +59,40 @@ function createReq({
   };
 }
 
-async function invoke(req, env = TEST_ENV, fetchImpl = vi.fn()) {
+function dnsError(code) {
+  return Object.assign(new Error(code), { code });
+}
+
+function createDnsStub({
+  mx = [{ exchange: 'mail.example.com', priority: 10 }],
+  mxError,
+  a,
+  aError = dnsError('ENODATA'),
+  aaaa,
+  aaaaError = dnsError('ENODATA'),
+} = {}) {
+  return {
+    resolveMx: mxError
+      ? vi.fn().mockRejectedValue(mxError)
+      : vi.fn().mockResolvedValue(mx),
+    resolve4: aError && !a
+      ? vi.fn().mockRejectedValue(aError)
+      : vi.fn().mockResolvedValue(a || []),
+    resolve6: aaaaError && !aaaa
+      ? vi.fn().mockRejectedValue(aaaaError)
+      : vi.fn().mockResolvedValue(aaaa || []),
+  };
+}
+
+async function invoke(
+  req,
+  env = TEST_ENV,
+  fetchImpl = vi.fn(),
+  dns = createDnsStub(),
+  extraOptions = {}
+) {
   const res = createRes();
-  await handler(req, res, { env, fetchImpl });
+  await handler(req, res, { env, fetchImpl, dns, ...extraOptions });
   return res;
 }
 
@@ -207,6 +238,93 @@ describe('POST /api/manual-download', () => {
   it('returns 503 when R2 is not configured', async () => {
     const res = await invoke(createReq(), { NODE_ENV: 'test' });
     expect(res.statusCode).toBe(503);
+  });
+
+  it('rejects a non-existent mail domain without minting a link or calling Kit', async () => {
+    const fetchImpl = vi.fn();
+    const dns = createDnsStub({ mxError: dnsError('ENOTFOUND') });
+    const res = await invoke(
+      createReq(),
+      { ...TEST_ENV, KIT_API_KEY: 'kit-key' },
+      fetchImpl,
+      dns
+    );
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toEqual({
+      ok: false,
+      error: "That email domain can't receive mail. Check for a typo.",
+    });
+    expect(res.body.downloadUrl).toBeUndefined();
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(dns.resolveMx).toHaveBeenCalledWith('example.com');
+  });
+
+  it('rejects a domain with a null MX record', async () => {
+    const dns = createDnsStub({ mx: [{ exchange: '', priority: 0 }] });
+    const res = await invoke(createReq(), TEST_ENV, vi.fn(), dns);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("That email domain can't receive mail. Check for a typo.");
+    expect(res.body.downloadUrl).toBeUndefined();
+  });
+
+  it('rejects a domain with no MX and no A/AAAA records', async () => {
+    const dns = createDnsStub({
+      mxError: dnsError('ENODATA'),
+      aError: dnsError('ENODATA'),
+      aaaaError: dnsError('ENOTFOUND'),
+    });
+    const res = await invoke(createReq(), TEST_ENV, vi.fn(), dns);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("That email domain can't receive mail. Check for a typo.");
+    expect(dns.resolve4).toHaveBeenCalledWith('example.com');
+    expect(dns.resolve6).toHaveBeenCalledWith('example.com');
+  });
+
+  it('allows a domain with a valid MX record', async () => {
+    const dns = createDnsStub({
+      mx: [{ exchange: 'mx.example.com', priority: 10 }],
+    });
+    const res = await invoke(createReq(), TEST_ENV, vi.fn(), dns);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.downloadUrl).toBeTruthy();
+    expect(dns.resolve4).not.toHaveBeenCalled();
+  });
+
+  it('allows a domain with no MX when an A record exists', async () => {
+    const dns = createDnsStub({
+      mxError: dnsError('ENODATA'),
+      a: ['203.0.113.10'],
+      aError: null,
+    });
+    const res = await invoke(createReq(), TEST_ENV, vi.fn(), dns);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.ok).toBe(true);
+  });
+
+  it('fails open when DNS times out or returns a transient error', async () => {
+    const hangingDns = {
+      resolveMx: vi.fn(() => new Promise(() => {})),
+      resolve4: vi.fn(),
+      resolve6: vi.fn(),
+    };
+    const timedOut = await invoke(
+      createReq({ ip: '198.51.100.30' }),
+      TEST_ENV,
+      vi.fn(),
+      hangingDns,
+      { dnsTimeoutMs: 20 }
+    );
+    expect(timedOut.statusCode).toBe(200);
+
+    const transientDns = createDnsStub({ mxError: dnsError('ESERVFAIL') });
+    const transient = await invoke(
+      createReq({ ip: '198.51.100.31' }),
+      TEST_ENV,
+      vi.fn(),
+      transientDns
+    );
+    expect(transient.statusCode).toBe(200);
   });
 
   it('returns dual download TTLs on success', async () => {

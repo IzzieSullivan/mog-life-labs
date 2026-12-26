@@ -42,6 +42,8 @@ If `ALLOWED_ORIGINS` is empty, the handler allows:
 
 Any other Origin receives `403`.
 
+After the email format check, the handler looks up the domain with Node `dns/promises`. A missing domain, null MX, or no MX/A/AAAA records returns `400`. DNS timeouts and transient resolver errors fail open so a slow lookup does not block a real visitor.
+
 ## Vercel Firewall
 
 Add a rate-limiting rule for `/api/manual-download` in Vercel Firewall. The handler also keeps a best-effort in-memory limit of 5 requests per IP per 10 minutes, but that memory is not shared across serverless instances.
