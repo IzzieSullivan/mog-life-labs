@@ -1,7 +1,5 @@
 const BREVO_API_BASE = 'https://api.brevo.com/v3';
 const MANUAL_PAGE_URL = 'https://www.moglifelabs.com/manual';
-const EMAIL_INTRO =
-  "Hey — here's the manual. I originally wrote it for my coaching clients. I hope you find something in here that makes this whole thing easier (and more fun).";
 
 function readEnv(env, name) {
   const value = env?.[name];
@@ -47,21 +45,36 @@ async function brevoRequest(fetchImpl, apiKey, path, body) {
 
 function deliveryCopy(downloadUrl) {
   const textContent = [
-    EMAIL_INTRO,
+    'Hey,',
+    '',
+    "I originally started writing this for my coaching clients. It got a little out of hand, and now it's 122 pages.",
     '',
     `Download The Mog Life Manual: ${downloadUrl}`,
     '',
-    `If it helps, feel free to share the manual page with a friend: ${MANUAL_PAGE_URL}`,
+    "You don't have to read it cover to cover. Jump into whatever interests you and keep it around as a reference.",
     '',
-    '— Brian',
+    'If you know another guy who would get something out of it, send him to moglifelabs.com/manual while the launch edition is free.',
+    '',
+    "Hope you enjoy it. I'd love to hear what you think.",
+    '',
+    'Brian',
+    '',
+    'Mog Life Labs',
+    '@MogLifeLabs',
   ].join('\n');
 
   const safeUrl = escapeHtml(downloadUrl);
   const htmlContent = [
-    `<p>${escapeHtml(EMAIL_INTRO)}</p>`,
-    `<p>Download The Mog Life Manual: <a href="${safeUrl}">${safeUrl}</a></p>`,
-    `<p>If it helps, feel free to share the manual page with a friend: <a href="${MANUAL_PAGE_URL}">${MANUAL_PAGE_URL}</a></p>`,
-    '<p>— Brian</p>',
+    '<div style="font-family:Arial,sans-serif;color:#191A1A;line-height:1.55;">',
+    '<p>Hey,</p>',
+    "<p>I originally started writing this for my coaching clients. It got a little out of hand, and now it's 122 pages.</p>",
+    `<p><a href="${safeUrl}" style="display:inline-block;padding:12px 18px;background:#E75615;color:#191A1A;font-weight:700;text-decoration:none;">Download The Mog Life Manual</a></p>`,
+    "<p>You don't have to read it cover to cover. Jump into whatever interests you and keep it around as a reference.</p>",
+    `<p>If you know another guy who would get something out of it, send him to <a href="${MANUAL_PAGE_URL}">moglifelabs.com/manual</a> while the launch edition is free.</p>`,
+    "<p>Hope you enjoy it. I'd love to hear what you think.</p>",
+    '<p>Brian</p>',
+    '<p>Mog Life Labs<br>@MogLifeLabs</p>',
+    '</div>',
   ].join('');
 
   return { textContent, htmlContent };

@@ -5,7 +5,7 @@ import { trackEvent } from '../utils/analytics';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MANUAL_API_URL = import.meta.env.VITE_MANUAL_API_URL || '/api/manual-download';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
-const X_URL = 'https://x.com/MogLifeLabs';
+const MANUAL_SHARE_URL = 'https://www.moglifelabs.com/manual';
 
 function readManualSource() {
   if (typeof window === 'undefined') return 'manual-page';
@@ -31,6 +31,7 @@ export default function ManualCTA() {
   const [downloadUrl, setDownloadUrl] = useState('');
   const [emailQueued, setEmailQueued] = useState(false);
   const [emailStatus, setEmailStatus] = useState('not_sent');
+  const [copied, setCopied] = useState(false);
 
   if (config.mode === 'gumroad' || config.mode === 'payhip') {
     const cta = config.isPaid ? 'Buy the manual' : 'Get the free manual';
@@ -56,6 +57,12 @@ export default function ManualCTA() {
     setDownloadUrl('');
     setEmailQueued(false);
     setEmailStatus('not_sent');
+    setCopied(false);
+  }
+
+  async function copyManualLink() {
+    await navigator.clipboard.writeText(MANUAL_SHARE_URL);
+    setCopied(true);
   }
 
   async function handleSubmit(event) {
@@ -95,9 +102,21 @@ export default function ManualCTA() {
         return;
       }
 
+      const accepted = payload.emailStatus === 'accepted' || payload.emailQueued === true;
       setDownloadUrl(payload.downloadUrl);
       setEmailQueued(Boolean(payload.emailQueued));
-      setEmailStatus(payload.emailStatus === 'accepted' ? 'accepted' : 'not_sent');
+      setEmailStatus(accepted ? 'accepted' : 'not_sent');
+
+      if (!accepted) {
+        setStatus('error');
+        setMessage(
+          payload.downloadUrl
+            ? "Your download is ready, but the email could not be sent right now. Please try again."
+            : 'The manual request could not be completed. Please try again later.'
+        );
+        return;
+      }
+
       setStatus('success');
       trackEvent('manual_request_success', {
         path: '/manual',
@@ -111,13 +130,15 @@ export default function ManualCTA() {
     }
   }
 
-  if (status === 'success') {
-    const emailAccepted = emailStatus === 'accepted' || emailQueued;
+  if (status === 'success' && (emailStatus === 'accepted' || emailQueued)) {
     return (
       <div className="manual-form manual-thanks" id="manual-form">
         <p className="kicker">The Mog Life Manual</p>
-        <h2>Your copy is ready.</h2>
-        <p>Download the PDF now. Keep this page open until the file starts.</p>
+        <h2>Check your inbox.</h2>
+        <p>
+          Your copy of The Mog Life Manual is on its way. I hope you get
+          something out of it.
+        </p>
         <a
           className="btn btn--primary"
           href={downloadUrl}
@@ -125,18 +146,17 @@ export default function ManualCTA() {
         >
           Download the manual (PDF, ~22 MB)
         </a>
-        <p className="manual-form__banner">
-          {emailAccepted
-            ? 'We sent a copy to your inbox (active for 24 hours). The instant link expires in 15 minutes.'
-            : "Your download is ready. We couldn't send the email right now. The instant link expires in 15 minutes."}
-        </p>
         <p className="manual-form__share">
-          Share this with a guy who would use it.{' '}
-          <a href={X_URL} target="_blank" rel="noopener noreferrer">
-            Follow on X
-          </a>
-          {' · '}
-          <a href="/coaching">Coaching</a>
+          <strong>Know a guy who could use this?</strong> Send him the link.
+          I&apos;d like to get this into as many hands as possible while the
+          launch edition is free.
+        </p>
+        <button className="btn btn--outline-dark" type="button" onClick={copyManualLink}>
+          {copied ? 'Link copied' : 'Copy manual link'}
+        </button>
+        <p className="manual-form__share">
+          Interested in working with me?{' '}
+          <a href="/coaching">Explore coaching</a>
         </p>
         <button className="btn btn--outline-dark" type="button" onClick={resetForm}>
           Send to another email
@@ -211,6 +231,15 @@ export default function ManualCTA() {
       >
         {message}
       </div>
+      {status === 'error' && downloadUrl ? (
+        <a
+          className="btn btn--primary"
+          href={downloadUrl}
+          onClick={() => trackEvent('manual_download_click', { path: '/manual' })}
+        >
+          Download the manual (PDF, ~22 MB)
+        </a>
+      ) : null}
     </form>
   );
 }

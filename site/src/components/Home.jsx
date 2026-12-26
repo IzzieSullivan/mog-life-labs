@@ -6,44 +6,44 @@ const HOME_PREVIEWS = [
   {
     id: 'machines-free-weights',
     src: '/manual-preview/machines-free-weights.jpg',
+    href: '/manual',
     page: '19',
-    title: 'Train with intent.',
+    title: 'Machines + Free Weights',
     alt: 'Manual page 19 comparing machines and free weights.',
-    caption: 'Machines + free weights',
+    caption: '19 — Machines + Free Weights',
   },
   {
     id: 'kitchen-scale',
     src: '/manual-preview/kitchen-scale.jpg',
+    href: '/manual',
     page: '37',
-    title: 'Make food easier.',
+    title: 'How to Use the Scale',
     alt: 'Manual page 37 on how to use the scale.',
-    caption: 'How to use the scale',
+    caption: '37 — How to Use the Scale',
   },
   {
-    id: 'walking',
-    src: '/manual-preview/walking.jpg',
-    page: '68',
-    title: 'Make it fit your life.',
-    alt: 'Manual page 68 on walking as useful daily activity.',
-    caption: 'Walk',
+    id: 'eating-out-travel',
+    src: '/manual-preview/eating-out-travel.jpg',
+    href: '/manual',
+    page: '55',
+    title: 'Eating Out & Travel',
+    alt: 'Manual page 55 on eating out and travel.',
+    caption: '55 — Eating Out & Travel',
   },
 ];
 
 const PILLARS = [
   {
-    number: '01 / Physique',
     title: 'Physique',
-    body: 'Body composition, muscle development, nutrition, training and cardio — built around the body you want and the life you actually have.',
+    body: 'Muscle development, body composition, training, nutrition and cardio. Building the physique you actually want.',
   },
   {
-    number: '02 / Vitality',
     title: 'Vitality',
-    body: 'Energy, sleep, recovery, hydration and sustainable routines. Looking good hits differently when you also feel switched on.',
+    body: 'Energy, sleep, recovery and health. Looking better should go hand in hand with feeling better.',
   },
   {
-    number: '03 / Presence',
     title: 'Presence',
-    body: 'Hair, grooming, confidence, discipline and the details that change how you carry yourself. The gym is part of the system, not the whole system.',
+    body: "Hair, skincare, grooming and all the other little things that help you mog. It's not all about getting bigger.",
   },
 ];
 
@@ -112,9 +112,44 @@ export default function Home({ source = 'website' }) {
         </div>
       </section>
 
-      <section className="band--paper">
+      <section className="band--paper home-proof" id="about">
+        <div className="shell" id="coach">
+          <h2>This was me at 40. This was me at 41.</h2>
+          <div className="compare home-proof__compare">
+            <figure>
+              <div className="shot-frame">
+                <img
+                  src="/photos/brian-before.jpg"
+                  alt="Brian Sullivan before, age 40"
+                  width="1110"
+                  height="1139"
+                />
+              </div>
+              <figcaption>Age 40</figcaption>
+            </figure>
+            <figure>
+              <div className="shot-frame">
+                <img
+                  src="/photos/brian-after.jpg"
+                  alt="Brian Sullivan after, age 41"
+                  width="1799"
+                  height="2005"
+                />
+              </div>
+              <figcaption>Age 41</figcaption>
+            </figure>
+          </div>
+          <p className="home-proof__apart">Approximately 16 months apart.</p>
+          <p className="home-proof__note">
+            Brian&apos;s own transformation, approximately 16 months apart.
+            Included coaching and pharmacological tools; individual results
+            vary.
+          </p>
+        </div>
+      </section>
+
+      <section className="band--white">
         <div className="shell">
-          <p className="kicker">01 / Inside the Mog Life Manual</p>
           <div className="section-intro">
             <h2>The stuff your plan doesn&apos;t tell you.</h2>
             <p>
@@ -131,14 +166,12 @@ export default function Home({ source = 'website' }) {
         </div>
       </section>
 
-      <section className="band--white">
+      <section className="band--paper">
         <div className="shell">
-          <p className="kicker">02 / Individualized coaching</p>
           <h2>Coaching built around the life you already have.</h2>
           <div className="pillar-grid">
             {PILLARS.map((pillar) => (
               <article key={pillar.title}>
-                <p className="pillar-grid__num">{pillar.number}</p>
                 <h3>{pillar.title}</h3>
                 <p>{pillar.body}</p>
               </article>
@@ -154,60 +187,12 @@ export default function Home({ source = 'website' }) {
         </div>
       </section>
 
-      <section className="band--raised story-section" id="about">
-        <div className="shell story" id="coach">
-          <div className="compare">
-            <figure>
-              <div className="shot-frame">
-                <img
-                  src="/photos/brian-before.jpg"
-                  alt="Brian Sullivan before, age 40"
-                  width="1110"
-                  height="1139"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption>Age 40 / Before</figcaption>
-            </figure>
-            <figure>
-              <div className="shot-frame">
-                <img
-                  src="/photos/brian-after.jpg"
-                  alt="Brian Sullivan after, age 41"
-                  width="1799"
-                  height="2005"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption>Age 41 / After</figcaption>
-            </figure>
-            <p className="story__footnote">
-              Brian&apos;s own transformation, approximately 16 months apart.
-              Included coaching and pharmacological tools; individual results
-              vary.
-            </p>
-          </div>
-          <div className="story__copy">
-            <p className="kicker kicker--on-dark">03 / Meet Brian Sullivan</p>
-            <h2>I didn&apos;t need a new life. I needed a better way to live it.</h2>
-            <p>
-              Former athlete. Ex-fatty. Husband. Dad. Former corporate sales
-              manager. I wanted to look like I lift without giving up the things
-              that made my life worth living.
-            </p>
-            <a className="btn btn--primary" href="/transformations">
-              See the transformations
-            </a>
-          </div>
-        </div>
-      </section>
-
       <Apply source={source} landingPage="/" band="white" />
 
       <section className="band--orange close-band">
         <div className="shell close-band__grid">
           <div>
-            <h2>Already have a plan? Good. Start with the manual.</h2>
+            <h2>This should be fun.</h2>
             <p>122 pages. Free launch edition. Practical advice you can actually use this week.</p>
           </div>
           <div className="hero__actions">

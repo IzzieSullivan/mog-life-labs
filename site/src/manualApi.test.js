@@ -390,7 +390,11 @@ describe('POST /api/manual-download', () => {
       name: 'Brian Sullivan | Mog Life',
       email: 'brian@moglifelabs.com',
     });
-    expect(emailPayload.textContent).toContain("Hey — here's the manual.");
+    expect(emailPayload.textContent).toContain('Hey,');
+    expect(emailPayload.textContent).toContain("now it's 122 pages.");
+    expect(emailPayload.textContent).toContain('Download The Mog Life Manual:');
+    expect(emailPayload.htmlContent).toContain('Download The Mog Life Manual');
+    expect(emailPayload.htmlContent).toContain('#E75615');
     expect(emailCall[1].headers['api-key']).toBe('brevo-secret');
   });
 

@@ -184,10 +184,32 @@ const FEATURED_IDS = [
   'lmnt-sparkling',
 ];
 
+const SHORTLIST_NOTES = {
+  'reebok-nano-x5': 'Versatile lifting and light cardio.',
+  'walking-pad': 'Steps while working.',
+  'rice-cooker': 'Easy rice at hand.',
+  'versa-grips': 'Less grip limitation.',
+};
+
+const SHORTLIST_NAMES = {
+  'versa-grips': 'Versa Gripps',
+};
+
+for (const category of AMAZON_CATEGORIES) {
+  for (const product of category.products) {
+    product.category = category.title;
+    product.paidLink = true;
+    product.referral = false;
+    product.shortlist = FEATURED_IDS.includes(product.id);
+    if (SHORTLIST_NOTES[product.id]) product.note = SHORTLIST_NOTES[product.id];
+    if (SHORTLIST_NAMES[product.id]) product.shortlistName = SHORTLIST_NAMES[product.id];
+  }
+}
+
 export const FEATURED_AMAZON_PRODUCTS = FEATURED_IDS.map((id) => {
   for (const category of AMAZON_CATEGORIES) {
     const product = category.products.find((item) => item.id === id);
-    if (product) return { ...product, category: category.title };
+    if (product) return product;
   }
 
   return null;

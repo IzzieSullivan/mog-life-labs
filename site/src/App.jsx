@@ -5,7 +5,7 @@ import Home from './components/Home';
 import Manual from './components/Manual';
 import ManualThanks from './components/ManualThanks';
 import Stack from './components/Stack';
-import Start from './components/Start';
+import StartHere from './components/StartHere';
 import Coaching from './components/Coaching';
 import About from './components/About';
 import TransformationsPage from './components/TransformationsPage';
@@ -55,7 +55,7 @@ export default function App() {
           Skip to main content
         </a>
         <main id="main-content">
-          <Start source={source} />
+          <StartHere source={source} />
         </main>
       </div>
     );

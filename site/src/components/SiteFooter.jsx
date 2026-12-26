@@ -58,7 +58,6 @@ export default function SiteFooter() {
         </p>
         <div className="legal__bottom">
           <span>© 2026 MOG LIFE LABS. All rights reserved.</span>
-          <span>Results vary. Effort doesn&apos;t.</span>
         </div>
       </div>
     </footer>

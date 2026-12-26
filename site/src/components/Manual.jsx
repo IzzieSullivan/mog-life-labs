@@ -16,7 +16,7 @@ export default function Manual() {
   const faqs = [
     {
       q: 'What is The Mog Life Manual?',
-      a: 'A 122-page digital reference I originally wrote for coaching clients. It covers the practical pieces around training, food, tracking, recovery and daily life.',
+      a: 'A 122-page digital reference I originally wrote for coaching clients. It is a reference, not a personalized program. It covers the practical pieces around training, food, tracking, recovery and daily life.',
     },
     {
       q: 'What file type is it?',
@@ -70,7 +70,7 @@ export default function Manual() {
             </p>
           </div>
           <div className="manual-hero__copy">
-            <p className="kicker kicker--on-dark">The Mog Life Manual</p>
+            <p className="manual-hero__title">The Mog Life Manual</p>
             <h1>
               What your training and nutrition plan{' '}
               <span>doesn&apos;t tell you.</span>
@@ -99,24 +99,27 @@ export default function Manual() {
               don&apos;t need to read it cover to cover.
             </p>
           </div>
-          <ManualPreviewGrid items={MANUAL_LANDING_PREVIEWS} showCaptions={false} />
+          <ManualPreviewGrid items={MANUAL_LANDING_PREVIEWS} />
         </div>
       </section>
 
       <section className="band--white">
         <div className="shell">
           <p className="kicker">What&apos;s inside</p>
-          <h2>A compact map of the manual.</h2>
+          <h2>What&apos;s inside</h2>
           <ul className="manual-topics">
-            <li>Training</li>
-            <li>Food</li>
-            <li>Tracking</li>
-            <li>Recovery</li>
-            <li>Walking</li>
-            <li>Advanced tools &amp; health context</li>
-            <li>Check-ins</li>
-            <li>Coaching</li>
+            <li>Training and building muscle</li>
+            <li>Nutrition and meal preparation</li>
+            <li>Eating out and travel</li>
+            <li>Sleep and recovery</li>
+            <li>Walking and cardio</li>
+            <li>Advanced bodybuilding tools and health considerations</li>
+            <li>Supplements and equipment</li>
+            <li>Getting the most out of coaching</li>
           </ul>
+          <p className="manual-reference-note">
+            The Mog Life Manual is a reference, not a personalized program.
+          </p>
           <h2>Questions</h2>
           <div className="faq">
             {faqs.map((item) => (

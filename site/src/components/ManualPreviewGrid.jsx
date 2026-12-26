@@ -4,7 +4,12 @@ export default function ManualPreviewGrid({ items, showCaptions = true }) {
       {items.map((item) => (
         <figure className="preview-tile" key={item.id}>
           <div className="page-frame">
-            <a href={item.src} target="_blank" rel="noopener noreferrer">
+            <a
+              href={item.href || item.src}
+              {...(item.href
+                ? {}
+                : { target: '_blank', rel: 'noopener noreferrer' })}
+            >
               <img
                 src={item.src}
                 alt={item.alt}

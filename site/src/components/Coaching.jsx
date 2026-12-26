@@ -7,17 +7,17 @@ const PILLARS = [
   {
     number: '01',
     title: 'Physique',
-    body: 'Body composition, muscle development, nutrition, training and cardio — built around the body you want and the life you actually have.',
+    body: 'Muscle development, body composition, training, nutrition and cardio. Building the physique you actually want.',
   },
   {
     number: '02',
     title: 'Vitality',
-    body: 'Energy, sleep, recovery, hydration and sustainable routines. Looking good hits differently when you also feel switched on.',
+    body: 'Energy, sleep, recovery and health. Looking better should go hand in hand with feeling better.',
   },
   {
     number: '03',
     title: 'Presence',
-    body: 'Hair, grooming, confidence, discipline and the details that change how you carry yourself. The gym is part of the system, not the whole system.',
+    body: "Hair, skincare, grooming and all the other little things that help you mog. It's not all about getting bigger.",
   },
 ];
 
@@ -243,8 +243,7 @@ export default function Coaching({ source = 'coaching-page' }) {
       <section className="band--paper coaching-included">
         <div className="shell">
         <div className="coaching-section-heading">
-          <p className="kicker">What coaching includes</p>
-          <h2>No template. No autopilot.</h2>
+          <h2>What coaching includes</h2>
           <p>
             Clear direction, direct access and ongoing adjustments based on
             your data, your feedback and what is happening in your actual life.
@@ -270,8 +269,7 @@ export default function Coaching({ source = 'coaching-page' }) {
       <section className="band--raised coaching-process">
         <div className="shell">
         <div className="coaching-section-heading">
-          <p className="kicker">How it works</p>
-          <h2>Assess. Execute. Adjust.</h2>
+          <h2>How it works</h2>
         </div>
         <div className="coaching-process__grid">
           {PROCESS.map((step) => (
@@ -344,8 +342,7 @@ export default function Coaching({ source = 'coaching-page' }) {
       <section className="band--raised coaching-expectation">
         <div className="shell">
         <div>
-          <p className="kicker">Your side of the deal</p>
-          <h2>Communicate honestly. Execute consistently.</h2>
+          <h2>Your side of the deal</h2>
         </div>
         <p>
           Brian provides the structure, strategy, accountability and ongoing

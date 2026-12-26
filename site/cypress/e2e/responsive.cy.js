@@ -17,8 +17,11 @@ describe('responsive landing page', () => {
       cy.visit('/');
 
       cy.contains('h1', 'Build a great physique').should('be.visible');
+      cy.contains('h2', 'This was me at 40. This was me at 41.').should('be.visible');
       cy.contains("The stuff your plan doesn't tell you.").should('be.visible');
+      cy.get('img[src="/manual-preview/eating-out-travel.jpg"]').should('be.visible');
       cy.contains('Apply for coaching.').should('be.visible');
+      cy.contains('Results vary. Effort doesn\'t.').should('not.exist');
       expectNoOverflow(width);
     });
   });
@@ -58,8 +61,11 @@ describe('responsive landing page', () => {
       cy.contains('h1', "What your training and nutrition plan").should('be.visible');
       cy.contains('Not another five-page ebook.').should('be.visible');
       cy.contains('button', 'Send me the manual').should('be.visible');
-      cy.contains('Training').should('be.visible');
-      cy.contains('Advanced tools & health context').should('be.visible');
+      cy.contains('Training and building muscle').should('be.visible');
+      cy.contains('Advanced bodybuilding tools and health considerations').should('be.visible');
+      cy.get('img[src="/manual-preview/progressive-overload.jpg"]').should('exist');
+      cy.get('img[src="/manual-preview/different-types-of-carbs.jpg"]').should('exist');
+      cy.get('img[src="/manual-preview/side-sleeping-shoulders.jpg"]').should('exist');
       cy.get('#manual-first-name').should('not.exist');
       cy.get('#manual-marketing-optin').should('not.be.checked');
       cy.contains("We'll send you the manual and show you a download link. No payment required.").should(
@@ -74,10 +80,12 @@ describe('responsive landing page', () => {
       cy.viewport(width, height);
       cy.visit('/transformations');
 
-      cy.contains('h1', 'Proof takes work.').should('be.visible');
+      cy.contains('h1', 'Transformations').should('be.visible');
       cy.contains('h2', 'Patrick').should('be.visible');
       cy.contains('h2', 'Brian').should('be.visible');
-      cy.contains('The process behind the proof.').should('be.visible');
+      cy.contains('184 lb — Starting point').should('be.visible');
+      cy.contains('The process behind the proof.').should('not.exist');
+      cy.contains('Want to work with me?').should('be.visible');
       expectNoOverflow(width);
     });
   });
@@ -92,7 +100,7 @@ describe('responsive landing page', () => {
       cy.contains('Use code MOGLIFE for 10% off at checkout.').should('be.visible');
       cy.contains('BRIAN10').should('not.exist');
       cy.contains(
-        'I earn a commission if you purchase through some of these links and codes.'
+        'I earn a commission on purchases made through some of these links and codes.'
       ).should('be.visible');
       cy.contains('h2', 'Peptide Plugs').should('be.visible');
       cy.contains('h2', 'Cronometer').should('be.visible');
@@ -103,7 +111,10 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'REP Fitness').should('not.exist');
       cy.contains('button', 'Copy code').should('be.visible');
       cy.contains('As an Amazon Associate').should('be.visible');
-      cy.contains('h3', 'Brian’s shortlist.').should('be.visible');
+      cy.contains('h2', 'Brian’s shortlist.').should('be.visible');
+      cy.contains('A discount code is coming soon.').should('be.visible');
+      cy.contains('Use your judgment.').should('not.exist');
+      cy.contains('MOG PICK').should('not.exist');
       cy.contains('summary', 'Supplements & Recovery').click();
       cy.contains('h5', 'Creatine').should('be.visible');
       cy.get('a[aria-label="Super Carb on Amazon (paid link)"]').should(
@@ -120,7 +131,7 @@ describe('responsive landing page', () => {
       cy.viewport(width, height);
       cy.visit('/about');
 
-      cy.contains('h1', "I didn't need a new life.").should('be.visible');
+      cy.contains('h1', 'I got serious about bodybuilding at 40.').should('be.visible');
       cy.contains('About Brian Sullivan').should('be.visible');
       cy.get('img[src="/images/brian-izzie-about.jpg"]').should('be.visible');
       expectNoOverflow(width);
@@ -156,7 +167,8 @@ describe('responsive landing page', () => {
       cy.contains('h1', 'Coaching built around the life you already have.').should(
         'be.visible'
       );
-      cy.contains('h2', 'No template. No autopilot.').should('be.visible');
+      cy.contains('h2', 'What coaching includes').should('be.visible');
+      cy.contains('No template. No autopilot.').should('not.exist');
       cy.contains('h2', 'MOG LIFE Coaching').should('be.visible');
       cy.contains('Find your fit').should('be.visible');
       cy.contains('h2', 'Which MOG LIFE Package Is Right for You?').should(
@@ -192,19 +204,25 @@ describe('responsive landing page', () => {
       cy.viewport(width, height);
       cy.visit('/start?source=instagram');
 
-      cy.contains('h1', 'Start here.').should('be.visible');
-      cy.contains('a', 'Main website').should(
+      cy.contains('h1', 'I get normal dudes jacked').should('be.visible');
+      cy.contains('FROM INSTAGRAM').should('not.exist');
+      cy.contains('FROM DIRECT').should('not.exist');
+      cy.contains('a', 'Get the Free Manual').should(
         'have.attr',
         'href',
-        '/?source=instagram'
+        '/manual?source=instagram'
+      );
+      cy.contains('a', 'Explore Coaching').should(
+        'have.attr',
+        'href',
+        '/coaching?source=instagram'
       );
       cy.contains('a', 'The Stack').should(
         'have.attr',
         'href',
         '/the-stack?source=instagram'
       );
-      cy.get('input[name="source"]').should('have.value', 'instagram');
-      cy.get('input[name="landing_page"]').should('have.value', '/start');
+      cy.get('input[name="email"]').should('not.exist');
       cy.get('.site-header').should('not.exist');
       expectNoOverflow(width);
     });
@@ -244,12 +262,15 @@ describe('responsive landing page', () => {
     cy.get('#manual-email').type('preview@example.com');
     cy.contains('button', 'Send me the manual').click();
     cy.wait('@manualDownload');
+    cy.contains('h2', 'Check your inbox.').should('be.visible');
+    cy.contains('Your copy of The Mog Life Manual is on its way.').should('be.visible');
     cy.contains('a', 'Download the manual (PDF, ~22 MB)').should(
       'have.attr',
       'href',
       'https://example.test/manual.pdf'
     );
-    cy.contains('We sent a copy to your inbox (active for 24 hours).').should('be.visible');
-    cy.contains('button', 'Send to another email').should('be.visible');
+    cy.contains('Know a guy who could use this?').should('be.visible');
+    cy.contains('button', 'Copy manual link').should('be.visible');
+    cy.contains('a', 'Explore coaching').should('have.attr', 'href', '/coaching');
   });
 });
