@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import usePageMeta from '../hooks/usePageMeta';
 import {
   AMAZON_CATEGORIES,
   AMAZON_PRODUCT_COUNT,
@@ -108,27 +109,19 @@ function AmazonLink({ product, className = '' }) {
 }
 
 export default function Stack() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const previousCanonical = canonical?.getAttribute('href');
-
-    document.title = 'The Stack — MOG LIFE LABS';
-    canonical?.setAttribute('href', 'https://www.moglifelabs.com/the-stack');
-
-    return () => {
-      document.title = previousTitle;
-      if (previousCanonical) canonical?.setAttribute('href', previousCanonical);
-    };
-  }, []);
+  usePageMeta({
+    title: 'The Stack | Mog Life Labs',
+    description:
+      'Products, services, and resources Brian Sullivan uses, trusts, or thinks are worth knowing about.',
+    canonical: 'https://www.moglifelabs.com/the-stack',
+  });
 
   return (
     <>
-      <section className="shell bordered-x stack-hero">
-        <div className="stack-hero__eyebrow">MOG LIFE · RECOMMENDED</div>
-        <h1 className="stack-hero__title">
-          The <span>Stack.</span>
-        </h1>
+      <section className="band--dark stack-hero">
+        <div className="shell">
+        <p className="kicker kicker--on-dark">Recommended</p>
+        <h1 className="stack-hero__title">The Stack.</h1>
         <p className="stack-hero__lead">The stuff we actually use.</p>
         <p className="stack-hero__body">
           No endless list of sponsored garbage. Just products, services, and
@@ -142,10 +135,13 @@ export default function Stack() {
             referral credit at no additional cost to you. That never decides
             what makes the list.
           </p>
+          <p>I earn a commission if you purchase through some of these links/codes.</p>
+        </div>
         </div>
       </section>
 
-      <section className="shell bordered-x stack-grid" aria-label="Recommendations">
+      <section className="band--paper stack-grid" aria-label="Recommendations">
+        <div className="shell stack-grid__inner">
         {PARTNER_ITEMS.map((item) => (
           <article className="stack-card" key={item.number}>
             <div className="stack-card__topline">
@@ -176,9 +172,11 @@ export default function Stack() {
             </div>
           </article>
         ))}
+        </div>
       </section>
 
-      <section className="shell bordered-x amazon" aria-labelledby="amazon-title">
+      <section className="band--paper amazon" aria-labelledby="amazon-title">
+        <div className="shell">
           <div className="amazon__header">
             <div className="amazon__eyebrow">THE MOG LIFE AMAZON EDIT · {AMAZON_PRODUCT_COUNT} PICKS</div>
             <h2 id="amazon-title">
@@ -192,7 +190,8 @@ export default function Stack() {
             <div className="amazon__disclosure">
               <strong>Paid links:</strong> As an Amazon Associate I earn from qualifying
               purchases. MOG LIFE LABS may earn a commission at no additional cost
-              to you.
+              to you. I earn a commission if you purchase through some of these
+              links/codes.
             </div>
           </div>
 
@@ -269,16 +268,18 @@ export default function Stack() {
               </details>
             ))}
           </div>
+        </div>
         </section>
 
-      <section className="shell bordered-x stack-close">
-        <div className="stack-close__rule" />
+      <section className="band--paper stack-close">
+        <div className="shell">
         <h2>Use your judgment.</h2>
         <p>
           These are recommendations, not commandments. Do your own homework,
           especially with anything involving your health, money, or a major
           purchase.
         </p>
+        </div>
       </section>
     </>
   );

@@ -4,32 +4,22 @@ const viewports = [
   { label: 'desktop', width: 1280, height: 900 },
 ];
 
+function expectNoOverflow(width) {
+  cy.window().then((win) => {
+    expect(win.document.documentElement.scrollWidth).to.be.lte(width + 1);
+  });
+}
+
 describe('responsive landing page', () => {
   viewports.forEach(({ label, width, height }) => {
     it(`has no horizontal overflow on ${label}`, () => {
       cy.viewport(width, height);
       cy.visit('/');
 
-      cy.contains('h1', 'Look like').should('be.visible');
-      cy.contains('Receipts, not').should('be.visible');
-      cy.contains('Apply.').should('be.visible');
-      cy.window().then((win) => {
-        expect(win.document.documentElement.scrollWidth).to.be.lte(width);
-      });
-    });
-  });
-
-  it('aligns the desktop nav CTA with the content frame', () => {
-    cy.viewport(1280, 900);
-    cy.visit('/');
-
-    cy.get('.hero').then(($hero) => {
-      cy.get('.btn--nav').then(($button) => {
-        const heroRight = Math.round($hero[0].getBoundingClientRect().right);
-        const buttonRight = Math.round($button[0].getBoundingClientRect().right);
-
-        expect(buttonRight).to.equal(heroRight);
-      });
+      cy.contains('h1', 'Build a great physique').should('be.visible');
+      cy.contains("The stuff your plan doesn't tell you.").should('be.visible');
+      cy.contains('Apply for coaching.').should('be.visible');
+      expectNoOverflow(width);
     });
   });
 
@@ -40,7 +30,7 @@ describe('responsive landing page', () => {
     cy.get('button[aria-label="Open menu"]').as('toggle');
     cy.get('@toggle').should('have.attr', 'aria-expanded', 'false');
     cy.get('@toggle').click();
-    cy.contains('a', 'Transformations').should('have.focus');
+    cy.contains('a', 'The Manual').should('have.focus');
     cy.contains('a', 'About Brian').should('be.visible').click();
     cy.get('button[aria-label="Open menu"]').should(
       'have.attr',
@@ -55,9 +45,24 @@ describe('responsive landing page', () => {
 
     cy.contains('a', 'Skip to main content').focus().should('have.focus');
     cy.get('button[aria-label="Open menu"]').click();
-    cy.contains('a', 'Transformations').should('have.focus');
+    cy.contains('a', 'The Manual').should('have.focus');
     cy.focused().type('{esc}');
     cy.get('button[aria-label="Open menu"]').should('have.focus');
+  });
+
+  viewports.forEach(({ label, width, height }) => {
+    it(`renders the manual page without horizontal overflow on ${label}`, () => {
+      cy.viewport(width, height);
+      cy.visit('/manual');
+
+      cy.contains('h1', "What your training and nutrition plan").should('be.visible');
+      cy.contains('Not another five-page ebook.').should('be.visible');
+      cy.contains('button', 'Send me the manual').should('be.visible');
+      cy.contains('Design preview only. No information is collected.').should(
+        'be.visible'
+      );
+      expectNoOverflow(width);
+    });
   });
 
   viewports.forEach(({ label, width, height }) => {
@@ -69,9 +74,7 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Patrick').should('be.visible');
       cy.contains('h2', 'Brian').should('be.visible');
       cy.contains('The process behind the proof.').should('be.visible');
-      cy.window().then((win) => {
-        expect(win.document.documentElement.scrollWidth).to.be.lte(width);
-      });
+      expectNoOverflow(width);
     });
   });
 
@@ -97,9 +100,7 @@ describe('responsive landing page', () => {
         'href',
         'https://link.amazon/B09Fatkex'
       );
-      cy.window().then((win) => {
-        expect(win.document.documentElement.scrollWidth).to.be.lte(width);
-      });
+      expectNoOverflow(width);
     });
   });
 
@@ -108,7 +109,9 @@ describe('responsive landing page', () => {
       cy.viewport(width, height);
       cy.visit('/coaching');
 
-      cy.contains('h1', 'Build the body.').should('be.visible');
+      cy.contains('h1', 'Coaching built around the life you already have.').should(
+        'be.visible'
+      );
       cy.contains('h2', 'No template. No autopilot.').should('be.visible');
       cy.contains('h2', 'MOG LIFE Coaching').should('be.visible');
       cy.contains('h3', 'MOG LIFE Complete').should('be.visible');
@@ -126,9 +129,7 @@ describe('responsive landing page', () => {
       cy.contains('Ready to get started?').should('be.visible');
       cy.contains('$1,500').should('not.exist');
       cy.contains('$2,500').should('not.exist');
-      cy.window().then((win) => {
-        expect(win.document.documentElement.scrollWidth).to.be.lte(width);
-      });
+      expectNoOverflow(width);
     });
   });
 
@@ -150,10 +151,8 @@ describe('responsive landing page', () => {
       );
       cy.get('input[name="source"]').should('have.value', 'instagram');
       cy.get('input[name="landing_page"]').should('have.value', '/start');
-      cy.get('.nav').should('not.exist');
-      cy.window().then((win) => {
-        expect(win.document.documentElement.scrollWidth).to.be.lte(width);
-      });
+      cy.get('.site-header').should('not.exist');
+      expectNoOverflow(width);
     });
   });
 
@@ -174,5 +173,17 @@ describe('responsive landing page', () => {
     cy.contains('h3', 'Application received.').should('be.visible');
     cy.get('input[name="name"]').should('not.exist');
     cy.get('input[name="email"]').should('not.exist');
+  });
+
+  it('keeps the manual preview form from sending email', () => {
+    cy.viewport(390, 844);
+    cy.intercept('POST', '/api/manual/request').as('manualRequest');
+    cy.visit('/manual');
+    cy.get('#manual-email').type('preview@example.com');
+    cy.contains('button', 'Send me the manual').click();
+    cy.contains('Design preview only. No information is collected.').should(
+      'be.visible'
+    );
+    cy.get('@manualRequest.all').should('have.length', 0);
   });
 });

@@ -1,17 +1,16 @@
 import './App.css';
-import Nav from './components/Nav';
-import Hero from './components/Hero';
-import Marquee from './components/Marquee';
-import WhatYouGet from './components/WhatYouGet';
-import Transformations from './components/Transformations';
-import Truth from './components/Truth';
-import Coach from './components/Coach';
-import Apply from './components/Apply';
-import Footer from './components/Footer';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
+import Home from './components/Home';
+import Manual from './components/Manual';
+import ManualThanks from './components/ManualThanks';
 import Stack from './components/Stack';
 import Start from './components/Start';
 import Coaching from './components/Coaching';
 import TransformationsPage from './components/TransformationsPage';
+import Privacy from './components/Privacy';
+import NotFound from './components/NotFound';
+import usePageMeta from './hooks/usePageMeta';
 
 function getTrafficSource() {
   const params = new URLSearchParams(window.location.search);
@@ -33,15 +32,22 @@ function getTrafficSource() {
   return aliases[rawSource] || safeSource || 'direct';
 }
 
-function App() {
+function HomeRoute({ source }) {
+  usePageMeta({
+    title: 'Mog Life Labs — Physique Coaching',
+    description:
+      'Build a great physique without building your life around it. Individualized training, nutrition and coaching from Brian Sullivan.',
+    canonical: 'https://www.moglifelabs.com/',
+  });
+
+  return <Home source={source === 'direct' ? 'website' : source} />;
+}
+
+export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  const isStackPage = path === '/the-stack';
-  const isStartPage = path === '/start';
-  const isCoachingPage = path === '/coaching';
-  const isTransformationsPage = path === '/transformations';
   const source = getTrafficSource();
 
-  if (isStartPage) {
+  if (path === '/start') {
     return (
       <div className="page page--start">
         <a className="skip-link" href="#main-content">
@@ -54,36 +60,27 @@ function App() {
     );
   }
 
+  let content = <NotFound />;
+  if (path === '/') content = <HomeRoute source={source} />;
+  else if (path === '/manual') content = <Manual />;
+  else if (path === '/manual/thanks') content = <ManualThanks />;
+  else if (path === '/the-stack') content = <Stack />;
+  else if (path === '/transformations') {
+    content = <TransformationsPage />;
+  } else if (path === '/coaching') {
+    content = (
+      <Coaching source={source === 'direct' ? 'coaching-page' : source} />
+    );
+  } else if (path === '/privacy') content = <Privacy />;
+
   return (
     <div className="page">
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <Nav />
-      <main id="main-content">
-        {isStackPage ? (
-          <Stack />
-        ) : isTransformationsPage ? (
-          <TransformationsPage
-            source={source === 'direct' ? 'transformations-page' : source}
-          />
-        ) : isCoachingPage ? (
-          <Coaching source={source === 'direct' ? 'coaching-page' : source} />
-        ) : (
-          <>
-            <Hero />
-            <Marquee />
-            <WhatYouGet />
-            <Transformations />
-            <Truth />
-            <Coach />
-            <Apply source={source === 'direct' ? 'website' : source} />
-          </>
-        )}
-      </main>
-      <Footer />
+      <SiteHeader />
+      <main id="main-content">{content}</main>
+      <SiteFooter />
     </div>
   );
 }
-
-export default App;

@@ -1,24 +1,49 @@
-:root {
-  --color-bg: #0F1115;
-  --color-bg-soft: #1A1D22;
-  --color-bg-alt: #0d0f13;
-  --color-border: #1f232a;
-  --color-border-soft: #23272e;
-  --color-border-strong: #2b2f37;
-  --color-orange: #F05A11;
-  --color-orange-dark: #D94E0F;
-  --color-text: #e9eaec;
-  --color-text-body: #a7adb6;
-  --color-text-muted: #7c828c;
-  --color-text-muteder: #565c66;
-  --color-text-soft: #c4c9d0;
-  --color-text-dim: #8b919b;
-  --color-text-dimmer: #6b717b;
+@import './styles/brand-tokens.css';
 
-  --font-display: 'Anton', sans-serif;
-  --font-body: 'Barlow', sans-serif;
-  --font-condensed: 'Barlow Semi Condensed', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/oswald-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: var(--ml-ink);
+  --color-bg-soft: var(--ml-dark-surface);
+  --color-bg-alt: var(--ml-ink);
+  --color-border: var(--ml-dark-line);
+  --color-border-soft: var(--ml-dark-line);
+  --color-border-strong: var(--ml-muted);
+  --color-orange: var(--ml-orange);
+  --color-orange-dark: var(--ml-orange-dark);
+  --color-text: var(--ml-ivory);
+  --color-text-body: #d7d4cc;
+  --color-text-muted: #b7b4aa;
+  --color-text-muteder: var(--ml-muted);
+  --color-text-soft: var(--ml-ivory);
+  --color-text-dim: #b7b4aa;
+  --color-text-dimmer: var(--ml-muted);
+  --font-display: var(--ml-font-display);
+  --font-body: var(--ml-font-body);
+  --font-condensed: var(--ml-font-display);
+  --font-mono: var(--ml-font-body);
 }
 
 * {
@@ -33,27 +58,50 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 body {
   margin: 0;
-  background: var(--color-bg);
-  font-family: var(--font-body);
-  color: var(--color-text);
+  background: var(--ml-paper);
+  font-family: var(--ml-font-body);
+  font-size: var(--ml-body);
+  line-height: var(--ml-body-leading);
+  color: var(--ml-ink);
 }
 
-input, textarea, select, button {
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select,
+button {
   font-family: inherit;
 }
 
-:where(a, button, input, textarea, select):focus-visible {
-  outline: 3px solid var(--color-orange);
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--ml-focus);
   outline-offset: 3px;
 }
 
+.band--dark :where(a, button, input, textarea, select, summary):focus-visible,
+.site-header :where(a, button):focus-visible,
+.site-footer :where(a, button):focus-visible {
+  outline-color: var(--ml-focus-dark);
+}
+
 ::selection {
-  background: var(--color-orange);
-  color: var(--color-bg);
+  background: var(--ml-orange);
+  color: var(--ml-ink);
 }
 
 a {
@@ -65,11 +113,11 @@ a {
 }
 
 #main-content,
-#results,
-#truth,
+#about,
 #coach,
 #apply,
-#the-stack,
-#start {
-  scroll-margin-top: 84px;
+#coaching-apply,
+#coaching-options,
+#manual-form {
+  scroll-margin-top: 92px;
 }

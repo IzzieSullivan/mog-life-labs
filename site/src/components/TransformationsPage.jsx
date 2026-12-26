@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import Apply from './Apply';
+import usePageMeta from '../hooks/usePageMeta';
 import { TRANSFORMATION_CASES } from '../data/transformations';
 
 const PRINCIPLES = [
@@ -20,28 +19,20 @@ const PRINCIPLES = [
   },
 ];
 
-export default function TransformationsPage({ source = 'transformations-page' }) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const previousCanonical = canonical?.getAttribute('href');
-
-    document.title = 'Transformations — MOG LIFE LABS';
-    canonical?.setAttribute('href', 'https://www.moglifelabs.com/transformations');
-
-    return () => {
-      document.title = previousTitle;
-      if (previousCanonical) canonical?.setAttribute('href', previousCanonical);
-    };
-  }, []);
+export default function TransformationsPage() {
+  usePageMeta({
+    title: 'Transformations | Mog Life Labs',
+    description:
+      'Authorized before-and-after photos from Brian Sullivan and Mog Life Labs clients. Individual results vary.',
+    canonical: 'https://www.moglifelabs.com/transformations',
+  });
 
   return (
     <>
-      <section className="shell bordered-x results-hero">
-        <div className="results-hero__eyebrow">MOG LIFE · TRANSFORMATIONS</div>
-        <h1>
-          Proof takes <span>work.</span>
-        </h1>
+      <section className="band--dark results-hero">
+        <div className="shell">
+        <p className="kicker kicker--on-dark">Transformations</p>
+        <h1>Proof takes work.</h1>
         <div className="results-hero__intro">
           <p>
             Before-and-after photos get the attention. The decisions made between
@@ -49,9 +40,11 @@ export default function TransformationsPage({ source = 'transformations-page' })
           </p>
           <span>Real people. Real work. Individual results vary.</span>
         </div>
+        </div>
       </section>
 
-      <section className="shell bordered-x results-cases" aria-label="Transformation stories">
+      <section className="band--paper results-cases" aria-label="Transformation stories">
+        <div className="shell">
         {TRANSFORMATION_CASES.map((item, index) => (
           <article className="results-case" key={item.id}>
             <header className="results-case__header">
@@ -97,11 +90,13 @@ export default function TransformationsPage({ source = 'transformations-page' })
             )}
           </article>
         ))}
+        </div>
       </section>
 
-      <section className="shell bordered-x results-principles" aria-labelledby="results-principles-title">
+      <section className="band--paper results-principles" aria-labelledby="results-principles-title">
+        <div className="shell">
         <div className="results-principles__heading">
-          <span>WHAT THE PHOTOS DO NOT SHOW</span>
+          <span>What the photos do not show</span>
           <h2 id="results-principles-title">The process behind the proof.</h2>
         </div>
         <div className="results-principles__grid">
@@ -109,13 +104,29 @@ export default function TransformationsPage({ source = 'transformations-page' })
             <article key={principle.number}>
               <span>{principle.number}</span>
               <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
-            </article>
-          ))}
+            <p>{principle.body}</p>
+          </article>
+        ))}
+        </div>
         </div>
       </section>
 
-      <Apply source={source} />
+      <section className="band--paper">
+        <div className="shell closing-split">
+          <div>
+            <h2>Want help with the work between the photos?</h2>
+            <p>Explore coaching, or start with the free manual.</p>
+          </div>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href="/coaching">
+              Explore coaching
+            </a>
+            <a className="btn btn--outline-dark" href="/manual">
+              Get the free manual
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
