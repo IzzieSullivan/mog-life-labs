@@ -61,7 +61,6 @@ export default function TransformationsPage() {
                 <img
                   src={item.before}
                   alt={`${item.name} before`}
-                  style={{ objectPosition: item.beforePosition }}
                 />
                 <figcaption>Before</figcaption>
               </figure>
@@ -69,7 +68,6 @@ export default function TransformationsPage() {
                 <img
                   src={item.after}
                   alt={`${item.name} after`}
-                  style={{ objectPosition: item.afterPosition }}
                 />
                 <figcaption>After</figcaption>
               </figure>

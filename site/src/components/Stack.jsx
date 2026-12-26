@@ -128,14 +128,13 @@ export default function Stack() {
           resources we use, trust, or genuinely think are worth knowing about.
         </p>
         <div className="stack-disclosure" aria-label="Affiliate disclosure">
-          <div className="stack-disclosure__label">A quick heads-up</div>
           <p>
             Some links on this page are paid or referral links. If you buy or
             sign up through one of them, MOG LIFE LABS may earn a commission or
-            referral credit at no additional cost to you. That never decides
+            referral credit at no additional cost to you. I earn a commission if
+            you purchase through some of these links/codes. That never decides
             what makes the list.
           </p>
-          <p>I earn a commission if you purchase through some of these links/codes.</p>
         </div>
         </div>
       </section>
@@ -145,8 +144,7 @@ export default function Stack() {
         {PARTNER_ITEMS.map((item) => (
           <article className="stack-card" key={item.number}>
             <div className="stack-card__topline">
-              <span>{item.number}</span>
-              <span>MOG PICK</span>
+              <span>{item.number} / MOG PICK</span>
             </div>
             <h2 className="stack-card__name">{item.eyebrow}</h2>
             <h3 className="stack-card__title">{item.title}</h3>

@@ -25,8 +25,14 @@ export default function Home({ source = 'website' }) {
           <div className="home-hero__copy">
             <p className="kicker kicker--on-dark">Personal physique coaching</p>
             <h1>
-              Build a great physique.{' '}
-              <span>Without building your life around it.</span>
+              Build a great{' '}
+              <br />
+              physique.
+              <span>
+                Without building{' '}
+                <br />
+                <span className="home-hero__nowrap">your life around&nbsp;it.</span>
+              </span>
             </h1>
             <p className="home-hero__lead">
               I&apos;m Brian Sullivan. I get normal dudes jacked. Individualized

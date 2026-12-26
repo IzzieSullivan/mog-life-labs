@@ -90,17 +90,12 @@ export default function ManualCTA() {
       noValidate
       aria-describedby="manual-form-status"
     >
-      {isPreview ? (
-        <p className="manual-form__banner" role="status">
-          Design preview only. No information is collected. Fulfillment is not
-          live yet.
-        </p>
-      ) : (
+      {!isPreview ? (
         <p className="manual-form__banner">
           We&apos;ll send you the manual and show you a download link. No payment
           required.
         </p>
-      )}
+      ) : null}
       <label htmlFor="manual-email">Your email address</label>
       <input
         id="manual-email"
@@ -130,9 +125,13 @@ export default function ManualCTA() {
         />
         I&apos;d also like to receive future Mog Life tips and updates by email.
       </label>
+      {isPreview ? (
+        <p className="manual-form__banner">
+          Design preview only. No information is collected.
+        </p>
+      ) : null}
       <p className="manual-form__privacy">
         <a href="/privacy">Privacy draft</a>
-        {isPreview ? ' · Design preview only. No information is collected.' : ''}
       </p>
       <div
         id="manual-form-status"

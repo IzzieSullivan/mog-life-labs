@@ -29,7 +29,7 @@ export default function SiteHeader() {
         return;
       }
 
-      if (event.key !== 'Tab' || !window.matchMedia('(max-width: 900px)').matches) {
+      if (event.key !== 'Tab' || !window.matchMedia('(max-width: 960px)').matches) {
         return;
       }
 
