@@ -59,6 +59,18 @@ describe('responsive landing page', () => {
       cy.contains('Not another five-page ebook.').should('be.visible');
       cy.contains('button', 'Send me the manual').should('be.visible');
       cy.contains('Training').should('not.exist');
+      cy.window().then((win) => {
+        const nameInput = win.document.querySelector('#manual-first-name');
+        const emailInput = win.document.querySelector('#manual-email');
+        const nameBox = nameInput.getBoundingClientRect();
+        const emailBox = emailInput.getBoundingClientRect();
+        const nameStyle = win.getComputedStyle(nameInput);
+        const emailStyle = win.getComputedStyle(emailInput);
+        expect(nameBox.width).to.be.closeTo(emailBox.width, 1);
+        expect(nameBox.height).to.be.closeTo(emailBox.height, 1);
+        expect(nameStyle.padding).to.equal(emailStyle.padding);
+        expect(nameStyle.fontSize).to.equal(emailStyle.fontSize);
+      });
       expectNoOverflow(width);
     });
   });

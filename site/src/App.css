@@ -781,10 +781,13 @@ p {
   text-transform: uppercase;
 }
 
+.manual-form__field,
 .manual-form input[type='email'],
+.manual-form input[type='text']:not([name='website']),
 .form-field input,
 .form-field select,
 .form-field textarea {
+  box-sizing: border-box;
   width: 100%;
   min-height: 48px;
   margin-bottom: 14px;
@@ -793,6 +796,7 @@ p {
   border-radius: var(--ml-radius);
   background: #fff;
   color: var(--ml-ink);
+  font-size: 16px;
 }
 
 .manual-form .btn,

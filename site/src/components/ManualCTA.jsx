@@ -117,6 +117,7 @@ export default function ManualCTA() {
     >
       <label htmlFor="manual-first-name">First name</label>
       <input
+        className="manual-form__field"
         id="manual-first-name"
         name="firstName"
         type="text"
@@ -128,6 +129,7 @@ export default function ManualCTA() {
       />
       <label htmlFor="manual-email">Your email address</label>
       <input
+        className="manual-form__field"
         id="manual-email"
         name="email"
         type="email"
