@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { trackEvent } from '../utils/analytics';
+
 const LINKS = [
-  { href: '/transformations', label: 'Transformations', page: true },
+  { href: '/manual', label: 'The Manual', page: true },
   { href: '/coaching', label: 'Coaching', page: true },
-  { href: '#coach', label: 'About Brian' },
+  { href: '/transformations', label: 'Transformations', page: true },
+  { href: '/about', label: 'About Brian', page: true },
   { href: '/the-stack', label: 'The Stack', page: true },
 ];
 
-export default function Nav() {
+export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
-  const isHomePage = window.location.pathname === '/';
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isHomePage = path === '/';
 
   useEffect(() => {
     if (!open) return undefined;
@@ -27,7 +31,7 @@ export default function Nav() {
         return;
       }
 
-      if (event.key !== 'Tab' || !window.matchMedia('(max-width: 720px)').matches) {
+      if (event.key !== 'Tab' || !window.matchMedia('(max-width: 960px)').matches) {
         return;
       }
 
@@ -52,12 +56,15 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <nav className="nav" aria-label="Primary navigation">
-      <div className="shell nav__inner">
-        <a className="logo logo--link" href="/" aria-label="MOG LIFE LABS home">
-          <span className="logo__mog">MOG</span>
-          <span className="logo__life">LIFE</span>
-          <span className="logo__labs">LABS</span>
+    <header className="site-header band--dark">
+      <div className="shell site-header__inner">
+        <a className="site-logo" href="/" aria-label="Mog Life Labs home">
+          <img
+            src="/brand/mog_life_wordmark_color_dark.svg"
+            alt="Mog Life Labs"
+            width="198"
+            height="54"
+          />
         </a>
         <button
           ref={toggleRef}
@@ -66,39 +73,45 @@ export default function Nav() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="primary-menu"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen((value) => !value)}
         >
-          {open ? '✕' : '☰'}
+          {open ? 'Close' : 'Menu'}
         </button>
-        <div
+        <nav
           id="primary-menu"
           ref={menuRef}
           className={`nav__links${open ? ' is-open' : ''}`}
+          aria-label="Primary navigation"
         >
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.page || isHomePage ? link.href : `/${link.href}`}
-              className="nav__link"
-              aria-current={
-                link.page && window.location.pathname.startsWith(link.href)
-                  ? 'page'
-                  : undefined
-              }
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) => {
+            const href = link.page || isHomePage ? link.href : `/${link.href}`;
+            const current =
+              link.page && path.startsWith(link.href) ? 'page' : undefined;
+
+            return (
+              <a
+                key={link.href}
+                href={href}
+                className="nav__link"
+                aria-current={current}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <a
-            href={isHomePage ? '#apply' : '/#apply'}
-            className="btn btn--nav"
-            onClick={() => setOpen(false)}
+            href="/coaching#coaching-apply"
+            className="btn btn--outline btn--nav"
+            onClick={() => {
+              setOpen(false);
+              trackEvent('coaching_cta_click', { path: window.location.pathname });
+            }}
           >
-            See If You Qualify
+            Apply
           </a>
-        </div>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }

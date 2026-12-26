@@ -2,10 +2,7 @@
   "intro": {
     "title": "MOG LIFE Coaching",
     "paragraphs": [
-      "Personalized bodybuilding coaching built around your goals, experience, and lifestyle.",
-      "Whether you’re looking to build muscle, lose body fat, improve your physique, or take your bodybuilding to the next level, MOG LIFE offers individualized coaching to help you get there.",
-      "No cookie-cutter programs. No unnecessary complexity. Just a structured plan, ongoing adjustments, and the guidance to make consistent progress.",
-      "We offer four levels of coaching depending on how much support you’re looking for."
+      "Complete is my flagship package and the one I recommend for most people. The other options differ in commitment, scope and level of support."
     ]
   },
   "packages": [
@@ -16,21 +13,20 @@
       ],
       "availability": null,
       "lead": [
-        "The full MOG LIFE experience. Our flagship coaching package and best overall value.",
-        "Complete is designed for clients who want comprehensive coaching that goes beyond training and nutrition. We take a detailed look at your physique, performance, health markers, recovery, and lifestyle to build a plan tailored to your goals."
+        "The full Mog Life experience. For natural and enhanced lifters who want a comprehensive approach beyond training and nutrition."
       ],
       "includedHeading": "What’s included:",
       "included": [
-        "Personalized training: A customized workout program built around your physique, experience, goals, equipment, and recovery capacity. Ongoing adjustments as you progress.",
-        "Nutrition coaching: Individualized calories, macros, cardio recommendations, and dietary adjustments for fat loss, muscle growth, or body recomposition.",
-        "Weekly check-ins: Detailed progress reviews using weight trends, photos, training performance, and other relevant data.",
-        "Ongoing communication: Direct messaging for questions, feedback, and guidance throughout your coaching.",
-        "Comprehensive onboarding: A detailed assessment and individualized kickoff plan outlining your training, nutrition, supplementation, and other relevant strategies.",
-        "Enhanced bodybuilding guidance: Education and individualized strategy discussions involving performance-enhancing compounds, peptides, and advanced supplementation when applicable.",
-        "Bloodwork review: Analysis of relevant lab markers in the context of your training, goals, and overall health.",
-        "Lifestyle and appearance optimization: Guidance on topics such as hair restoration, skincare, sleep, recovery, cognitive performance, nootropics, and other areas of personal optimization.",
-        "Additional support: Phone calls when appropriate for more involved discussions.",
-        "MOG LIFE merchandise: A complimentary MOG LIFE hat."
+        "Personalized training: A customized program built around your physique, experience, goals, equipment and recovery, with ongoing adjustments.",
+        "Nutrition and activity: Individualized calories, macros, cardio, and dietary adjustments for your goals.",
+        "Weekly check-ins: Detailed reviews of progress, photos, training performance, recovery and other relevant feedback.",
+        "Ongoing communication: Direct messaging for questions, training videos, feedback and guidance between check-ins.",
+        "Comprehensive onboarding: Assessment, individualized kickoff plan, and guidance on routine, hydration, recovery, supplements and real-life disruptions.",
+        "Enhanced bodybuilding education: Education on performance-enhancing compounds, peptides, supplementation and health considerations where relevant.",
+        "Bloodwork education: Discussion of relevant client-provided health markers in a coaching context; medical decisions stay with a qualified licensed provider.",
+        "Lifestyle and appearance guidance: Hair, skincare, grooming, sleep, recovery, energy, cognitive performance and other everyday considerations.",
+        "Additional support: Calls when appropriate for more involved discussions.",
+        "The Mog Life Manual (full 122-page digital client guide)"
       ],
       "details": [],
       "investment": "Investment: $2,200 paid upfront for six months of coaching.",
@@ -38,45 +34,42 @@
       "investmentNotes": [
         "Equivalent to approximately $367/month, with onboarding and all included services covered by the package price."
       ],
-      "bestFor": "Best for: Clients who want a comprehensive approach to physique development, performance, and personal optimization—and are ready to commit to six months of progress.",
-      "closing": null
+      "bestFor": "Best for: Guys ready to commit six months to building their physique with my most comprehensive standard coaching package.",
+      "closing": null,
+      "checkIns": "Weekly"
     },
     {
       "name": "MOG LIFE Monthly",
       "prices": [
-        "$600 to Start · $600 Month Two · $400/Month Thereafter"
+        "$600/month for the first two months",
+        "Then $400/month · Two-month minimum"
       ],
       "availability": null,
       "lead": [
-        "Comprehensive bodybuilding coaching with a lower upfront commitment.",
-        "Monthly is designed for clients who want individualized bodybuilding coaching and access to advanced guidance without paying for six months upfront.",
-        "You’ll receive the same core training, nutrition, and bodybuilding expertise as our flagship package, with a more focused scope and flexible ongoing billing."
+        "Core bodybuilding coaching for guys who prefer a lower upfront payment and ongoing monthly billing."
       ],
       "includedHeading": "What’s included:",
       "included": [
-        "Personalized training: A customized workout program with ongoing adjustments based on progress, performance, and recovery.",
-        "Nutrition coaching: Individualized calories, macros, dietary recommendations, and ongoing adjustments.",
-        "Weekly check-ins: Regular progress reviews and updates to your plan.",
+        "Personalized training: An individualized program with progression and adjustments based on performance and recovery.",
+        "Nutrition and activity: Individualized calories, macros, activity and dietary adjustments.",
+        "Weekly check-ins: Regular progress reviews and plan updates.",
         "Ongoing communication: Direct messaging for coaching questions and guidance.",
-        "Comprehensive onboarding: A detailed assessment and personalized kickoff plan.",
-        "Enhanced bodybuilding guidance: Individualized discussions involving PEDs, peptides, and advanced supplementation when applicable.",
-        "Bloodwork review: Interpretation of relevant lab markers to inform your bodybuilding strategy."
+        "Comprehensive onboarding: Detailed assessment and personalized kickoff plan.",
+        "Enhanced bodybuilding and supplement education: Education on PEDs, peptides and supplementation when relevant.",
+        "Bloodwork education: Discussion of relevant health markers for coaching context, not diagnosis or treatment.",
+        "The Mog Life Manual (full 122-page digital client guide)"
       ],
       "details": [
-        "Monthly focuses specifically on bodybuilding, training, nutrition, and performance. Broader lifestyle and appearance optimization—including dedicated hair restoration, skincare, and nootropic strategies—is reserved for Complete and VIP."
+        "Monthly is focused on training, nutrition and bodybuilding. Broader hair, skincare, grooming, cognitive and lifestyle services, and scheduled calls, are reserved for the other comprehensive tiers where included."
       ],
-      "investment": "Investment:",
-      "investmentBullets": [
-        "First month: $600",
-        "Second month: $600",
-        "Third month onward: $400/month"
-      ],
+      "investment": "Investment: $600/month for the first two months; $400/month from month three.",
+      "investmentBullets": [],
       "investmentNotes": [
-        "The standard coaching rate is $400/month, with a one-time $400 onboarding fee split across your first two payments to make getting started easier.",
-        "The program is designed around an initial three-month coaching commitment. After that, coaching continues at $400/month."
+        "Two-month minimum. No separate setup fee."
       ],
-      "bestFor": "Best for: Clients who want serious, comprehensive bodybuilding coaching with a lower initial payment and the flexibility of ongoing monthly billing.",
-      "closing": null
+      "bestFor": "Best for: Guys who want the core coaching experience without paying for six months upfront.",
+      "closing": null,
+      "checkIns": "Weekly"
     },
     {
       "name": "MOG LIFE Natty",
@@ -86,24 +79,21 @@
       ],
       "availability": null,
       "lead": [
-        "Straightforward training and nutrition coaching focused on building a better physique.",
-        "Not everyone needs advanced supplementation, bloodwork consulting, or an extensive optimization protocol.",
-        "Natty is designed for clients who want a knowledgeable coach handling the fundamentals: effective training, appropriate nutrition, consistent progress tracking, and adjustments when needed."
+        "Training and nutrition coaching for natural lifters only. A focused option if you want help executing the fundamentals."
       ],
       "includedHeading": "What’s included:",
       "included": [
         "Personalized workout program: A training split built around your goals, experience, available equipment, and schedule.",
         "Nutrition guidance: Individualized calorie and macro targets for building muscle, losing fat, or improving body composition.",
-        "Biweekly check-ins: Progress reviews every two weeks to evaluate results and make necessary adjustments.",
+        "Every-other-week check-ins: Progress reviews every two weeks to evaluate results and make necessary adjustments.",
         "Ongoing adjustments: Updates to calories, macros, training volume, and exercise selection based on your progress.",
         "Training phase transitions: Updated programming when moving between major phases, such as a cut and a gaining phase.",
         "Basic supplementation: Guidance on foundational supplements such as creatine, protein, and other essentials when appropriate.",
-        "Coaching communication: Direct messaging for questions and clarification related to your training and nutrition plan."
+        "Coaching communication: Direct messaging for questions and clarification related to your training and nutrition plan.",
+        "The Mog Life Manual (full 122-page digital client guide)"
       ],
       "details": [
-        "Natty uses a streamlined onboarding process and focuses on executing the fundamentals well.",
-        "It does not include PED or peptide protocol consulting, bloodwork interpretation, advanced supplementation strategies, hair restoration, skincare, nootropics, or broader lifestyle optimization.",
-        "Training programs are updated when there’s a reason to make a change—not simply for the sake of introducing new exercises."
+        "Natty uses a streamlined onboarding process. It excludes enhanced-athlete/PED or bloodwork education, advanced supplementation, hair, skincare, grooming, cognitive and broader lifestyle services, and calls. Training programs are updated when there’s a reason to change them."
       ],
       "investment": "Investment:",
       "investmentBullets": [
@@ -114,7 +104,8 @@
         "Coaching can continue after the initial three-month period."
       ],
       "bestFor": "Best for: Natural lifters, beginners, and experienced trainees who want professional training and nutrition guidance without the additional services included in our comprehensive coaching packages.",
-      "closing": null
+      "closing": null,
+      "checkIns": "Every other week"
     },
     {
       "name": "MOG LIFE VIP",
@@ -123,42 +114,88 @@
       ],
       "availability": "Limited Availability",
       "lead": [
-        "Our highest level of individualized coaching, access, and personal attention.",
-        "VIP is designed for clients who want the most comprehensive MOG LIFE experience, with a greater level of direct involvement, priority communication, and proactive oversight.",
-        "This is a premium coaching relationship for individuals who value having a knowledgeable coach closely involved in their physique development, performance, recovery, and broader optimization goals."
+        "Everything included in Complete, with more frequent check-ins, priority communication and more dedicated one-on-one attention."
       ],
       "includedHeading": "Everything included in MOG LIFE Complete, plus:",
       "included": [
         "Twice-weekly progress reviews: More frequent opportunities to evaluate progress, troubleshoot issues, and refine your strategy.",
         "Priority communication: Higher-priority access for questions, feedback, and coaching support.",
-        "Monthly strategy calls: A dedicated one-on-one call each month to review progress, discuss priorities, and plan next steps.",
+        "Monthly strategy calls: A dedicated one-on-one call each month, plus additional calls when appropriate.",
         "Proactive coaching: More frequent review of training, nutrition, recovery, and other relevant variables rather than relying exclusively on scheduled check-ins.",
-        "Comprehensive optimization: A coordinated approach to physique development, enhanced bodybuilding, supplementation, bloodwork, sleep, recovery, hair, skincare, cognitive performance, and other relevant lifestyle goals.",
+        "Comprehensive lifestyle guidance: All Complete services, including training, nutrition, enhanced-athlete education, supplementation, bloodwork education, sleep, recovery, hair, skincare and grooming.",
         "Premium onboarding: An extensive initial assessment and individualized strategy.",
-        "MOG LIFE merchandise: Complimentary branded merchandise."
+        "The Mog Life Manual (full 122-page digital client guide)"
       ],
       "details": [
-        "VIP availability is intentionally limited to ensure each client receives the level of attention the service is designed to provide."
+        "VIP availability is intentionally limited so each client receives the level of attention the service is designed to provide."
       ],
       "investment": "Investment: $799/month with a six-month commitment.",
       "investmentBullets": [],
       "investmentNotes": [],
-      "bestFor": "Best for: Clients who want a highly involved coaching relationship, premium access, and comprehensive support across bodybuilding, performance, and lifestyle optimization.",
-      "closing": "Available by application or invitation."
+      "bestFor": "Best for: Guys who want the highest level of attention and support across all the areas we work on.",
+      "closing": "Available by application or invitation.",
+      "checkIns": "Twice weekly"
     }
   ],
-  "guide": {
-    "title": "Which MOG LIFE Package Is Right for You?",
-    "choices": [
-      "Choose Complete if you want the full range of coaching services, comprehensive optimization, and the best overall value over six months.",
-      "Choose Monthly if you want advanced bodybuilding coaching but prefer a lower initial payment rather than paying for six months upfront.",
-      "Choose Natty if your primary focus is training, nutrition, and accountability, without advanced protocols or additional optimization services.",
-      "Choose VIP if you want our highest level of personal attention, priority access, and proactive coaching."
+  "comparison": {
+    "title": "Compare the packages",
+    "columns": [
+      "Included",
+      "Complete",
+      "Monthly",
+      "Natty",
+      "VIP"
     ],
-    "closing": "Every package is built around the same philosophy: individualized plans, evidence-informed decision-making, and adjustments based on your actual progress."
-  },
-  "start": {
-    "title": "Ready to get started?",
-    "body": "Reach out to discuss your goals, experience, and which level of coaching makes the most sense for you."
+    "rows": [
+      [
+        "Individualized training, nutrition and adjustments",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      [
+        "Formal check-ins",
+        "Weekly",
+        "Weekly",
+        "Every other week",
+        "Twice weekly"
+      ],
+      [
+        "Direct messaging",
+        "Ongoing",
+        "Ongoing",
+        "Package scope",
+        "Priority"
+      ],
+      [
+        "Basic supplementation",
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      [
+        "Enhanced-athlete and bloodwork education",
+        "As relevant",
+        "As relevant",
+        "No",
+        "As relevant"
+      ],
+      [
+        "Broader lifestyle, hair, skin and grooming",
+        "Yes",
+        "No",
+        "No",
+        "Yes"
+      ],
+      [
+        "Calls",
+        "As needed",
+        "Not included",
+        "Not included",
+        "Monthly + as needed"
+      ]
+    ]
   }
 }

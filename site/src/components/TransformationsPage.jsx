@@ -1,121 +1,57 @@
-import { useEffect } from 'react';
-import Apply from './Apply';
+import usePageMeta from '../hooks/usePageMeta';
 import { TRANSFORMATION_CASES } from '../data/transformations';
+import PortfolioEntry from './PortfolioEntry';
 
-const PRINCIPLES = [
-  {
-    number: '01',
-    title: 'The plan has to fit the person.',
-    body: 'Training, nutrition, recovery, and real life all count. A plan only works when someone can execute it consistently.',
-  },
-  {
-    number: '02',
-    title: 'Adjustment beats theater.',
-    body: 'Progress gets reviewed and the plan changes when the evidence says it should. Busywork does not get bonus points.',
-  },
-  {
-    number: '03',
-    title: 'The client still does the work.',
-    body: 'Coaching creates direction and accountability. It does not replace effort, and no honest coach can guarantee an outcome.',
-  },
-];
-
-export default function TransformationsPage({ source = 'transformations-page' }) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const previousCanonical = canonical?.getAttribute('href');
-
-    document.title = 'Transformations — MOG LIFE LABS';
-    canonical?.setAttribute('href', 'https://www.moglifelabs.com/transformations');
-
-    return () => {
-      document.title = previousTitle;
-      if (previousCanonical) canonical?.setAttribute('href', previousCanonical);
-    };
-  }, []);
+export default function TransformationsPage() {
+  usePageMeta({
+    title: 'Transformations | Mog Life Labs',
+    description:
+      'Authorized before-and-after photos from Brian Sullivan and Mog Life Labs clients. Individual results vary.',
+    canonical: 'https://www.moglifelabs.com/transformations',
+  });
 
   return (
     <>
-      <section className="shell bordered-x results-hero">
-        <div className="results-hero__eyebrow">MOG LIFE · TRANSFORMATIONS</div>
-        <h1>
-          Proof takes <span>work.</span>
-        </h1>
-        <div className="results-hero__intro">
-          <p>
-            Before-and-after photos get the attention. The decisions made between
-            them are what actually matter.
-          </p>
-          <span>Real people. Real work. Individual results vary.</span>
+      <section className="band--dark results-hero">
+        <div className="shell">
+          <h1>Transformations</h1>
+          <div className="results-hero__intro">
+            <p>
+              Here&apos;s what I&apos;ve been able to accomplish with my own
+              physique, and what I&apos;ve been working on with my clients.
+            </p>
+            <p>Individual results vary.</p>
+          </div>
         </div>
       </section>
 
-      <section className="shell bordered-x results-cases" aria-label="Transformation stories">
-        {TRANSFORMATION_CASES.map((item, index) => (
-          <article className="results-case" key={item.id}>
-            <header className="results-case__header">
-              <span>{String(index + 1).padStart(2, '0')} / CASE STUDY</span>
-              <div>
-                <h2>{item.name}</h2>
-                {item.label && <p>{item.label}</p>}
-              </div>
-              {item.meta && <strong>{item.meta}</strong>}
-            </header>
+      {TRANSFORMATION_CASES.map((item, index) => (
+        <section
+          className={`${index % 2 === 0 ? 'band--paper' : 'band--white'} results-cases`}
+          aria-label={index === 0 ? 'Transformation stories' : undefined}
+          key={item.id}
+        >
+          <div className="shell">
+            <PortfolioEntry entry={item} />
+          </div>
+        </section>
+      ))}
 
-            <div className="results-case__photos">
-              <figure>
-                <img
-                  src={item.before}
-                  alt={`${item.name} before`}
-                  style={{ objectPosition: item.beforePosition }}
-                />
-                <figcaption>Before</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src={item.after}
-                  alt={`${item.name} after`}
-                  style={{ objectPosition: item.afterPosition }}
-                />
-                <figcaption>After</figcaption>
-              </figure>
-            </div>
-
-            {item.progress && (
-              <figure className="results-case__progress">
-                <img src={item.progress} alt={`${item.name} additional progress poses`} />
-                <figcaption>Additional progress</figcaption>
-              </figure>
-            )}
-
-            {item.note && (
-              <div className="results-case__note">
-                <span>WHAT THE PHOTOS SHOW</span>
-                <p>{item.note}</p>
-              </div>
-            )}
-          </article>
-        ))}
-      </section>
-
-      <section className="shell bordered-x results-principles" aria-labelledby="results-principles-title">
-        <div className="results-principles__heading">
-          <span>WHAT THE PHOTOS DO NOT SHOW</span>
-          <h2 id="results-principles-title">The process behind the proof.</h2>
-        </div>
-        <div className="results-principles__grid">
-          {PRINCIPLES.map((principle) => (
-            <article key={principle.number}>
-              <span>{principle.number}</span>
-              <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
-            </article>
-          ))}
+      <section className="band--orange close-band">
+        <div className="shell close-band__grid">
+          <div>
+            <h2>Want to work with me?</h2>
+          </div>
+          <div className="hero__actions">
+            <a className="btn btn--ink" href="/coaching">
+              Explore coaching
+            </a>
+            <a className="btn btn--outline-ink" href="/manual">
+              Get the free manual
+            </a>
+          </div>
         </div>
       </section>
-
-      <Apply source={source} />
     </>
   );
 }

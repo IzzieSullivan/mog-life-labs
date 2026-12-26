@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0F1115"/>
-  <path d="M14 46V20l9 12 9-12v26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 46V20l9 12 9-12v26" fill="none" stroke="#F05A11" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mog Life Labs">
+  <rect width="64" height="64" fill="#191A1A"/>
+  <g transform="translate(8.2 16.4) scale(0.334)">
+    <g transform="translate(0 100) scale(1 -1)">
+      <polygon fill="#F4F1EB" points="0,0 0,100 20,100 49,62 78,100 98,100 98,20 137,20 137,0 78,0 78,66 49,29 20,66 20,0" transform="matrix(1 0 .22 1 0 0)"/>
+    </g>
+  </g>
 </svg>

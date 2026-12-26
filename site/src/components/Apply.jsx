@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 // TODO: create a form at https://formspree.io and drop the form ID here
 // (or set VITE_FORMSPREE_ID in a .env file) before going live.
@@ -12,6 +13,7 @@ export default function Apply({
   source = 'website',
   landingPage = window.location.pathname,
   compact = false,
+  band = 'paper',
 }) {
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [contactMethod, setContactMethod] = useState('email');
@@ -48,6 +50,7 @@ export default function Apply({
       if (response.ok) {
         setStatus('success');
         form.reset();
+        trackEvent('coaching_inquiry_success', { path: landingPage });
       } else {
         setStatus('error');
       }
@@ -57,27 +60,21 @@ export default function Apply({
   }
 
   return (
-    <div
+    <section
       id="apply"
-      className={`shell bordered-x apply${compact ? ' apply--compact' : ''}`}
+      className={`band--${band} apply${compact ? ' apply--compact' : ''}`}
     >
+      <div className="shell apply__grid">
       <div>
-        <div className="section-eyebrow">See if we're a fit</div>
-        <h2 className="apply__title">
-          Apply.
-          <br />
-          Quit
-          <br />
-          overthinking it.
-        </h2>
+        <h2 className="apply__title">Apply for coaching.</h2>
         <p className="apply__body">
           Spots are limited and I actually read these. Tell me where you're
-          at and where you want to be. If we're a fit, you'll hear from me
-          within 48 hours. If we're not, I'll tell you that too.
+          at and where you want to be. If we're a fit, you'll hear from me.
+          If we're not, I'll tell you that too.
         </p>
         <div className="apply__list">
           <div className="apply__list-item">
-            <span>›</span> Reply within 48 hours, from me
+            <span>›</span> A personal reply, from me
           </div>
           <div className="apply__list-item">
             <span>›</span> No obligation, no hard sell, no spam
@@ -90,19 +87,13 @@ export default function Apply({
       {status === 'success' ? (
         <div className="form-card form-success" role="status" aria-live="polite">
           <div className="form-success__mark" aria-hidden="true">✓</div>
-          <div className="section-eyebrow">Submission confirmed</div>
           <h3 ref={successHeadingRef} className="form-success__title" tabIndex="-1">
             Application received.
           </h3>
           <p className="form-success__body">
-            You did your part. Brian reads every application personally. If it
-            looks like a fit, you&apos;ll hear from <strong>@MogLifeLabs</strong>{' '}
-            within 48 hours.
+            Thanks for reaching out. I&apos;ll read your application and get
+            back to you through your preferred contact method.
           </p>
-          <div className="form-success__status">
-            <span>Response window</span>
-            <strong>Within 48 hours</strong>
-          </div>
           <a
             className="btn btn--form form-success__cta"
             href="https://x.com/MogLifeLabs"
@@ -126,7 +117,7 @@ export default function Apply({
           <div className="form-grid">
             <div className="form-field">
               <label htmlFor="name">Name</label>
-              <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+              <input id="name" name="name" type="text" placeholder="Your name" required />
             </div>
             <div className="form-field">
               <label htmlFor="email">Email (always required)</label>
@@ -185,7 +176,7 @@ export default function Apply({
                 )}
               </div>
             )}
-            <div className="form-field">
+            <div className="form-field form-field--full">
               <label htmlFor="goal">Primary goal</label>
               <select id="goal" name="goal" defaultValue="Get lean / cut">
                 <option>Get lean / cut</option>
@@ -195,24 +186,18 @@ export default function Apply({
                 <option>Contest prep</option>
               </select>
             </div>
-            <div className="form-field">
-              <label htmlFor="seriousness">How serious are you?</label>
-              <select id="seriousness" name="seriousness" defaultValue="All in, let's go">
-                <option>All in, let's go</option>
-                <option>Serious but need a push</option>
-                <option>Just curious for now</option>
-              </select>
-            </div>
             <div className="form-field form-field--full">
-              <label htmlFor="blocker">What's actually been stopping you?</label>
+              <label htmlFor="blocker">Tell me a little about yourself and your goals.</label>
               <textarea
                 id="blocker"
                 name="message"
                 rows="3"
-                placeholder="Be honest. I've heard worse."
               />
             </div>
           </div>
+          <p className="form-privacy-note">
+            Please leave medical records and other sensitive details out of this form.
+          </p>
           <button type="submit" className="btn btn--form" disabled={status === 'submitting'}>
             {status === 'submitting' ? 'Sending…' : 'Send My Application'}
           </button>
@@ -223,10 +208,14 @@ export default function Apply({
           )}
         </form>
         <div className="form-dm">
-          Prefer the DMs? <span>@MogLifeLabs</span> — slide in, come correct.
+          Prefer to chat on X? DM me{' '}
+          <a href="https://x.com/MogLifeLabs" target="_blank" rel="noopener noreferrer">
+            @MogLifeLabs
+          </a>.
         </div>
         </div>
       )}
-    </div>
+      </div>
+    </section>
   );
 }
