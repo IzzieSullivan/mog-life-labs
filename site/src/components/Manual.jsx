@@ -3,16 +3,6 @@ import ManualPreviewGrid from './ManualPreviewGrid';
 import usePageMeta from '../hooks/usePageMeta';
 import { getManualConfig, MANUAL_LANDING_PREVIEWS } from '../data/manualConfig';
 
-const TOPICS = [
-  'Training',
-  'Food',
-  'Tracking',
-  'Recovery',
-  'Walking',
-  'Advanced tools and health context',
-  'Check-ins and coaching',
-];
-
 export default function Manual() {
   const config = getManualConfig();
 
@@ -49,9 +39,7 @@ export default function Manual() {
       a:
         config.mode === 'gumroad' || config.mode === 'payhip'
           ? `You will be taken to ${config.providerLabel} to get your copy. This site does not collect a second email before checkout.`
-          : config.mode === 'direct'
-            ? 'Enter your email on this page. You will get a download link on the confirmation page, and we will also send the manual by email when delivery is configured.'
-            : 'This page is in design preview while fulfillment is being chosen. No email is collected and no file is sent yet.',
+          : 'Enter your email on this page. You will get an instant download link, and a copy can also be sent to your email.',
     },
   ];
 
@@ -119,11 +107,6 @@ export default function Manual() {
         <div className="shell">
           <p className="kicker">What&apos;s inside</p>
           <h2>Questions</h2>
-          <ul className="topic-list">
-            {TOPICS.map((topic) => (
-              <li key={topic}>{topic}</li>
-            ))}
-          </ul>
           <div className="faq">
             {faqs.map((item) => (
               <details key={item.q}>

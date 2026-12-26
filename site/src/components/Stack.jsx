@@ -61,13 +61,22 @@ const PARTNER_ITEMS = [
   },
   {
     number: '06',
-    eyebrow: 'REP Fitness',
-    title: 'Build a gym worth training in.',
-    body: 'Racks, benches, barbells, cable systems, and serious strength equipment for building a home gym that does not feel like a compromise.',
-    note: 'Measure your space, know how you train, and buy the equipment you will still use five years from now.',
-    action: 'Shop REP Fitness',
-    disclosure: 'Paid partner link',
-    href: '',
+    eyebrow: 'Disguised Alpha',
+    title: '10% off your first order.',
+    body: 'Use code MOGLIFE at checkout for 10% off your first Disguised Alpha order.',
+    note: 'Verify each product’s status, intended use, quality information, and legality before purchasing. This is not medical advice; discuss health and treatment decisions with a qualified healthcare provider.',
+    action: 'Shop Disguised Alpha',
+    href: 'https://disguisedalpha.com/',
+    code: 'MOGLIFE',
+  },
+  {
+    number: '07',
+    eyebrow: 'Versa Gripps',
+    title: 'Stop losing the set to your grip.',
+    body: 'All-in-one lifting grips that replace straps, hooks, and gloves. Your grip stays locked in so your back and target muscles do the work. Quick to set and release. Sized by wrist measurement.',
+    note: 'Measure your wrist and pick the right size. A discount code is coming soon.',
+    action: 'Shop Versa Gripps',
+    href: 'https://www.versagripps.com/',
   },
 ];
 
@@ -164,9 +173,6 @@ export default function Stack() {
               ) : (
                 <span className="stack-card__coming-soon">Link coming soon</span>
               )}
-              {item.disclosure && (
-                <span className="stack-card__disclosure">{item.disclosure}</span>
-              )}
             </div>
           </article>
         ))}
@@ -239,6 +245,7 @@ export default function Stack() {
                   </div>
                   <div className="amazon-category__count">
                     <strong>{category.products.length}</strong>
+                    {' '}
                     <span>{category.products.length === 1 ? 'pick' : 'picks'}</span>
                   </div>
                   <span className="amazon-category__toggle" aria-hidden="true" />

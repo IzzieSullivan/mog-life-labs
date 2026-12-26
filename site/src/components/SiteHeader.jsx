@@ -4,7 +4,7 @@ const LINKS = [
   { href: '/manual', label: 'The Manual', page: true },
   { href: '/coaching', label: 'Coaching', page: true },
   { href: '/transformations', label: 'Transformations', page: true },
-  { href: '#coach', label: 'About Brian' },
+  { href: '/about', label: 'About Brian', page: true },
   { href: '/the-stack', label: 'The Stack', page: true },
 ];
 

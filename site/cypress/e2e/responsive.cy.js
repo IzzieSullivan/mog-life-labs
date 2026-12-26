@@ -58,9 +58,7 @@ describe('responsive landing page', () => {
       cy.contains('h1', "What your training and nutrition plan").should('be.visible');
       cy.contains('Not another five-page ebook.').should('be.visible');
       cy.contains('button', 'Send me the manual').should('be.visible');
-      cy.contains('Design preview only. No information is collected.').should(
-        'be.visible'
-      );
+      cy.contains('Training').should('not.exist');
       expectNoOverflow(width);
     });
   });
@@ -89,7 +87,9 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Cronometer').should('be.visible');
       cy.contains('h2', 'Planet Fitness').should('be.visible');
       cy.contains('h2', 'Tesla').should('be.visible');
-      cy.contains('h2', 'REP Fitness').should('be.visible');
+      cy.contains('h2', 'Disguised Alpha').should('be.visible');
+      cy.contains('h2', 'Versa Gripps').should('be.visible');
+      cy.contains('h2', 'REP Fitness').should('not.exist');
       cy.contains('button', 'Copy code').should('be.visible');
       cy.contains('As an Amazon Associate').should('be.visible');
       cy.contains('h3', 'Brian’s shortlist.').should('be.visible');
@@ -102,6 +102,26 @@ describe('responsive landing page', () => {
       );
       expectNoOverflow(width);
     });
+  });
+
+  viewports.forEach(({ label, width, height }) => {
+    it(`renders the about page without horizontal overflow on ${label}`, () => {
+      cy.viewport(width, height);
+      cy.visit('/about');
+
+      cy.contains('h1', "I didn't need a new life.").should('be.visible');
+      cy.contains('About Brian Sullivan').should('be.visible');
+      cy.get('img[src="/images/brian-izzie-about.jpg"]').should('be.visible');
+      expectNoOverflow(width);
+    });
+  });
+
+  it('keeps the desktop nav on one line at 1024px', () => {
+    cy.viewport(1024, 768);
+    cy.visit('/');
+    cy.get('button[aria-label="Open menu"]').should('not.be.visible');
+    cy.get('nav[aria-label="Primary navigation"]').should('be.visible');
+    expectNoOverflow(1024);
   });
 
   viewports.forEach(({ label, width, height }) => {
@@ -175,15 +195,25 @@ describe('responsive landing page', () => {
     cy.get('input[name="email"]').should('not.exist');
   });
 
-  it('keeps the manual preview form from sending email', () => {
+  it('submits the manual form and shows the download state', () => {
     cy.viewport(390, 844);
-    cy.intercept('POST', '/api/manual/request').as('manualRequest');
+    cy.intercept('POST', '/api/manual-download', {
+      statusCode: 200,
+      body: {
+        ok: true,
+        downloadUrl: 'https://example.test/manual.pdf',
+        emailQueued: true,
+      },
+    }).as('manualDownload');
     cy.visit('/manual');
     cy.get('#manual-email').type('preview@example.com');
     cy.contains('button', 'Send me the manual').click();
-    cy.contains('Design preview only. No information is collected.').should(
-      'be.visible'
+    cy.wait('@manualDownload');
+    cy.contains('a', 'Download the manual').should(
+      'have.attr',
+      'href',
+      'https://example.test/manual.pdf'
     );
-    cy.get('@manualRequest.all').should('have.length', 0);
+    cy.contains('button', 'Send to another email').should('be.visible');
   });
 });

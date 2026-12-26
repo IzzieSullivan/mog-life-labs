@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { getManualConfig } from '../data/manualConfig';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MANUAL_API_URL = import.meta.env.VITE_MANUAL_API_URL || '/api/manual-download';
 
 export default function ManualCTA() {
   const config = getManualConfig();
+  const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
+  const [downloadUrl, setDownloadUrl] = useState('');
+  const [emailQueued, setEmailQueued] = useState(false);
 
   if (config.mode === 'gumroad' || config.mode === 'payhip') {
     const cta = config.isPaid ? 'Buy the manual' : 'Get the free manual';
@@ -25,6 +29,16 @@ export default function ManualCTA() {
     );
   }
 
+  function resetForm() {
+    setFirstName('');
+    setEmail('');
+    setWebsite('');
+    setStatus('idle');
+    setMessage('');
+    setDownloadUrl('');
+    setEmailQueued(false);
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     const trimmed = email.trim();
@@ -35,34 +49,23 @@ export default function ManualCTA() {
       return;
     }
 
-    if (config.mode === 'preview') {
-      setStatus('preview');
-      setMessage('Design preview only. No information is collected.');
-      return;
-    }
-
     setStatus('submitting');
     setMessage('');
 
     try {
-      const params = new URLSearchParams(window.location.search);
-      const response = await fetch('/api/manual/request', {
+      const response = await fetch(MANUAL_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           email: trimmed,
-          marketingOptIn,
-          source: {
-            utm_source: params.get('utm_source') || undefined,
-            utm_medium: params.get('utm_medium') || undefined,
-            utm_campaign: params.get('utm_campaign') || undefined,
-          },
-          requestId: crypto.randomUUID(),
+          firstName: firstName.trim(),
+          source: 'manual-page',
+          website,
         }),
       });
       const payload = await response.json().catch(() => ({}));
 
-      if (!response.ok || !payload.ok) {
+      if (!response.ok || !payload.ok || !payload.downloadUrl) {
         setStatus('error');
         setMessage(
           payload.error ||
@@ -71,7 +74,9 @@ export default function ManualCTA() {
         return;
       }
 
-      window.location.assign('/manual/thanks');
+      setDownloadUrl(payload.downloadUrl);
+      setEmailQueued(Boolean(payload.emailQueued));
+      setStatus('success');
     } catch {
       setStatus('error');
       setMessage(
@@ -80,7 +85,27 @@ export default function ManualCTA() {
     }
   }
 
-  const isPreview = config.mode === 'preview';
+  if (status === 'success') {
+    return (
+      <div className="manual-form manual-thanks" id="manual-form">
+        <p className="kicker">The Mog Life Manual</p>
+        <h2>Your copy is ready.</h2>
+        <p>Download the PDF now. Keep this page open until the file starts.</p>
+        <a className="btn btn--primary" href={downloadUrl}>
+          Download the manual
+        </a>
+        <p className="manual-form__banner">
+          The instant link expires in 15 minutes.
+          {emailQueued
+            ? ' The emailed link stays active for 24 hours.'
+            : ''}
+        </p>
+        <button className="btn btn--outline-dark" type="button" onClick={resetForm}>
+          Send to another email
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -90,12 +115,17 @@ export default function ManualCTA() {
       noValidate
       aria-describedby="manual-form-status"
     >
-      {!isPreview ? (
-        <p className="manual-form__banner">
-          We&apos;ll send you the manual and show you a download link. No payment
-          required.
-        </p>
-      ) : null}
+      <label htmlFor="manual-first-name">First name</label>
+      <input
+        id="manual-first-name"
+        name="firstName"
+        type="text"
+        autoComplete="given-name"
+        placeholder="Brian"
+        value={firstName}
+        onChange={(event) => setFirstName(event.target.value)}
+        disabled={status === 'submitting'}
+      />
       <label htmlFor="manual-email">Your email address</label>
       <input
         id="manual-email"
@@ -108,6 +138,18 @@ export default function ManualCTA() {
         required
         disabled={status === 'submitting'}
       />
+      <div className="manual-form__hp" aria-hidden="true">
+        <label htmlFor="manual-website">Website</label>
+        <input
+          id="manual-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </div>
       <button
         className="btn btn--primary"
         type="submit"
@@ -115,21 +157,6 @@ export default function ManualCTA() {
       >
         {status === 'submitting' ? 'Sending…' : 'Send me the manual'}
       </button>
-      <label className="manual-form__optin">
-        <input
-          type="checkbox"
-          name="marketingOptIn"
-          checked={marketingOptIn}
-          onChange={(event) => setMarketingOptIn(event.target.checked)}
-          disabled={status === 'submitting'}
-        />
-        I&apos;d also like to receive future Mog Life tips and updates by email.
-      </label>
-      {isPreview && status !== 'preview' ? (
-        <p className="manual-form__banner">
-          Design preview only. No information is collected.
-        </p>
-      ) : null}
       <p className="manual-form__privacy">
         <a href="/privacy">Privacy draft</a>
       </p>

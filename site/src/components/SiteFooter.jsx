@@ -19,7 +19,7 @@ export default function SiteFooter() {
           <a href="/manual">The Manual</a>
           <a href="/coaching">Coaching</a>
           <a href="/transformations">Transformations</a>
-          <a href="/#coach">About Brian</a>
+          <a href="/about">About Brian</a>
           <a href="/the-stack">The Stack</a>
           <a href="/privacy">Privacy</a>
         </nav>

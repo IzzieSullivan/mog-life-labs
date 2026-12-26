@@ -102,8 +102,19 @@ describe('MOG LIFE LABS app', () => {
     );
   });
 
-  it('renders the manual landing page in safe preview mode', async () => {
+  it('renders the manual landing page and requests a download link', async () => {
     const user = userEvent.setup();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          ok: true,
+          downloadUrl: 'https://example.test/manual.pdf',
+          emailQueued: true,
+        }),
+      })
+    );
     window.history.pushState({}, '', '/manual');
     render(<App />);
 
@@ -117,19 +128,45 @@ describe('MOG LIFE LABS app', () => {
     expect(
       screen.getByRole('heading', { name: /not another five-page ebook/i })
     ).toBeInTheDocument();
+    expect(screen.queryByText('Training')).not.toBeInTheDocument();
     expect(screen.getByLabelText(/your email address/i)).toBeRequired();
     expect(getManualConfig().mode).toBe('preview');
 
     await user.type(screen.getByLabelText(/your email address/i), 'preview@example.com');
     await user.click(screen.getByRole('button', { name: /send me the manual/i }));
 
-    expect(
-      screen.getAllByText(/design preview only. no information is collected/i).length
-    ).toBeGreaterThan(0);
+    expect(await screen.findByRole('link', { name: /download the manual/i })).toHaveAttribute(
+      'href',
+      'https://example.test/manual.pdf'
+    );
+    expect(screen.getByText(/instant link expires in 15 minutes/i)).toBeInTheDocument();
+    expect(screen.getByText(/emailed link stays active for 24 hours/i)).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith(
+      '/api/manual-download',
+      expect.objectContaining({ method: 'POST' })
+    );
     expect(
       screen
         .getByRole('navigation', { name: /primary navigation/i })
         .querySelector('a[href="/manual"]')
+    ).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('renders the standalone about page', () => {
+    window.history.pushState({}, '', '/about');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /i didn't need a new life/i })
+    ).toBeInTheDocument();
+    expect(screen.getByAltText(/brian and izzie sullivan/i)).toHaveAttribute(
+      'src',
+      '/images/brian-izzie-about.jpg'
+    );
+    expect(
+      screen
+        .getByRole('navigation', { name: /primary navigation/i })
+        .querySelector('a[href="/about"]')
     ).toHaveAttribute('aria-current', 'page');
   });
 
@@ -210,6 +247,19 @@ describe('MOG LIFE LABS app', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/mog life newsletter/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/rep fitness/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /disguised alpha/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop disguised alpha/i })
+    ).toHaveAttribute('href', 'https://disguisedalpha.com/');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /versa gripps/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop versa gripps/i })
+    ).toHaveAttribute('href', 'https://www.versagripps.com/');
   });
 
   it('organizes the complete Amazon edit on The Stack', async () => {
@@ -281,6 +331,11 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('$799/Month · Six-Month Commitment')).toBeInTheDocument();
     expect(screen.getByText('Limited Availability')).toBeInTheDocument();
     expect(screen.getByText('Available by application or invitation.')).toBeInTheDocument();
+    expect(screen.getByText('Most popular plan')).toBeInTheDocument();
+    expect(
+      screen.getAllByText('The Mog Life Manual (full 122-page digital client guide)')
+    ).toHaveLength(4);
+    expect(screen.queryByText(/mog life merchandise/i)).not.toBeInTheDocument();
     expect(screen.queryByText('$1,500')).not.toBeInTheDocument();
     expect(screen.queryByText('$2,500')).not.toBeInTheDocument();
     expect(screen.getByText(/regrowing his hair/i)).toBeInTheDocument();

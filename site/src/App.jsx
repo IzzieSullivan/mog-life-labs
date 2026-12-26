@@ -7,6 +7,7 @@ import ManualThanks from './components/ManualThanks';
 import Stack from './components/Stack';
 import Start from './components/Start';
 import Coaching from './components/Coaching';
+import About from './components/About';
 import TransformationsPage from './components/TransformationsPage';
 import Privacy from './components/Privacy';
 import NotFound from './components/NotFound';
@@ -71,7 +72,8 @@ export default function App() {
     content = (
       <Coaching source={source === 'direct' ? 'coaching-page' : source} />
     );
-  } else if (path === '/privacy') content = <Privacy />;
+  } else if (path === '/about') content = <About />;
+  else if (path === '/privacy') content = <Privacy />;
 
   return (
     <div className="page">

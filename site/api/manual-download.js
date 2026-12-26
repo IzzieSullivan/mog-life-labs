@@ -1,0 +1,228 @@
+import { subscribeManualLead } from './_lib/kit.js';
+import {
+  createManualDownloadLink,
+  createManualEmailDownloadLink,
+} from './_lib/r2SignedUrl.js';
+
+const MAX_BODY_BYTES = 4096;
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const hits = new Map();
+
+function readEnv(env, name) {
+  const value = env?.[name];
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function json(res, status, payload, extraHeaders = {}) {
+  res.setHeader('Cache-Control', 'no-store');
+  Object.entries(extraHeaders).forEach(([key, value]) => {
+    res.setHeader(key, value);
+  });
+  return res.status(status).json(payload);
+}
+
+function getHeader(req, name) {
+  const headers = req.headers || {};
+  const direct = headers[name] || headers[name.toLowerCase()];
+  return typeof direct === 'string' ? direct : '';
+}
+
+function getClientIp(req) {
+  const forwarded = getHeader(req, 'x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0].trim();
+  return req.socket?.remoteAddress || req.connection?.remoteAddress || 'unknown';
+}
+
+function allowedOrigins(env) {
+  const configured = readEnv(env, 'ALLOWED_ORIGINS');
+  if (configured) {
+    return configured.split(',').map((value) => value.trim()).filter(Boolean);
+  }
+
+  const origins = [
+    'https://moglifelabs.com',
+    'https://www.moglifelabs.com',
+  ];
+  const vercelUrl = readEnv(env, 'VERCEL_URL');
+  if (vercelUrl) {
+    origins.push(vercelUrl.startsWith('http') ? vercelUrl : `https://${vercelUrl}`);
+  }
+
+  const nodeEnv = readEnv(env, 'NODE_ENV') || process.env.NODE_ENV || '';
+  const vercelEnv = readEnv(env, 'VERCEL_ENV');
+  if (nodeEnv !== 'production' && vercelEnv !== 'production') {
+    origins.push('http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173');
+  }
+
+  return origins;
+}
+
+function originAllowed(origin, env) {
+  if (!origin) return false;
+  return allowedOrigins(env).includes(origin);
+}
+
+async function readBody(req) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    const raw = JSON.stringify(req.body);
+    return { raw, body: req.body, bytes: Buffer.byteLength(raw) };
+  }
+
+  if (typeof req.body === 'string') {
+    return {
+      raw: req.body,
+      body: JSON.parse(req.body || '{}'),
+      bytes: Buffer.byteLength(req.body),
+    };
+  }
+
+  const chunks = [];
+  let bytes = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    bytes += buffer.length;
+    if (bytes > MAX_BODY_BYTES) {
+      return { tooLarge: true, bytes };
+    }
+    chunks.push(buffer);
+  }
+
+  const raw = Buffer.concat(chunks).toString('utf8');
+  return { raw, body: raw ? JSON.parse(raw) : {}, bytes };
+}
+
+function rateLimit(ip, now = Date.now()) {
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const recent = (hits.get(ip) || []).filter((stamp) => stamp > windowStart);
+  if (recent.length >= RATE_LIMIT_MAX) {
+    const retryAfter = Math.max(1, Math.ceil((recent[0] + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    hits.set(ip, recent);
+    return { limited: true, retryAfter };
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  return { limited: false };
+}
+
+export function resetRateLimitForTests() {
+  hits.clear();
+}
+
+async function verifyTurnstile(token, ip, env, fetchImpl) {
+  const secret = readEnv(env, 'TURNSTILE_SECRET_KEY');
+  if (!secret) return true;
+  if (!token) return false;
+
+  const body = new URLSearchParams({
+    secret,
+    response: token,
+  });
+  if (ip && ip !== 'unknown') body.set('remoteip', ip);
+
+  const response = await fetchImpl('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  const payload = await response.json().catch(() => ({}));
+  return Boolean(payload.success);
+}
+
+export default async function handler(req, res, options = {}) {
+  const env = options.env || process.env;
+  const fetchImpl = options.fetchImpl || fetch;
+
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method !== 'POST') {
+    return json(res, 405, { ok: false, error: 'Method not allowed.' }, { Allow: 'POST' });
+  }
+
+  const contentLength = Number.parseInt(getHeader(req, 'content-length'), 10);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return json(res, 413, { ok: false, error: 'Request is too large.' });
+  }
+
+  let parsed;
+  try {
+    parsed = await readBody(req);
+  } catch {
+    return json(res, 400, { ok: false, error: 'Invalid request.' });
+  }
+
+  if (parsed.tooLarge || parsed.bytes > MAX_BODY_BYTES) {
+    return json(res, 413, { ok: false, error: 'Request is too large.' });
+  }
+
+  const origin = getHeader(req, 'origin');
+  if (!originAllowed(origin, env)) {
+    return json(res, 403, { ok: false, error: 'Origin is not allowed.' });
+  }
+
+  const body = parsed.body || {};
+  if (typeof body.website === 'string' && body.website.trim()) {
+    return json(res, 400, { ok: false, error: 'Invalid request.' });
+  }
+
+  const ip = getClientIp(req);
+  const limit = rateLimit(ip);
+  if (limit.limited) {
+    return json(
+      res,
+      429,
+      { ok: false, error: 'Too many requests. Please try again later.' },
+      { 'Retry-After': String(limit.retryAfter) }
+    );
+  }
+
+  const turnstileOk = await verifyTurnstile(body.turnstileToken, ip, env, fetchImpl);
+  if (!turnstileOk) {
+    return json(res, 403, { ok: false, error: 'Verification failed.' });
+  }
+
+  const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const firstName = typeof body.firstName === 'string' ? body.firstName.trim() : '';
+  const source = typeof body.source === 'string' ? body.source.trim() : 'manual-page';
+
+  if (!EMAIL_PATTERN.test(email)) {
+    return json(res, 400, { ok: false, error: 'Enter a valid email address.' });
+  }
+
+  let instant;
+  let emailed;
+  try {
+    instant = createManualDownloadLink(env);
+    emailed = createManualEmailDownloadLink(env);
+  } catch (error) {
+    if (error.code === 'R2_UNCONFIGURED') {
+      return json(res, 503, {
+        ok: false,
+        error: 'Manual delivery is not configured yet.',
+      });
+    }
+    return json(res, 500, { ok: false, error: 'The manual request could not be completed.' });
+  }
+
+  let emailQueued = false;
+  try {
+    const kitResult = await subscribeManualLead(
+      { email, firstName, downloadUrl: emailed.url, source },
+      env,
+      fetchImpl
+    );
+    emailQueued = Boolean(kitResult.ok);
+  } catch {
+    emailQueued = false;
+  }
+
+  return json(res, 200, {
+    ok: true,
+    downloadUrl: instant.url,
+    expiresIn: instant.expiresIn,
+    emailExpiresIn: emailed.expiresIn,
+    emailQueued,
+  });
+}

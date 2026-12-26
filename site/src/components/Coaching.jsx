@@ -104,6 +104,7 @@ function PackageCard({ pkg }) {
     >
       <header className="coaching-package__header">
         <h3>{pkg.name}</h3>
+        {featured ? <p className="coaching-package__tagline">Most popular plan</p> : null}
         <div className="coaching-package__prices">
           {pkg.prices.map((price) => (
             <p className="coaching-package__price" key={price}>
@@ -147,7 +148,9 @@ function PackageCard({ pkg }) {
       <footer className="coaching-package__footer">
         <BestFor text={pkg.bestFor} />
         {pkg.closing && <p className="coaching-package__closing">{pkg.closing}</p>}
-        <a href="#coaching-apply">Apply for coaching</a>
+        <a className="btn btn--primary" href="#coaching-apply">
+          Apply for coaching
+        </a>
       </footer>
     </article>
   );
@@ -246,8 +249,10 @@ export default function Coaching({ source = 'coaching-page' }) {
           ))}
         </div>
         <p className="coaching-medical-note">
-          Coaching does not include medical diagnosis or treatment. Medical
-          concerns are referred to an appropriate licensed healthcare provider.
+          <em>
+            Coaching does not include medical diagnosis or treatment. Medical
+            concerns are referred to an appropriate licensed healthcare provider.
+          </em>
         </p>
         </div>
       </section>
@@ -273,11 +278,20 @@ export default function Coaching({ source = 'coaching-page' }) {
       <div data-testid="coaching-copy">
         <section id="coaching-options" className="band--paper coaching-options">
           <div className="shell">
-          <div className="coaching-section-heading">
-            <h2>{coachingCopy.intro.title}</h2>
-            {coachingCopy.intro.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div className="coaching-intro">
+            <div className="coaching-section-heading">
+              <h2>{coachingCopy.intro.title}</h2>
+              {coachingCopy.intro.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <img
+              className="coaching-intro__photo"
+              src="/photos/brian-after.jpg"
+              alt="Brian Sullivan after, age 41"
+              width="1799"
+              height="2005"
+            />
           </div>
           <div className="coaching-options__grid">
             {coachingCopy.packages.map((pkg) => (
