@@ -1,0 +1,29 @@
+/* Mog Life launch web tokens. Map to your existing app architecture. */
+:root {
+  --ml-ink: #191A1A;
+  --ml-ivory: #F4F1EB;
+  --ml-orange: #E75615;
+  --ml-paper: #F2F1EC;
+  --ml-surface: #FFFFFF;
+  --ml-orange-dark: #B83E0B;
+  --ml-orange-light: #FF8A51;
+  --ml-muted: #595B54;
+  --ml-line: #C3C1B6;
+  --ml-dark-line: #414340;
+  --ml-dark-surface: #262827;
+  --ml-focus: #B83E0B;
+  --ml-focus-dark: #FF8A51;
+  --ml-font-display: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --ml-font-body: "Inter", Arial, sans-serif;
+  --ml-font-data: "DM Mono", monospace;
+  --ml-container: 1330px;
+  --ml-gutter: clamp(20px, 4.5vw, 62px);
+  --ml-section: clamp(44px, 5vw, 76px);
+  --ml-radius: 2px;
+  --ml-button-height: 48px;
+  --ml-h1: clamp(42px, 5.4vw, 78px);
+  --ml-h2: clamp(32px, 4vw, 52px);
+  --ml-h3: clamp(22px, 2.2vw, 30px);
+  --ml-body: clamp(16px, 1.2vw, 18px);
+  --ml-body-leading: 1.55;
+}

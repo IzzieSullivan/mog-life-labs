@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import usePageMeta from '../hooks/usePageMeta';
 import {
   AMAZON_CATEGORIES,
   AMAZON_PRODUCT_COUNT,
@@ -10,12 +11,12 @@ const PARTNER_ITEMS = [
     number: '01',
     eyebrow: 'Vanguard Performance Labs',
     title: 'Get the numbers. Stop guessing.',
-    body: 'Order the bloodwork you want without waiting for your next routine appointment. Choose an individual test or a more comprehensive panel, then schedule your blood draw at a participating Quest Diagnostics location. Use code BRIAN10 for 10% off at checkout.',
+    body: 'Order the bloodwork you want without waiting for your next routine appointment. Choose an individual test or a more comprehensive panel, then schedule your blood draw at a participating Quest Diagnostics location. Use code MOGLIFE for 10% off at checkout.',
     note: 'Bloodwork provides information—not a diagnosis or treatment plan. Review your results with a qualified healthcare professional.',
     action: 'Explore Bloodwork',
     disclosure: 'Paid partner link',
     href: 'https://vanguardperform.com/?ref=moglife',
-    code: 'BRIAN10',
+    code: 'MOGLIFE',
   },
   {
     number: '02',
@@ -60,13 +61,22 @@ const PARTNER_ITEMS = [
   },
   {
     number: '06',
-    eyebrow: 'REP Fitness',
-    title: 'Build a gym worth training in.',
-    body: 'Racks, benches, barbells, cable systems, and serious strength equipment for building a home gym that does not feel like a compromise.',
-    note: 'Measure your space, know how you train, and buy the equipment you will still use five years from now.',
-    action: 'Shop REP Fitness',
-    disclosure: 'Paid partner link',
-    href: '',
+    eyebrow: 'Disguised Alpha',
+    title: '10% off your first order.',
+    body: 'Use code MOGLIFE at checkout for 10% off your first Disguised Alpha order.',
+    note: 'Verify each product’s status, intended use, quality information, and legality before purchasing. This is not medical advice; discuss health and treatment decisions with a qualified healthcare provider.',
+    action: 'Shop Disguised Alpha',
+    href: 'https://disguisedalpha.com/',
+    code: 'MOGLIFE',
+  },
+  {
+    number: '07',
+    eyebrow: 'Versa Gripps',
+    title: 'Stop losing the set to your grip.',
+    body: 'All-in-one lifting grips that replace straps, hooks, and gloves. Your grip stays locked in so your back and target muscles do the work. Quick to set and release. Sized by wrist measurement.',
+    note: 'Measure your wrist and pick the right size. A discount code is coming soon.',
+    action: 'Shop Versa Gripps',
+    href: 'https://www.versagripps.com/',
   },
 ];
 
@@ -108,49 +118,45 @@ function AmazonLink({ product, className = '' }) {
 }
 
 export default function Stack() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const previousCanonical = canonical?.getAttribute('href');
-
-    document.title = 'The Stack — MOG LIFE LABS';
-    canonical?.setAttribute('href', 'https://www.moglifelabs.com/the-stack');
-
-    return () => {
-      document.title = previousTitle;
-      if (previousCanonical) canonical?.setAttribute('href', previousCanonical);
-    };
-  }, []);
+  usePageMeta({
+    title: 'The Stack | Mog Life Labs',
+    description:
+      'Products, services, and resources Brian Sullivan uses, trusts, or thinks are worth knowing about.',
+    canonical: 'https://www.moglifelabs.com/the-stack',
+  });
 
   return (
     <>
-      <section className="shell bordered-x stack-hero">
-        <div className="stack-hero__eyebrow">MOG LIFE · RECOMMENDED</div>
-        <h1 className="stack-hero__title">
-          The <span>Stack.</span>
-        </h1>
+      <section className="band--dark stack-hero">
+        <div className="shell">
+        <p className="kicker kicker--on-dark">Recommended</p>
+        <h1 className="stack-hero__title">The Stack.</h1>
         <p className="stack-hero__lead">The stuff we actually use.</p>
         <p className="stack-hero__body">
           No endless list of sponsored garbage. Just products, services, and
           resources we use, trust, or genuinely think are worth knowing about.
         </p>
         <div className="stack-disclosure" aria-label="Affiliate disclosure">
-          <div className="stack-disclosure__label">A quick heads-up</div>
           <p>
             Some links on this page are paid or referral links. If you buy or
             sign up through one of them, MOG LIFE LABS may earn a commission or
-            referral credit at no additional cost to you. That never decides
+            referral credit at no additional cost to you. I earn a commission if
+            you purchase through some of these links/codes. That never decides
             what makes the list.
           </p>
         </div>
+        </div>
       </section>
 
-      <section className="shell bordered-x stack-grid" aria-label="Recommendations">
+      <section className="band--paper stack-grid" aria-label="Recommendations">
+        <div className="shell stack-grid__inner">
+        <p className="stack-disclosure__lead">
+          I earn a commission if you purchase through some of these links and codes.
+        </p>
         {PARTNER_ITEMS.map((item) => (
           <article className="stack-card" key={item.number}>
             <div className="stack-card__topline">
-              <span>{item.number}</span>
-              <span>MOG PICK</span>
+              <span>{item.number} / MOG PICK</span>
             </div>
             <h2 className="stack-card__name">{item.eyebrow}</h2>
             <h3 className="stack-card__title">{item.title}</h3>
@@ -170,15 +176,14 @@ export default function Stack() {
               ) : (
                 <span className="stack-card__coming-soon">Link coming soon</span>
               )}
-              {item.disclosure && (
-                <span className="stack-card__disclosure">{item.disclosure}</span>
-              )}
             </div>
           </article>
         ))}
+        </div>
       </section>
 
-      <section className="shell bordered-x amazon" aria-labelledby="amazon-title">
+      <section className="band--white amazon" aria-labelledby="amazon-title">
+        <div className="shell">
           <div className="amazon__header">
             <div className="amazon__eyebrow">THE MOG LIFE AMAZON EDIT · {AMAZON_PRODUCT_COUNT} PICKS</div>
             <h2 id="amazon-title">
@@ -192,7 +197,8 @@ export default function Stack() {
             <div className="amazon__disclosure">
               <strong>Paid links:</strong> As an Amazon Associate I earn from qualifying
               purchases. MOG LIFE LABS may earn a commission at no additional cost
-              to you.
+              to you. I earn a commission if you purchase through some of these
+              links/codes.
             </div>
           </div>
 
@@ -242,6 +248,7 @@ export default function Stack() {
                   </div>
                   <div className="amazon-category__count">
                     <strong>{category.products.length}</strong>
+                    {' '}
                     <span>{category.products.length === 1 ? 'pick' : 'picks'}</span>
                   </div>
                   <span className="amazon-category__toggle" aria-hidden="true" />
@@ -269,16 +276,18 @@ export default function Stack() {
               </details>
             ))}
           </div>
+        </div>
         </section>
 
-      <section className="shell bordered-x stack-close">
-        <div className="stack-close__rule" />
+      <section className="band--orange close-band stack-close">
+        <div className="shell">
         <h2>Use your judgment.</h2>
         <p>
           These are recommendations, not commandments. Do your own homework,
           especially with anything involving your health, money, or a major
           purchase.
         </p>
+        </div>
       </section>
     </>
   );

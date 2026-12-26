@@ -1,5 +1,7 @@
 import Apply from './Apply';
 import coachingCopy from '../data/coachingCopy.json';
+import usePageMeta from '../hooks/usePageMeta';
+import { trackEvent } from '../utils/analytics';
 
 const PILLARS = [
   {
@@ -79,18 +81,19 @@ function BestFor({ text }) {
   );
 }
 
-function Choice({ text }) {
+function Choice({ text, index }) {
   const splitAt = text.indexOf(' if ');
-
-  if (splitAt === -1) {
-    return <p className="coaching-guide__choice">{text}</p>;
-  }
-
+  const lead = splitAt === -1 ? text : text.slice(0, splitAt);
+  const tier = lead.replace(/^Choose\s+/i, '').trim();
   return (
-    <p className="coaching-guide__choice">
-      <span>{text.slice(0, splitAt)}</span>
-      {text.slice(splitAt)}
-    </p>
+    <article className="coaching-guide__cell">
+      <span className="coaching-guide__accent" aria-hidden="true" />
+      <p className="coaching-guide__num">{String(index + 1).padStart(2, '0')}</p>
+      <h3 className="coaching-guide__callout">
+        <span>Choose</span> <span>{tier}</span>
+      </h3>
+      <p className="coaching-guide__choice">{text}</p>
+    </article>
   );
 }
 
@@ -103,6 +106,7 @@ function PackageCard({ pkg }) {
     >
       <header className="coaching-package__header">
         <h3>{pkg.name}</h3>
+        {featured ? <p className="coaching-package__tagline">Most popular plan</p> : null}
         <div className="coaching-package__prices">
           {pkg.prices.map((price) => (
             <p className="coaching-package__price" key={price}>
@@ -146,50 +150,72 @@ function PackageCard({ pkg }) {
       <footer className="coaching-package__footer">
         <BestFor text={pkg.bestFor} />
         {pkg.closing && <p className="coaching-package__closing">{pkg.closing}</p>}
-        <a href="#coaching-apply">Apply for coaching</a>
+        <a
+          className="btn btn--primary"
+          href="#coaching-apply"
+          onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+        >
+          Apply for coaching
+        </a>
       </footer>
     </article>
   );
 }
 
 export default function Coaching({ source = 'coaching-page' }) {
+  usePageMeta({
+    title: 'Coaching | Mog Life Labs',
+    description:
+      'Individualized training, nutrition and coaching that fit the life you already have.',
+    canonical: 'https://www.moglifelabs.com/coaching',
+  });
+
   return (
     <>
-      <section className="shell bordered-x coaching-hero">
-        <div className="coaching-hero__eyebrow">Individualized online coaching</div>
+      <section className="band--dark coaching-hero">
+        <div className="shell">
+        <p className="kicker kicker--on-dark">Individualized online coaching</p>
         <h1 className="coaching-hero__title">
-          Build the body.
-          <br />
-          <span>Improve the whole man.</span>
+          Coaching built around the life you already have.
         </h1>
         <p className="coaching-hero__lead">
-          Aesthetics-first coaching for your physique, vitality and the way you
-          show up. Training and nutrition are part of the system — not the
-          entire system.
+          Person-specific training, nutrition, feedback and ongoing support.
+          Training and nutrition are part of the system — not the entire
+          system.
         </p>
-        <div className="coaching-hero__actions">
-          <a className="btn btn--hero" href="#coaching-options">
-            See Coaching Options
+        <div className="hero__actions">
+          <a className="btn btn--primary" href="#coaching-options">
+            See coaching options
           </a>
-          <a className="link-underline" href="#coaching-apply">
-            Apply Now
+          <a
+            className="btn btn--outline"
+            href="#coaching-apply"
+            onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+          >
+            Apply now
           </a>
+        </div>
         </div>
       </section>
 
-      <section className="shell bordered-x coaching-pillars" aria-label="Coaching pillars">
-        {PILLARS.map((pillar) => (
-          <article className="coaching-pillar" key={pillar.title}>
-            <span>{pillar.number}</span>
-            <h2>{pillar.title}</h2>
-            <p>{pillar.body}</p>
-          </article>
-        ))}
+      <section className="band--white coaching-pillars" aria-label="Coaching pillars">
+        <div className="shell">
+          <div className="pillar-grid">
+            {PILLARS.map((pillar) => (
+              <article className="coaching-pillar" key={pillar.title}>
+                <p className="pillar-grid__num">{pillar.number} / {pillar.title}</p>
+                <h2>{pillar.title}</h2>
+                <p>{pillar.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="shell bordered-x coaching-more">
+      <section className="band--paper coaching-more">
+        <div className="shell coaching-more__grid">
         <div>
-          <div className="section-eyebrow">It&apos;s bigger than the gym</div>
+          <p className="kicker">It&apos;s bigger than the gym</p>
           <h2>Look better. Feel sharper. Run your life better.</h2>
         </div>
         <div className="coaching-more__copy">
@@ -211,11 +237,13 @@ export default function Coaching({ source = 'coaching-page' }) {
             provider.
           </p>
         </div>
+        </div>
       </section>
 
-      <section className="shell bordered-x coaching-included">
+      <section className="band--paper coaching-included">
+        <div className="shell">
         <div className="coaching-section-heading">
-          <div className="section-eyebrow">What coaching includes</div>
+          <p className="kicker">What coaching includes</p>
           <h2>No template. No autopilot.</h2>
           <p>
             Clear direction, direct access and ongoing adjustments based on
@@ -231,14 +259,18 @@ export default function Coaching({ source = 'coaching-page' }) {
           ))}
         </div>
         <p className="coaching-medical-note">
-          Coaching does not include medical diagnosis or treatment. Medical
-          concerns are referred to an appropriate licensed healthcare provider.
+          <em>
+            Coaching does not include medical diagnosis or treatment. Medical
+            concerns are referred to an appropriate licensed healthcare provider.
+          </em>
         </p>
+        </div>
       </section>
 
-      <section className="shell bordered-x coaching-process">
+      <section className="band--raised coaching-process">
+        <div className="shell">
         <div className="coaching-section-heading">
-          <div className="section-eyebrow">How it works</div>
+          <p className="kicker">How it works</p>
           <h2>Assess. Execute. Adjust.</h2>
         </div>
         <div className="coaching-process__grid">
@@ -250,47 +282,69 @@ export default function Coaching({ source = 'coaching-page' }) {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
       <div data-testid="coaching-copy">
-        <section id="coaching-options" className="shell bordered-x coaching-options">
-          <div className="coaching-section-heading">
-            <h2>{coachingCopy.intro.title}</h2>
-            {coachingCopy.intro.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+        <section id="coaching-options" className="band--paper coaching-options">
+          <div className="shell">
+          <div className="coaching-intro">
+            <div className="coaching-section-heading">
+              <h2>{coachingCopy.intro.title}</h2>
+              {coachingCopy.intro.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <img
+              className="coaching-intro__photo"
+              src="/photos/brian-after.jpg"
+              alt="Brian Sullivan after, age 41"
+              width="1799"
+              height="2005"
+            />
           </div>
           <div className="coaching-options__grid">
             {coachingCopy.packages.map((pkg) => (
               <PackageCard key={pkg.name} pkg={pkg} />
             ))}
           </div>
+          </div>
         </section>
 
-        <section className="shell bordered-x coaching-guide" aria-labelledby="coaching-guide-title">
+        <section className="band--white coaching-guide" aria-labelledby="coaching-guide-title">
+          <div className="shell">
+          <p className="kicker">Find your fit</p>
           <h2 id="coaching-guide-title">{coachingCopy.guide.title}</h2>
           <div className="coaching-guide__grid">
-            {coachingCopy.guide.choices.map((choice) => (
-              <Choice key={choice} text={choice} />
+            {coachingCopy.guide.choices.map((choice, index) => (
+              <Choice key={choice} text={choice} index={index} />
             ))}
           </div>
           <p className="coaching-guide__closing">{coachingCopy.guide.closing}</p>
+          </div>
         </section>
 
-        <section className="shell bordered-x coaching-ready" aria-labelledby="coaching-ready-title">
+        <section className="band--paper coaching-ready" aria-labelledby="coaching-ready-title">
+          <div className="shell closing-split">
           <div>
             <h2 id="coaching-ready-title">{coachingCopy.start.title}</h2>
             <p>{coachingCopy.start.body}</p>
           </div>
-          <a className="btn btn--hero" href="#coaching-apply">
+          <a
+            className="btn btn--primary"
+            href="#coaching-apply"
+            onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+          >
             Apply Now
           </a>
+          </div>
         </section>
       </div>
 
-      <section className="shell bordered-x coaching-expectation">
+      <section className="band--raised coaching-expectation">
+        <div className="shell">
         <div>
-          <div className="section-eyebrow">Your side of the deal</div>
+          <p className="kicker">Your side of the deal</p>
           <h2>Communicate honestly. Execute consistently.</h2>
         </div>
         <p>
@@ -299,11 +353,24 @@ export default function Coaching({ source = 'coaching-page' }) {
           honest when something is not working. Collaborative does not mean
           casual.
         </p>
+        </div>
       </section>
 
       <div id="coaching-apply">
-        <Apply source={source} landingPage="/coaching" />
+        <Apply source={source} landingPage="/coaching" band="white" />
       </div>
+
+      <section className="band--orange close-band">
+        <div className="shell close-band__grid">
+          <div>
+            <h2>Not ready for coaching? Start with the manual.</h2>
+            <p>The Mog Life Manual is the practical reference I originally wrote for clients.</p>
+          </div>
+          <a className="btn btn--ink" href="/manual">
+            Get the free manual
+          </a>
+        </div>
+      </section>
     </>
   );
 }

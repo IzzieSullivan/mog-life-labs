@@ -3,7 +3,7 @@ export const TRANSFORMATION_CASES = [
     id: 'brian',
     name: 'Brian',
     label: 'Founder',
-    meta: '1 year',
+    meta: '~16 months (ages 40–41)',
     before: '/images/transformations/brian-before.jpg',
     after: '/images/transformations/brian-after.jpg',
     beforePosition: 'center center',

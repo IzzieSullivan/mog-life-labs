@@ -1,8 +1,8 @@
-# MOG LIFE LABS
+# Mog Life Labs
 
-Brian's physique-coaching lead-gen site. Single page: hero, transformations,
-"the deal," about, application form, footer. React + Vite, no backend —
-the application form posts to Formspree.
+Brian Sullivan's launch-era site: The Mog Life Manual as the front door, plus
+individualized coaching. React + Vite. Coaching applications still post to
+Formspree.
 
 ## Develop
 
@@ -11,43 +11,34 @@ npm install
 npm run dev
 ```
 
-## Before deploying
+## Environment
 
-1. **Form submissions.** Create a form at [formspree.io](https://formspree.io),
-   copy its form ID, and put it in a `.env` file:
+Copy `.env.example` to `.env`.
 
-   ```bash
-   cp .env.example .env
-   # then edit .env and set VITE_FORMSPREE_ID
-   ```
+1. **Form submissions.** Set `VITE_FORMSPREE_ID`. Until this is set, the
+   coaching form shows an error state instead of sending.
+2. **Video-call scheduling.** `VITE_CALENDLY_URL` defaults to the existing
+   30-minute Calendly event.
+3. **Manual fulfillment.** Default `VITE_MANUAL_PROVIDER=preview`. Preview
+   mode does not collect email, send mail, or publish the PDF.
 
-   Until this is set, the form shows an error state on submit instead of
-   sending anywhere.
+   | Provider | What `/manual` shows |
+   |---|---|
+   | `preview` | Design-preview form. No information is collected. |
+   | `gumroad` / `payhip` | Hosted checkout button. Requires `VITE_MANUAL_CHECKOUT_URL`. |
+   | `direct` | Email form. Requires `VITE_MANUAL_DOWNLOAD_URL` and a configured server delivery path. |
 
-2. **Video-call scheduling.** The form defaults to the MOG LIFE LABS 30-minute
-   Calendly event. Set `VITE_CALENDLY_URL` in the same `.env` file only if that
-   event URL changes. The link is shown to applicants who choose a video call
-   and included with their Formspree submission.
-
-3. **Photos.** Every image slot (`hero__photo`, `tcard__photos` before/after,
-   `coach__photo`) is a striped placeholder labeled in brackets, e.g.
-   `[ hero photo — Brian, gym ]`. Swap these for real photos in
-   `src/components/Hero.jsx`, `Transformations.jsx`, and `Coach.jsx`.
-
-4. **Transformation numbers.** `src/components/Transformations.jsx` has
-   three placeholder client results (Marcus D., Priya R., Jordan T.).
-   Replace with real clients once available, or swap the section for
-   Brian's own transformation.
-
-5. **Instagram link.** The footer's Instagram pill is a placeholder
-   (`href="#"`) in `src/components/Footer.jsx` — drop in the real URL.
+   If a hosted or direct mode is selected without the required URL, the page
+   falls back to preview.
 
 ## Build
 
 ```bash
+npm run lint
+npm run test
 npm run build
-npm run preview   # sanity-check the production build locally
+npm run test:e2e
 ```
 
-Output goes to `dist/` — deploy that folder to any static host (Netlify,
-Vercel, Cloudflare Pages, S3, etc).
+Output goes to `dist/`. Do not deploy production, change DNS, or publish the
+manual PDF without owner approval.

@@ -15,6 +15,30 @@
     {
       "source": "/start/:path*",
       "destination": "/index.html"
+    },
+    {
+      "source": "/manual",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/manual/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy/:path*",
+      "destination": "/index.html"
     }
   ]
 }

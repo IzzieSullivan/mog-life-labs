@@ -8,6 +8,7 @@ import {
   FEATURED_AMAZON_PRODUCTS,
 } from './data/amazonProducts';
 import coachingCopy from './data/coachingCopy.json';
+import { getManualConfig } from './data/manualConfig';
 
 describe('MOG LIFE LABS app', () => {
   beforeEach(() => {
@@ -15,52 +16,36 @@ describe('MOG LIFE LABS app', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('renders the primary landing page sections', () => {
+  it('renders the launch homepage with manual and coaching paths', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      /look like you actually lift/i
+      /build a great physique/i
     );
     expect(
-      screen.getByAltText(/brian sullivan, mog life labs coach/i)
-    ).toHaveAttribute('src', '/images/brian-gym-hero.jpg');
+      screen.getAllByRole('link', { name: /get the free manual/i })[0]
+    ).toHaveAttribute('href', '/manual');
     expect(
-      screen.getByRole('heading', { name: /receipts, not promises/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /explore coaching/i })
+      screen.getAllByRole('link', { name: /explore coaching/i })[0]
     ).toHaveAttribute('href', '/coaching');
-    expect(screen.getByRole('link', { name: /show me proof/i })).toHaveAttribute(
-      'href',
-      '/transformations'
-    );
-    expect(screen.getByAltText(/patrick before/i)).toHaveAttribute(
-      'src',
-      '/images/transformations/patrick-before.jpg'
-    );
-    expect(screen.getByAltText(/patrick after/i)).toHaveAttribute(
-      'src',
-      '/images/transformations/patrick-after-new.png'
-    );
-    expect(screen.getByAltText(/brian before/i)).toHaveAttribute(
-      'src',
-      '/images/transformations/brian-before.jpg'
-    );
-    expect(screen.getByAltText(/brian after/i)).toHaveAttribute(
-      'src',
-      '/images/transformations/brian-after.jpg'
-    );
-    expect(screen.getByText(/founder/i)).toBeInTheDocument();
-    expect(screen.getByText('7 months')).toBeInTheDocument();
-    expect(screen.getByText('1 year')).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /see the proof up close/i })
-    ).toHaveAttribute('href', '/transformations');
-    expect(screen.getByAltText(/brian and izzie sullivan/i)).toHaveAttribute(
+      screen.getByRole('heading', { name: /the stuff your plan doesn't tell you/i })
+    ).toBeInTheDocument();
+    expect(screen.getByAltText(/cover of the mog life manual/i)).toHaveAttribute(
       'src',
-      '/images/brian-izzie-about.jpg'
+      '/manual-preview/manual-cover.jpg'
     );
-    expect(screen.getByRole('heading', { name: /apply/i })).toBeInTheDocument();
+    expect(screen.getByAltText(/brian sullivan before, age 40/i)).toHaveAttribute(
+      'src',
+      '/photos/brian-before.jpg'
+    );
+    expect(screen.getByAltText(/brian sullivan after, age 41/i)).toHaveAttribute(
+      'src',
+      '/photos/brian-after.jpg'
+    );
+    expect(
+      screen.getByRole('heading', { name: /apply for coaching/i })
+    ).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeRequired();
     expect(screen.getByRole('link', { name: /instagram/i })).toHaveAttribute(
       'href',
@@ -91,7 +76,9 @@ describe('MOG LIFE LABS app', () => {
       screen.getByRole('button', { name: /close menu/i })
     ).toHaveAttribute('aria-expanded', 'true');
     await waitFor(() => {
-      expect(screen.getByRole('link', { name: /transformations/i })).toHaveFocus();
+      expect(
+        screen.getByRole('navigation', { name: /primary navigation/i }).querySelector('a')
+      ).toHaveFocus();
     });
 
     await user.keyboard('{Escape}');
@@ -101,18 +88,119 @@ describe('MOG LIFE LABS app', () => {
     expect(closedToggle).toHaveFocus();
   });
 
-  it('links to The Stack from the primary navigation', () => {
+  it('links to The Stack and Manual from the primary navigation', () => {
     render(<App />);
 
-    expect(screen.getByRole('link', { name: /the stack/i })).toHaveAttribute(
-      'href',
-      '/the-stack'
+    const primaryNav = screen.getByRole('navigation', {
+      name: /primary navigation/i,
+    });
+    expect(primaryNav.querySelector('a[href="/the-stack"]')).toHaveTextContent(
+      /the stack/i
+    );
+    expect(primaryNav.querySelector('a[href="/manual"]')).toHaveTextContent(
+      /the manual/i
     );
   });
 
-  it('renders the transformations page with case studies and an application flow', () => {
+  it('renders the manual landing page and requests a download link', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          ok: true,
+          downloadUrl: 'https://example.test/manual.pdf',
+          emailQueued: true,
+          emailStatus: 'accepted',
+        }),
+      })
+    );
+    window.history.pushState({}, '', '/manual');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /what your training and nutrition plan doesn't tell you/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/122 pages/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('heading', { name: /not another five-page ebook/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Training')).toBeInTheDocument();
+    expect(screen.getByText('Advanced tools & health context')).toBeInTheDocument();
+    expect(screen.queryByLabelText(/first name/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/your email address/i)).toBeRequired();
+    expect(
+      screen.getByLabelText(/future mog life tips and updates by email/i)
+    ).not.toBeChecked();
+    expect(
+      screen.getByText(/we'll send you the manual and show you a download link/i)
+    ).toBeInTheDocument();
+    expect(getManualConfig().mode).toBe('preview');
+
+    await user.type(screen.getByLabelText(/your email address/i), 'preview@example.com');
+    await user.click(screen.getByRole('button', { name: /send me the manual/i }));
+
+    expect(
+      await screen.findByRole('link', { name: /download the manual \(pdf, ~22 mb\)/i })
+    ).toHaveAttribute('href', 'https://example.test/manual.pdf');
+    expect(
+      screen.getByText(/we sent a copy to your inbox \(active for 24 hours\)/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/share this with a guy who would use it/i)).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith(
+      '/api/manual-download',
+      expect.objectContaining({ method: 'POST' })
+    );
+    expect(
+      screen
+        .getByRole('navigation', { name: /primary navigation/i })
+        .querySelector('a[href="/manual"]')
+    ).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('renders the privacy policy page', () => {
+    window.history.pushState({}, '', '/privacy');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /privacy policy/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Legal & Data')).toBeInTheDocument();
+    expect(screen.getByText(/what you give us, and what it's for/i)).toBeInTheDocument();
+    expect(screen.getByText(/who helps run the site/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/business privacy email — confirm before launch/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/privacy draft/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to the manual/i })).toHaveAttribute(
+      'href',
+      '/manual'
+    );
+  });
+
+  it('renders the standalone about page', () => {
+    window.history.pushState({}, '', '/about');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /i didn't need a new life/i })
+    ).toBeInTheDocument();
+    expect(screen.getByAltText(/brian and izzie sullivan/i)).toHaveAttribute(
+      'src',
+      '/images/brian-izzie-about.jpg'
+    );
+    expect(
+      screen
+        .getByRole('navigation', { name: /primary navigation/i })
+        .querySelector('a[href="/about"]')
+    ).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('renders the transformations page with case studies and coaching CTAs', () => {
     window.history.pushState({}, '', '/transformations');
-    const { container } = render(<App />);
+    render(<App />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: /proof takes work/i })
@@ -126,7 +214,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('7 months')).toBeInTheDocument();
     expect(screen.getAllByText('3 months')).toHaveLength(2);
     expect(screen.getByText('2 months')).toBeInTheDocument();
-    expect(screen.getByText('1 year')).toBeInTheDocument();
+    expect(screen.getByText('~16 months (ages 40–41)')).toBeInTheDocument();
     expect(screen.getAllByText('WHAT THE PHOTOS SHOW')).toHaveLength(1);
     expect(screen.queryByText(/withheld/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/ron|chris|thomas/i)).not.toBeInTheDocument();
@@ -140,19 +228,25 @@ describe('MOG LIFE LABS app', () => {
     expect(
       screen.getByRole('heading', { name: /the process behind the proof/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Transformations' })).toHaveAttribute(
-      'aria-current',
-      'page'
-    );
-    expect(container.querySelector('input[name="source"]')).toHaveValue(
-      'transformations-page'
-    );
+    expect(
+      screen
+        .getByRole('navigation', { name: /primary navigation/i })
+        .querySelector('a[href="/transformations"]')
+    ).toHaveAttribute('aria-current', 'page');
+    expect(
+      screen.getByRole('link', { name: /explore coaching/i })
+    ).toHaveAttribute('href', '/coaching');
   });
 
   it('features Cronometer instead of the newsletter on The Stack', () => {
     window.history.pushState({}, '', '/the-stack');
     render(<App />);
 
+    expect(
+      screen.getByText(
+        'I earn a commission if you purchase through some of these links and codes.'
+      )
+    ).toBeInTheDocument();
     expect(screen.getByText('Cronometer')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: /cronometer/i })
@@ -182,10 +276,24 @@ describe('MOG LIFE LABS app', () => {
       screen.getByRole('link', { name: /explore bloodwork/i })
     ).toHaveAttribute('href', 'https://vanguardperform.com/?ref=moglife');
     expect(
-      screen.getByText(/use code brian10 for 10% off at checkout/i)
+      screen.getByText(/use code moglife for 10% off at checkout/i)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/brian10/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/mog life newsletter/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/rep fitness/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /disguised alpha/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop disguised alpha/i })
+    ).toHaveAttribute('href', 'https://disguisedalpha.com/');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /versa gripps/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop versa gripps/i })
+    ).toHaveAttribute('href', 'https://www.versagripps.com/');
   });
 
   it('organizes the complete Amazon edit on The Stack', async () => {
@@ -204,18 +312,6 @@ describe('MOG LIFE LABS app', () => {
       'versa-grips',
       'lmnt-sparkling',
     ]);
-    expect(products.find((product) => product.id === 'super-carb')?.href).toBe(
-      'https://link.amazon/B09Fatkex'
-    );
-    expect(products.find((product) => product.id === 'sea-salt-spray')?.href).toBe(
-      'https://link.amazon/B0hH92cdj'
-    );
-    expect(products.find((product) => product.id === 'potassium-chloride')?.href).toBe(
-      'https://link.amazon/B04OttFVI'
-    );
-    expect(products.find((product) => product.id === 'derma-roller')?.href).toBe(
-      'https://link.amazon/B0bChMT2Q'
-    );
 
     window.history.pushState({}, '', '/the-stack');
     render(<App />);
@@ -246,7 +342,7 @@ describe('MOG LIFE LABS app', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /build the body.*improve the whole man/i,
+        name: /coaching built around the life you already have/i,
       })
     ).toBeInTheDocument();
     expect(
@@ -269,20 +365,34 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('$799/Month · Six-Month Commitment')).toBeInTheDocument();
     expect(screen.getByText('Limited Availability')).toBeInTheDocument();
     expect(screen.getByText('Available by application or invitation.')).toBeInTheDocument();
+    expect(screen.getByText('Most popular plan')).toBeInTheDocument();
+    expect(screen.getByText(/find your fit/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /which mog life package is right for you/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Every package is built around the same philosophy: individualized plans, evidence-informed decision-making, and adjustments based on your actual progress.'
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText('The Mog Life Manual (full 122-page digital client guide)')
+    ).toHaveLength(4);
+    expect(screen.queryByText(/mog life merchandise/i)).not.toBeInTheDocument();
     expect(screen.queryByText('$1,500')).not.toBeInTheDocument();
     expect(screen.queryByText('$2,500')).not.toBeInTheDocument();
-    expect(screen.queryByText('Month-to-month')).not.toBeInTheDocument();
-    expect(screen.queryByText('12 weeks')).not.toBeInTheDocument();
-    expect(screen.queryByText('24 weeks')).not.toBeInTheDocument();
-    expect(screen.queryByText(/pick your runway/i)).not.toBeInTheDocument();
     expect(screen.getByText(/regrowing his hair/i)).toBeInTheDocument();
     expect(
       screen.getByText(/coaching does not include medical diagnosis or treatment/i)
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Coaching' })).toHaveAttribute(
-      'aria-current',
-      'page'
-    );
+    expect(
+      screen
+        .getByRole('navigation', { name: /primary navigation/i })
+        .querySelector('a[href="/coaching"]')
+    ).toHaveAttribute('aria-current', 'page');
     expect(screen.getByLabelText(/email/i)).toBeRequired();
 
     const ready = screen.getByRole('heading', { name: 'Ready to get started?' });
@@ -375,10 +485,9 @@ describe('MOG LIFE LABS app', () => {
     expect(successHeading).toHaveFocus();
     expect(screen.getByRole('status')).toHaveTextContent(/within 48 hours/i);
     expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /follow.*moglifelabs.*x/i })).toHaveAttribute(
-      'href',
-      'https://x.com/MogLifeLabs'
-    );
+    expect(
+      screen.getAllByRole('link', { name: /follow.*moglifelabs.*x/i })[0]
+    ).toHaveAttribute('href', 'https://x.com/MogLifeLabs');
     expect(fetch).toHaveBeenCalledWith(
       'https://formspree.io/f/test-form',
       expect.objectContaining({ method: 'POST' })

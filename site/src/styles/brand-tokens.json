@@ -1,0 +1,42 @@
+{
+  "brand": "Mog Life Labs",
+  "version": "launch-2026-12-26",
+  "colors": {
+    "ink": "#191A1A",
+    "ivory": "#F4F1EB",
+    "orange": "#E75615",
+    "paper": "#F2F1EC",
+    "surface": "#FFFFFF",
+    "orange-dark": "#B83E0B",
+    "orange-light": "#FF8A51",
+    "muted": "#595B54",
+    "line": "#C3C1B6",
+    "dark-line": "#414340",
+    "dark-surface": "#262827",
+    "focus": "#B83E0B",
+    "focus-dark": "#FF8A51"
+  },
+  "fonts": {
+    "display": "Oswald",
+    "body": "Inter",
+    "data": "DM Mono",
+    "secondary": "Barlow Condensed",
+    "editorial": "Space Grotesk",
+    "handwritten": "Caveat"
+  },
+  "layout": {
+    "containerMax": "1330px",
+    "gutter": "clamp(20px, 4.5vw, 62px)",
+    "sectionPadding": "clamp(44px, 5vw, 76px)",
+    "buttonMinHeight": "48px",
+    "borderRadius": "2px"
+  },
+  "type": {
+    "h1": "clamp(42px, 5.4vw, 78px)",
+    "h2": "clamp(32px, 4vw, 52px)",
+    "h3": "clamp(22px, 2.2vw, 30px)",
+    "body": "clamp(16px, 1.2vw, 18px)",
+    "label": "13px",
+    "bodyLineHeight": "1.55"
+  }
+}

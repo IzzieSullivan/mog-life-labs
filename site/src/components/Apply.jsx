@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 // TODO: create a form at https://formspree.io and drop the form ID here
 // (or set VITE_FORMSPREE_ID in a .env file) before going live.
@@ -12,6 +13,7 @@ export default function Apply({
   source = 'website',
   landingPage = window.location.pathname,
   compact = false,
+  band = 'paper',
 }) {
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [contactMethod, setContactMethod] = useState('email');
@@ -48,6 +50,7 @@ export default function Apply({
       if (response.ok) {
         setStatus('success');
         form.reset();
+        trackEvent('coaching_inquiry_success', { path: landingPage });
       } else {
         setStatus('error');
       }
@@ -57,19 +60,14 @@ export default function Apply({
   }
 
   return (
-    <div
+    <section
       id="apply"
-      className={`shell bordered-x apply${compact ? ' apply--compact' : ''}`}
+      className={`band--${band} apply${compact ? ' apply--compact' : ''}`}
     >
+      <div className="shell apply__grid">
       <div>
-        <div className="section-eyebrow">See if we're a fit</div>
-        <h2 className="apply__title">
-          Apply.
-          <br />
-          Quit
-          <br />
-          overthinking it.
-        </h2>
+        <p className="kicker">See if we're a fit</p>
+        <h2 className="apply__title">Apply for coaching.</h2>
         <p className="apply__body">
           Spots are limited and I actually read these. Tell me where you're
           at and where you want to be. If we're a fit, you'll hear from me
@@ -90,7 +88,7 @@ export default function Apply({
       {status === 'success' ? (
         <div className="form-card form-success" role="status" aria-live="polite">
           <div className="form-success__mark" aria-hidden="true">✓</div>
-          <div className="section-eyebrow">Submission confirmed</div>
+          <p className="kicker">Submission confirmed</p>
           <h3 ref={successHeadingRef} className="form-success__title" tabIndex="-1">
             Application received.
           </h3>
@@ -227,6 +225,7 @@ export default function Apply({
         </div>
         </div>
       )}
-    </div>
+      </div>
+    </section>
   );
 }
