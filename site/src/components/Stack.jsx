@@ -150,6 +150,9 @@ export default function Stack() {
 
       <section className="band--paper stack-grid" aria-label="Recommendations">
         <div className="shell stack-grid__inner">
+        <p className="stack-disclosure__lead">
+          I earn a commission if you purchase through some of these links and codes.
+        </p>
         {PARTNER_ITEMS.map((item) => (
           <article className="stack-card" key={item.number}>
             <div className="stack-card__topline">

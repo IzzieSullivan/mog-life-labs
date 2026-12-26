@@ -40,7 +40,7 @@ function createReq({
   origin = 'http://localhost:5173',
   body = {
     email: 'brian@example.com',
-    firstName: 'Brian',
+    marketingOptIn: false,
     source: 'manual-page',
     website: '',
   },
@@ -189,7 +189,7 @@ describe('POST /api/manual-download', () => {
       createReq({
         body: {
           email: 'brian@example.com',
-          firstName: 'Brian',
+          marketingOptIn: false,
           source: 'manual-page',
           website: 'https://spam.example',
         },
@@ -222,7 +222,7 @@ describe('POST /api/manual-download', () => {
       createReq({
         body: {
           email: 'brian@example.com',
-          firstName: 'Brian',
+          marketingOptIn: false,
           source: 'manual-page',
           website: '',
           turnstileToken: 'ok-token',
@@ -240,12 +240,16 @@ describe('POST /api/manual-download', () => {
     expect(res.statusCode).toBe(503);
   });
 
-  it('rejects a non-existent mail domain without minting a link or calling Kit', async () => {
+  it('rejects a non-existent mail domain without minting a link or calling Brevo', async () => {
     const fetchImpl = vi.fn();
     const dns = createDnsStub({ mxError: dnsError('ENOTFOUND') });
     const res = await invoke(
       createReq(),
-      { ...TEST_ENV, KIT_API_KEY: 'kit-key' },
+      {
+        ...TEST_ENV,
+        BREVO_API_KEY: 'brevo-key',
+        BREVO_SENDER_EMAIL: 'brian@moglifelabs.com',
+      },
       fetchImpl,
       dns
     );
@@ -328,18 +332,100 @@ describe('POST /api/manual-download', () => {
   });
 
   it('returns dual download TTLs on success', async () => {
-    const fetchImpl = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ subscriber: { id: 1 } }),
-    });
-    const res = await invoke(createReq(), { ...TEST_ENV, KIT_API_KEY: 'kit-key' }, fetchImpl);
+    const res = await invoke(createReq());
 
     expect(res.statusCode).toBe(200);
     expect(res.body.ok).toBe(true);
     expect(res.body.expiresIn).toBe(900);
     expect(res.body.emailExpiresIn).toBe(86400);
     expect(res.body.downloadUrl).toContain('X-Amz-Expires=900');
+    expect(res.body.emailQueued).toBe(false);
+    expect(res.body.emailStatus).toBe('not_sent');
+    expect(res.body.marketingState).toBe('not_requested');
+  });
+
+  it('sends the manual through Brevo without leaking the API key', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ messageId: 'msg-1' }),
+    });
+    const res = await invoke(
+      createReq({
+        body: {
+          email: 'brian@example.com',
+          marketingOptIn: false,
+          source: { utm_source: 'x', utm_medium: 'social', email: 'leak@example.com' },
+          website: '',
+        },
+      }),
+      {
+        ...TEST_ENV,
+        BREVO_API_KEY: 'brevo-secret',
+        BREVO_SENDER_EMAIL: 'brian@moglifelabs.com',
+        BREVO_REQUEST_LIST_ID: '12',
+        BREVO_MARKETING_LIST_ID: '34',
+      },
+      fetchImpl
+    );
+
+    expect(res.statusCode).toBe(200);
     expect(res.body.emailQueued).toBe(true);
-    expect(JSON.stringify(res.body)).not.toContain('kit-key');
+    expect(res.body.emailStatus).toBe('accepted');
+    expect(res.body.marketingState).toBe('not_requested');
+    expect(JSON.stringify(res.body)).not.toContain('brevo-secret');
+
+    const contactCall = fetchImpl.mock.calls.find(([url]) =>
+      String(url).endsWith('/v3/contacts')
+    );
+    expect(contactCall).toBeTruthy();
+    expect(JSON.parse(contactCall[1].body).listIds).toEqual([12]);
+
+    const emailCall = fetchImpl.mock.calls.find(([url]) =>
+      String(url).endsWith('/v3/smtp/email')
+    );
+    expect(emailCall).toBeTruthy();
+    const emailPayload = JSON.parse(emailCall[1].body);
+    expect(emailPayload.subject).toBe("Here's your Mog Life Manual");
+    expect(emailPayload.sender).toEqual({
+      name: 'Brian Sullivan | Mog Life',
+      email: 'brian@moglifelabs.com',
+    });
+    expect(emailPayload.textContent).toContain("Hey — here's the manual.");
+    expect(emailCall[1].headers['api-key']).toBe('brevo-secret');
+  });
+
+  it('starts Brevo double opt-in only after an explicit marketing opt-in', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({}),
+    });
+    const res = await invoke(
+      createReq({
+        body: {
+          email: 'brian@example.com',
+          marketingOptIn: true,
+          source: 'manual-page',
+          website: '',
+        },
+      }),
+      {
+        ...TEST_ENV,
+        BREVO_API_KEY: 'brevo-secret',
+        BREVO_SENDER_EMAIL: 'brian@moglifelabs.com',
+        BREVO_REQUEST_LIST_ID: '12',
+        BREVO_MARKETING_LIST_ID: '34',
+        BREVO_DOI_TEMPLATE_ID: '56',
+        BREVO_DOI_REDIRECT_URL: 'https://www.moglifelabs.com/manual',
+      },
+      fetchImpl
+    );
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.marketingState).toBe('confirmation_requested');
+    const doiCall = fetchImpl.mock.calls.find(([url]) =>
+      String(url).includes('/contacts/doubleOptinConfirmation')
+    );
+    expect(doiCall).toBeTruthy();
+    expect(JSON.parse(doiCall[1].body).includeListIds).toEqual([34]);
   });
 });

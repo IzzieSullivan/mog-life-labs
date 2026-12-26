@@ -58,19 +58,13 @@ describe('responsive landing page', () => {
       cy.contains('h1', "What your training and nutrition plan").should('be.visible');
       cy.contains('Not another five-page ebook.').should('be.visible');
       cy.contains('button', 'Send me the manual').should('be.visible');
-      cy.contains('Training').should('not.exist');
-      cy.window().then((win) => {
-        const nameInput = win.document.querySelector('#manual-first-name');
-        const emailInput = win.document.querySelector('#manual-email');
-        const nameBox = nameInput.getBoundingClientRect();
-        const emailBox = emailInput.getBoundingClientRect();
-        const nameStyle = win.getComputedStyle(nameInput);
-        const emailStyle = win.getComputedStyle(emailInput);
-        expect(nameBox.width).to.be.closeTo(emailBox.width, 1);
-        expect(nameBox.height).to.be.closeTo(emailBox.height, 1);
-        expect(nameStyle.padding).to.equal(emailStyle.padding);
-        expect(nameStyle.fontSize).to.equal(emailStyle.fontSize);
-      });
+      cy.contains('Training').should('be.visible');
+      cy.contains('Advanced tools & health context').should('be.visible');
+      cy.get('#manual-first-name').should('not.exist');
+      cy.get('#manual-marketing-optin').should('not.be.checked');
+      cy.contains("We'll send you the manual and show you a download link. No payment required.").should(
+        'be.visible'
+      );
       expectNoOverflow(width);
     });
   });
@@ -215,17 +209,19 @@ describe('responsive landing page', () => {
         ok: true,
         downloadUrl: 'https://example.test/manual.pdf',
         emailQueued: true,
+        emailStatus: 'accepted',
       },
     }).as('manualDownload');
     cy.visit('/manual');
     cy.get('#manual-email').type('preview@example.com');
     cy.contains('button', 'Send me the manual').click();
     cy.wait('@manualDownload');
-    cy.contains('a', 'Download the manual').should(
+    cy.contains('a', 'Download the manual (PDF, ~22 MB)').should(
       'have.attr',
       'href',
       'https://example.test/manual.pdf'
     );
+    cy.contains('We sent a copy to your inbox (active for 24 hours).').should('be.visible');
     cy.contains('button', 'Send to another email').should('be.visible');
   });
 });

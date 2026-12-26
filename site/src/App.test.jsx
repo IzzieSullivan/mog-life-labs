@@ -112,6 +112,7 @@ describe('MOG LIFE LABS app', () => {
           ok: true,
           downloadUrl: 'https://example.test/manual.pdf',
           emailQueued: true,
+          emailStatus: 'accepted',
         }),
       })
     );
@@ -128,19 +129,28 @@ describe('MOG LIFE LABS app', () => {
     expect(
       screen.getByRole('heading', { name: /not another five-page ebook/i })
     ).toBeInTheDocument();
-    expect(screen.queryByText('Training')).not.toBeInTheDocument();
+    expect(screen.getByText('Training')).toBeInTheDocument();
+    expect(screen.getByText('Advanced tools & health context')).toBeInTheDocument();
+    expect(screen.queryByLabelText(/first name/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/your email address/i)).toBeRequired();
+    expect(
+      screen.getByLabelText(/future mog life tips and updates by email/i)
+    ).not.toBeChecked();
+    expect(
+      screen.getByText(/we'll send you the manual and show you a download link/i)
+    ).toBeInTheDocument();
     expect(getManualConfig().mode).toBe('preview');
 
     await user.type(screen.getByLabelText(/your email address/i), 'preview@example.com');
     await user.click(screen.getByRole('button', { name: /send me the manual/i }));
 
-    expect(await screen.findByRole('link', { name: /download the manual/i })).toHaveAttribute(
-      'href',
-      'https://example.test/manual.pdf'
-    );
-    expect(screen.getByText(/instant link expires in 15 minutes/i)).toBeInTheDocument();
-    expect(screen.getByText(/emailed link stays active for 24 hours/i)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('link', { name: /download the manual \(pdf, ~22 mb\)/i })
+    ).toHaveAttribute('href', 'https://example.test/manual.pdf');
+    expect(
+      screen.getByText(/we sent a copy to your inbox \(active for 24 hours\)/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/share this with a guy who would use it/i)).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith(
       '/api/manual-download',
       expect.objectContaining({ method: 'POST' })
@@ -186,7 +196,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('7 months')).toBeInTheDocument();
     expect(screen.getAllByText('3 months')).toHaveLength(2);
     expect(screen.getByText('2 months')).toBeInTheDocument();
-    expect(screen.getByText('1 year')).toBeInTheDocument();
+    expect(screen.getByText('~16 months (ages 40–41)')).toBeInTheDocument();
     expect(screen.getAllByText('WHAT THE PHOTOS SHOW')).toHaveLength(1);
     expect(screen.queryByText(/withheld/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/ron|chris|thomas/i)).not.toBeInTheDocument();
@@ -214,6 +224,11 @@ describe('MOG LIFE LABS app', () => {
     window.history.pushState({}, '', '/the-stack');
     render(<App />);
 
+    expect(
+      screen.getByText(
+        'I earn a commission if you purchase through some of these links and codes.'
+      )
+    ).toBeInTheDocument();
     expect(screen.getByText('Cronometer')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: /cronometer/i })

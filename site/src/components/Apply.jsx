@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 // TODO: create a form at https://formspree.io and drop the form ID here
 // (or set VITE_FORMSPREE_ID in a .env file) before going live.
@@ -49,6 +50,7 @@ export default function Apply({
       if (response.ok) {
         setStatus('success');
         form.reset();
+        trackEvent('coaching_inquiry_success', { path: landingPage });
       } else {
         setStatus('error');
       }

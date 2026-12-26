@@ -1,5 +1,6 @@
 import Apply from './Apply';
 import ManualPreviewGrid from './ManualPreviewGrid';
+import { trackEvent } from '../utils/analytics';
 
 const HOME_PREVIEWS = [
   {
@@ -67,10 +68,18 @@ export default function Home({ source = 'website' }) {
               have.
             </p>
             <div className="hero__actions">
-              <a className="btn btn--primary" href="/manual">
+              <a
+                className="btn btn--primary"
+                href="/manual"
+                onClick={() => trackEvent('manual_cta_click', { path: '/' })}
+              >
                 Get the free manual
               </a>
-              <a className="btn btn--outline" href="/coaching">
+              <a
+                className="btn btn--outline"
+                href="/coaching"
+                onClick={() => trackEvent('coaching_cta_click', { path: '/' })}
+              >
                 Explore coaching
               </a>
             </div>
@@ -135,7 +144,11 @@ export default function Home({ source = 'website' }) {
               </article>
             ))}
           </div>
-          <a className="link-arrow" href="/coaching">
+          <a
+            className="link-arrow"
+            href="/coaching"
+            onClick={() => trackEvent('coaching_cta_click', { path: '/' })}
+          >
             Explore coaching <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -198,10 +211,18 @@ export default function Home({ source = 'website' }) {
             <p>122 pages. Free launch edition. Practical advice you can actually use this week.</p>
           </div>
           <div className="hero__actions">
-            <a className="btn btn--ink" href="/manual">
+            <a
+              className="btn btn--ink"
+              href="/manual"
+              onClick={() => trackEvent('manual_cta_click', { path: '/' })}
+            >
               Get the free manual
             </a>
-            <a className="btn btn--outline-ink" href="/coaching#coaching-apply">
+            <a
+              className="btn btn--outline-ink"
+              href="/coaching#coaching-apply"
+              onClick={() => trackEvent('coaching_cta_click', { path: '/' })}
+            >
               Apply for coaching
             </a>
           </div>

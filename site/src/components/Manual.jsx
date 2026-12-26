@@ -106,6 +106,17 @@ export default function Manual() {
       <section className="band--white">
         <div className="shell">
           <p className="kicker">What&apos;s inside</p>
+          <h2>A compact map of the manual.</h2>
+          <ul className="manual-topics">
+            <li>Training</li>
+            <li>Food</li>
+            <li>Tracking</li>
+            <li>Recovery</li>
+            <li>Walking</li>
+            <li>Advanced tools &amp; health context</li>
+            <li>Check-ins</li>
+            <li>Coaching</li>
+          </ul>
           <h2>Questions</h2>
           <div className="faq">
             {faqs.map((item) => (

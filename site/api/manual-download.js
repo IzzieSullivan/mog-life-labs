@@ -1,5 +1,5 @@
 import dnsPromises from 'node:dns/promises';
-import { subscribeManualLead } from './_lib/kit.js';
+import { deliverManualLead } from './_lib/brevo.js';
 import {
   createManualDownloadLink,
   createManualEmailDownloadLink,
@@ -92,6 +92,27 @@ function isPreviewSameOrigin(origin, req) {
   } catch {
     return false;
   }
+}
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
+
+function sanitizeSource(source) {
+  if (typeof source === 'string') {
+    const trimmed = source.trim().slice(0, 64);
+    return trimmed || 'manual-page';
+  }
+
+  if (!source || typeof source !== 'object' || Array.isArray(source)) {
+    return 'manual-page';
+  }
+
+  const cleaned = {};
+  for (const key of UTM_KEYS) {
+    if (typeof source[key] === 'string' && source[key].trim()) {
+      cleaned[key] = source[key].trim().slice(0, 64);
+    }
+  }
+  return Object.keys(cleaned).length ? cleaned : 'manual-page';
 }
 
 function originAllowed(origin, env, req) {
@@ -307,8 +328,8 @@ export default async function handler(req, res, options = {}) {
   }
 
   const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const firstName = typeof body.firstName === 'string' ? body.firstName.trim() : '';
-  const source = typeof body.source === 'string' ? body.source.trim() : 'manual-page';
+  const marketingOptIn = body.marketingOptIn === true;
+  const source = sanitizeSource(body.source);
 
   if (!EMAIL_PATTERN.test(email)) {
     return json(res, 400, { ok: false, error: 'Enter a valid email address.' });
@@ -335,15 +356,20 @@ export default async function handler(req, res, options = {}) {
   }
 
   let emailQueued = false;
+  let emailStatus = 'not_sent';
+  let marketingState = marketingOptIn ? 'not_confirmed' : 'not_requested';
   try {
-    const kitResult = await subscribeManualLead(
-      { email, firstName, downloadUrl: emailed.url, source },
+    const delivery = await deliverManualLead(
+      { email, downloadUrl: emailed.url, marketingOptIn, source },
       env,
       fetchImpl
     );
-    emailQueued = Boolean(kitResult.ok);
+    emailQueued = Boolean(delivery.emailQueued);
+    emailStatus = delivery.emailStatus === 'accepted' ? 'accepted' : 'not_sent';
+    marketingState = delivery.marketingState || marketingState;
   } catch {
     emailQueued = false;
+    emailStatus = 'not_sent';
   }
 
   return json(res, 200, {
@@ -352,5 +378,7 @@ export default async function handler(req, res, options = {}) {
     expiresIn: instant.expiresIn,
     emailExpiresIn: emailed.expiresIn,
     emailQueued,
+    emailStatus,
+    marketingState,
   });
 }

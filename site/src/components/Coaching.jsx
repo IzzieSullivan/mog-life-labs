@@ -1,6 +1,7 @@
 import Apply from './Apply';
 import coachingCopy from '../data/coachingCopy.json';
 import usePageMeta from '../hooks/usePageMeta';
+import { trackEvent } from '../utils/analytics';
 
 const PILLARS = [
   {
@@ -148,7 +149,11 @@ function PackageCard({ pkg }) {
       <footer className="coaching-package__footer">
         <BestFor text={pkg.bestFor} />
         {pkg.closing && <p className="coaching-package__closing">{pkg.closing}</p>}
-        <a className="btn btn--primary" href="#coaching-apply">
+        <a
+          className="btn btn--primary"
+          href="#coaching-apply"
+          onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+        >
           Apply for coaching
         </a>
       </footer>
@@ -181,7 +186,11 @@ export default function Coaching({ source = 'coaching-page' }) {
           <a className="btn btn--primary" href="#coaching-options">
             See coaching options
           </a>
-          <a className="btn btn--outline" href="#coaching-apply">
+          <a
+            className="btn btn--outline"
+            href="#coaching-apply"
+            onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+          >
             Apply now
           </a>
         </div>
@@ -319,7 +328,11 @@ export default function Coaching({ source = 'coaching-page' }) {
             <h2 id="coaching-ready-title">{coachingCopy.start.title}</h2>
             <p>{coachingCopy.start.body}</p>
           </div>
-          <a className="btn btn--primary" href="#coaching-apply">
+          <a
+            className="btn btn--primary"
+            href="#coaching-apply"
+            onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+          >
             Apply Now
           </a>
           </div>

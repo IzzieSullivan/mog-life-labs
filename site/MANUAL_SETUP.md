@@ -1,6 +1,6 @@
 # Manual download setup
 
-The `/manual` page posts `{ email, firstName, source, website }` to `/api/manual-download`. The handler mints two Cloudflare R2 presigned GET URLs and can add the lead to Kit.
+The `/manual` page posts `{ email, marketingOptIn, source, website }` to `/api/manual-download`. The handler mints two Cloudflare R2 presigned GET URLs and can capture/send through Brevo.
 
 ## Required server environment
 
@@ -17,10 +17,13 @@ Set these in Vercel. Do not prefix them with `VITE_`.
 | `R2_DOWNLOAD_FILENAME` | Attachment filename, default `The-Mog-Life-Manual.pdf` |
 | `R2_SIGNED_URL_TTL_SECONDS` | Instant download TTL, default `900` (15 minutes) |
 | `R2_EMAIL_SIGNED_URL_TTL_SECONDS` | Emailed download TTL, default `86400` (24 hours), clamped to 60..604800 |
-| `KIT_API_KEY` | Kit v4 API key |
-| `KIT_FORM_ID` | Optional Kit form ID |
-| `KIT_TAG_ID` | Optional Kit tag ID |
-| `KIT_DOWNLOAD_URL_FIELD` | Custom field key for the emailed URL, default `manual_download_url` |
+| `BREVO_API_KEY` | Brevo REST API key |
+| `BREVO_SENDER_EMAIL` | Confirmed sender address for the delivery email |
+| `BREVO_REPLY_TO` | Optional reply-to address |
+| `BREVO_REQUEST_LIST_ID` | Optional Manual Requests list ID for delivery records |
+| `BREVO_MARKETING_LIST_ID` | Optional marketing list ID, used only when `marketingOptIn` is true |
+| `BREVO_DOI_TEMPLATE_ID` | Optional double opt-in template ID |
+| `BREVO_DOI_REDIRECT_URL` | Optional DOI confirmation redirect URL |
 | `TURNSTILE_SECRET_KEY` | Optional. When set, `turnstileToken` is required |
 | `ALLOWED_ORIGINS` | Optional comma-separated Origin allowlist |
 
@@ -48,9 +51,9 @@ After the email format check, the handler looks up the domain with Node `dns/pro
 
 Add a rate-limiting rule for `/api/manual-download` in Vercel Firewall. The handler also keeps a best-effort in-memory limit of 5 requests per IP per 10 minutes, but that memory is not shared across serverless instances.
 
-## Kit custom field
+## Brevo delivery
 
-Create a Kit custom field whose key is `manual_download_url` (or the value of `KIT_DOWNLOAD_URL_FIELD`) before going live. The emailed 24-hour URL is stored on that field so a Kit sequence can send the download link.
+If `BREVO_API_KEY` or `BREVO_SENDER_EMAIL` is missing, the handler still returns the instant R2 download URL and reports `emailStatus: "not_sent"`. Keep Manual Requests as a delivery list, not a broadcast audience. Add a contact to the marketing list only after an explicit opt-in.
 
 ## Local checks
 

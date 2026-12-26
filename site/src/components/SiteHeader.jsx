@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { trackEvent } from '../utils/analytics';
+
 const LINKS = [
   { href: '/manual', label: 'The Manual', page: true },
   { href: '/coaching', label: 'Coaching', page: true },
@@ -101,7 +103,10 @@ export default function SiteHeader() {
           <a
             href="/coaching#coaching-apply"
             className="btn btn--outline btn--nav"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              setOpen(false);
+              trackEvent('coaching_cta_click', { path: window.location.pathname });
+            }}
           >
             Apply
           </a>
