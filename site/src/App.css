@@ -50,7 +50,7 @@
 
 .band--orange {
   background: var(--ml-orange);
-  color: var(--ml-ivory);
+  color: #191A1A;
 }
 
 .band--paper,
@@ -76,7 +76,8 @@
 .coaching-hero,
 .results-hero,
 .stack-hero,
-.about-hero {
+.about-hero,
+.privacy-hero {
   padding-block: clamp(40px, 5vw, 72px);
   border-bottom: 4px solid var(--ml-orange);
 }
@@ -703,7 +704,7 @@ p {
 .close-band p,
 .band--orange p,
 .band--orange h2 {
-  color: var(--ml-ivory);
+  color: #191A1A;
 }
 
 .close-band p {
@@ -1311,8 +1312,8 @@ p {
 }
 
 .band--orange .btn--outline-ink {
-  border-color: var(--ml-ivory);
-  color: var(--ml-ivory);
+  border-color: #191A1A;
+  color: #191A1A;
 }
 
 .coaching-intro {
@@ -1440,6 +1441,85 @@ p {
   margin: 0;
 }
 
+.privacy-hero__grid,
+.privacy-collect__grid,
+.privacy-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.privacy-hero__grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  align-items: start;
+}
+
+.privacy-hero h1 {
+  margin: 0 0 18px;
+}
+
+.privacy-hero__lead {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.privacy-ledger dl {
+  margin: 0;
+  border-top: 1px solid var(--ml-dark-line);
+}
+
+.privacy-ledger dl div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ml-dark-line);
+}
+
+.privacy-ledger dt {
+  color: var(--ml-orange-light);
+  font-family: var(--ml-font-data);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.privacy-ledger dd {
+  margin: 0;
+  color: var(--ml-ivory);
+}
+
+.privacy-collect h2,
+.privacy-choices h2 {
+  margin-bottom: 18px;
+}
+
+.privacy-collect__grid,
+.privacy-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.privacy-collect__grid {
+  margin: 0 0 48px;
+}
+
+.privacy-collect article,
+.privacy-grid article {
+  padding-top: 8px;
+  border-top: 1px solid var(--ml-line);
+}
+
+.privacy-providers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ml-line);
+}
+
+.privacy-providers li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ml-line);
+}
+
 .manual-form__hp {
   position: absolute;
   left: -10000px;
@@ -1558,6 +1638,9 @@ p {
   .coaching-intro,
   .about-hero__grid,
   .about-backstory__grid,
+  .privacy-hero__grid,
+  .privacy-collect__grid,
+  .privacy-grid,
   .closing-split,
   .close-band__grid {
     grid-template-columns: 1fr;

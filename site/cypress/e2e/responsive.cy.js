@@ -89,6 +89,11 @@ describe('responsive landing page', () => {
 
       cy.contains('h1', 'The Stack').should('be.visible');
       cy.contains('h2', 'Vanguard Performance Labs').should('be.visible');
+      cy.contains('Use code MOGLIFE for 10% off at checkout.').should('be.visible');
+      cy.contains('BRIAN10').should('not.exist');
+      cy.contains(
+        'I earn a commission if you purchase through some of these links and codes.'
+      ).should('be.visible');
       cy.contains('h2', 'Peptide Plugs').should('be.visible');
       cy.contains('h2', 'Cronometer').should('be.visible');
       cy.contains('h2', 'Planet Fitness').should('be.visible');
@@ -118,6 +123,19 @@ describe('responsive landing page', () => {
       cy.contains('h1', "I didn't need a new life.").should('be.visible');
       cy.contains('About Brian Sullivan').should('be.visible');
       cy.get('img[src="/images/brian-izzie-about.jpg"]').should('be.visible');
+      expectNoOverflow(width);
+    });
+  });
+
+  viewports.forEach(({ label, width, height }) => {
+    it(`renders the privacy page without horizontal overflow on ${label}`, () => {
+      cy.viewport(width, height);
+      cy.visit('/privacy');
+
+      cy.contains('h1', 'Privacy Policy.').should('be.visible');
+      cy.contains('Legal & Data').should('be.visible');
+      cy.contains('Questions about your data?').should('be.visible');
+      cy.contains('Privacy draft').should('not.exist');
       expectNoOverflow(width);
     });
   });

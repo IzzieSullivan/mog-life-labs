@@ -162,6 +162,24 @@ describe('MOG LIFE LABS app', () => {
     ).toHaveAttribute('aria-current', 'page');
   });
 
+  it('renders the privacy policy page', () => {
+    window.history.pushState({}, '', '/privacy');
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /privacy policy/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Legal & Data')).toBeInTheDocument();
+    expect(screen.getByText(/what you give us, and what it's for/i)).toBeInTheDocument();
+    expect(screen.getByText(/who helps run the site/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/business privacy email — confirm before launch/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/privacy draft/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to the manual/i })).toHaveAttribute(
+      'href',
+      '/manual'
+    );
+  });
+
   it('renders the standalone about page', () => {
     window.history.pushState({}, '', '/about');
     render(<App />);
@@ -258,8 +276,9 @@ describe('MOG LIFE LABS app', () => {
       screen.getByRole('link', { name: /explore bloodwork/i })
     ).toHaveAttribute('href', 'https://vanguardperform.com/?ref=moglife');
     expect(
-      screen.getByText(/use code brian10 for 10% off at checkout/i)
+      screen.getByText(/use code moglife for 10% off at checkout/i)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/brian10/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/mog life newsletter/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/rep fitness/i)).not.toBeInTheDocument();

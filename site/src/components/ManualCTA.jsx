@@ -201,7 +201,7 @@ export default function ManualCTA() {
         required.
       </p>
       <p className="manual-form__privacy">
-        <a href="/privacy">Privacy draft</a>
+        <a href="/privacy">Privacy Policy</a>
       </p>
       <div
         id="manual-form-status"
