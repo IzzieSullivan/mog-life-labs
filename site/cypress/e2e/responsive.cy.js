@@ -158,6 +158,16 @@ describe('responsive landing page', () => {
       );
       cy.contains('h2', 'No template. No autopilot.').should('be.visible');
       cy.contains('h2', 'MOG LIFE Coaching').should('be.visible');
+      cy.contains('Find your fit').should('be.visible');
+      cy.contains('h2', 'Which MOG LIFE Package Is Right for You?').should(
+        'be.visible'
+      );
+      cy.get('.coaching-guide__cell').should('have.length', 4);
+      cy.get('.coaching-guide__cell').each(($cell) => {
+        expect($cell.css('border-left-width')).to.equal('0px');
+        expect(['0px', '1px']).to.include($cell.css('border-right-width'));
+        expect($cell.css('box-shadow')).to.equal('none');
+      });
       cy.contains('h3', 'MOG LIFE Complete').should('be.visible');
       cy.contains('h3', 'MOG LIFE Monthly').should('be.visible');
       cy.contains('h3', 'MOG LIFE Natty').should('be.visible');

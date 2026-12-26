@@ -81,18 +81,19 @@ function BestFor({ text }) {
   );
 }
 
-function Choice({ text }) {
+function Choice({ text, index }) {
   const splitAt = text.indexOf(' if ');
-
-  if (splitAt === -1) {
-    return <p className="coaching-guide__choice">{text}</p>;
-  }
-
+  const lead = splitAt === -1 ? text : text.slice(0, splitAt);
+  const tier = lead.replace(/^Choose\s+/i, '').trim();
   return (
-    <p className="coaching-guide__choice">
-      <span>{text.slice(0, splitAt)}</span>
-      {text.slice(splitAt)}
-    </p>
+    <article className="coaching-guide__cell">
+      <span className="coaching-guide__accent" aria-hidden="true" />
+      <p className="coaching-guide__num">{String(index + 1).padStart(2, '0')}</p>
+      <h3 className="coaching-guide__callout">
+        <span>Choose</span> <span>{tier}</span>
+      </h3>
+      <p className="coaching-guide__choice">{text}</p>
+    </article>
   );
 }
 
@@ -310,12 +311,13 @@ export default function Coaching({ source = 'coaching-page' }) {
           </div>
         </section>
 
-        <section className="band--paper coaching-guide" aria-labelledby="coaching-guide-title">
+        <section className="band--white coaching-guide" aria-labelledby="coaching-guide-title">
           <div className="shell">
+          <p className="kicker">Find your fit</p>
           <h2 id="coaching-guide-title">{coachingCopy.guide.title}</h2>
           <div className="coaching-guide__grid">
-            {coachingCopy.guide.choices.map((choice) => (
-              <Choice key={choice} text={choice} />
+            {coachingCopy.guide.choices.map((choice, index) => (
+              <Choice key={choice} text={choice} index={index} />
             ))}
           </div>
           <p className="coaching-guide__closing">{coachingCopy.guide.closing}</p>

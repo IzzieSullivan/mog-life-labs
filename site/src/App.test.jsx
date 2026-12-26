@@ -366,6 +366,18 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('Limited Availability')).toBeInTheDocument();
     expect(screen.getByText('Available by application or invitation.')).toBeInTheDocument();
     expect(screen.getByText('Most popular plan')).toBeInTheDocument();
+    expect(screen.getByText(/find your fit/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /which mog life package is right for you/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Every package is built around the same philosophy: individualized plans, evidence-informed decision-making, and adjustments based on your actual progress.'
+      )
+    ).toBeInTheDocument();
     expect(
       screen.getAllByText('The Mog Life Manual (full 122-page digital client guide)')
     ).toHaveLength(4);
