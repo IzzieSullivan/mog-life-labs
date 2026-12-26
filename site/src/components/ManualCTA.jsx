@@ -122,7 +122,7 @@ export default function ManualCTA() {
         name="firstName"
         type="text"
         autoComplete="given-name"
-        placeholder="Brian"
+        placeholder="Your name"
         value={firstName}
         onChange={(event) => setFirstName(event.target.value)}
         disabled={status === 'submitting'}
