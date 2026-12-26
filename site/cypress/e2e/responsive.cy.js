@@ -84,6 +84,10 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Patrick').should('be.visible');
       cy.contains('h2', 'Brian').should('be.visible');
       cy.contains('184 lb — Starting point').should('be.visible');
+      cy.contains('4-month cut · 4-month bulk').should('be.visible');
+      cy.get('img[src="/photos/patrick-stage1-184lb.jpg"]').should('be.visible');
+      cy.get('img[src="/photos/patrick-stage2-172lb.jpg"]').should('be.visible');
+      cy.get('img[src="/photos/patrick-stage3-183lb.jpg"]').should('be.visible');
       cy.contains('The process behind the proof.').should('not.exist');
       cy.contains('Want to work with me?').should('be.visible');
       expectNoOverflow(width);
@@ -169,17 +173,16 @@ describe('responsive landing page', () => {
       );
       cy.contains('h2', 'What coaching includes').should('be.visible');
       cy.contains('No template. No autopilot.').should('not.exist');
+      cy.contains('h2', 'Patrick').should('be.visible');
+      cy.contains('184 lb — Starting point').should('be.visible');
+      cy.contains('4-month cut · 4-month bulk').should('be.visible');
       cy.contains('h2', 'MOG LIFE Coaching').should('be.visible');
-      cy.contains('Find your fit').should('be.visible');
-      cy.contains('h2', 'Which MOG LIFE Package Is Right for You?').should(
-        'be.visible'
-      );
-      cy.get('.coaching-guide__cell').should('have.length', 4);
-      cy.get('.coaching-guide__cell').each(($cell) => {
-        expect($cell.css('border-left-width')).to.equal('0px');
-        expect(['0px', '1px']).to.include($cell.css('border-right-width'));
-        expect($cell.css('box-shadow')).to.equal('none');
-      });
+      cy.contains('h2', 'Compare the packages').should('be.visible');
+      cy.get('.coaching-compare__table').should('be.visible');
+      cy.contains('th', 'Formal check-ins').scrollIntoView().should('exist');
+      cy.contains('Twice weekly').scrollIntoView().should('exist');
+      cy.contains('Which MOG LIFE Package Is Right for You?').should('not.exist');
+      cy.get('.coaching-guide__cell').should('not.exist');
       cy.contains('h3', 'MOG LIFE Complete').should('be.visible');
       cy.contains('h3', 'MOG LIFE Monthly').should('be.visible');
       cy.contains('h3', 'MOG LIFE Natty').should('be.visible');

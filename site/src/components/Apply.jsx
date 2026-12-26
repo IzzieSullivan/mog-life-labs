@@ -70,12 +70,12 @@ export default function Apply({
         <h2 className="apply__title">Apply for coaching.</h2>
         <p className="apply__body">
           Spots are limited and I actually read these. Tell me where you're
-          at and where you want to be. If we're a fit, you'll hear from me
-          within 48 hours. If we're not, I'll tell you that too.
+          at and where you want to be. If we're a fit, you'll hear from me.
+          If we're not, I'll tell you that too.
         </p>
         <div className="apply__list">
           <div className="apply__list-item">
-            <span>›</span> Reply within 48 hours, from me
+            <span>›</span> A personal reply, from me
           </div>
           <div className="apply__list-item">
             <span>›</span> No obligation, no hard sell, no spam
@@ -94,13 +94,8 @@ export default function Apply({
           </h3>
           <p className="form-success__body">
             You did your part. Brian reads every application personally. If it
-            looks like a fit, you&apos;ll hear from <strong>@MogLifeLabs</strong>{' '}
-            within 48 hours.
+            looks like a fit, you&apos;ll hear from <strong>@MogLifeLabs</strong>.
           </p>
-          <div className="form-success__status">
-            <span>Response window</span>
-            <strong>Within 48 hours</strong>
-          </div>
           <a
             className="btn btn--form form-success__cta"
             href="https://x.com/MogLifeLabs"

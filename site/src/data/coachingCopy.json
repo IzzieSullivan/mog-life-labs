@@ -149,15 +149,18 @@
       "closing": "Available by application or invitation."
     }
   ],
-  "guide": {
-    "title": "Which MOG LIFE Package Is Right for You?",
-    "choices": [
-      "Choose Complete if you want the full range of coaching services, comprehensive optimization, and the best overall value over six months.",
-      "Choose Monthly if you want advanced bodybuilding coaching but prefer a lower initial payment rather than paying for six months upfront.",
-      "Choose Natty if your primary focus is training, nutrition, and accountability, without advanced protocols or additional optimization services.",
-      "Choose VIP if you want our highest level of personal attention, priority access, and proactive coaching."
-    ],
-    "closing": "Every package is built around the same philosophy: individualized plans, evidence-informed decision-making, and adjustments based on your actual progress."
+  "comparison": {
+    "title": "Compare the packages",
+    "columns": ["Included", "Complete", "Monthly", "Natty", "VIP"],
+    "rows": [
+      ["Individualized training, nutrition and adjustments", "Yes", "Yes", "Yes", "Yes"],
+      ["Formal check-ins", "Weekly", "Weekly", "Every other week", "Twice weekly"],
+      ["Direct messaging", "Ongoing", "Ongoing", "Package scope", "Priority"],
+      ["Basic supplementation", "Yes", "Yes", "Yes", "Yes"],
+      ["Enhanced-athlete and bloodwork education", "As relevant", "As relevant", "No", "As relevant"],
+      ["Broader lifestyle, hair, skin and grooming", "Yes", "No", "No", "Yes"],
+      ["Calls", "As needed", "Not included", "Not included", "Monthly + as needed"]
+    ]
   },
   "start": {
     "title": "Ready to get started?",

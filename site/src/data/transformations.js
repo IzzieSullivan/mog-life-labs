@@ -29,21 +29,21 @@ export const TRANSFORMATION_CASES = [
     name: 'Patrick',
     anonymousId: '',
     label: 'Client transformation',
-    elapsedTime: '',
+    elapsedTime: '4-month cut · 4-month bulk',
     featured: true,
     stages: [
       {
-        src: '/images/transformations/patrick-before.jpg',
+        src: '/photos/patrick-stage1-184lb.jpg',
         label: '184 lb — Starting point',
         alt: 'Patrick at 184 lb, starting point',
       },
       {
-        src: '/images/transformations/patrick-after.jpg',
+        src: '/photos/patrick-stage2-172lb.jpg',
         label: '172 lb — End of cut',
         alt: 'Patrick at 172 lb, end of cut',
       },
       {
-        src: '/images/transformations/patrick-after-new.png',
+        src: '/photos/patrick-stage3-183lb.jpg',
         label: '183 lb — Growing phase',
         alt: 'Patrick at 183 lb, growing phase',
       },

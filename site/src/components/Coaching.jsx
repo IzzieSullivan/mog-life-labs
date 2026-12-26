@@ -1,7 +1,11 @@
 import Apply from './Apply';
+import PortfolioEntry from './PortfolioEntry';
 import coachingCopy from '../data/coachingCopy.json';
+import { TRANSFORMATION_CASES } from '../data/transformations';
 import usePageMeta from '../hooks/usePageMeta';
 import { trackEvent } from '../utils/analytics';
+
+const PATRICK_CASE = TRANSFORMATION_CASES.find((entry) => entry.id === 'patrick');
 
 const PILLARS = [
   {
@@ -78,22 +82,6 @@ function BestFor({ text }) {
       <span className="coaching-package__label">{label}</span>
       {text.slice(label.length)}
     </p>
-  );
-}
-
-function Choice({ text, index }) {
-  const splitAt = text.indexOf(' if ');
-  const lead = splitAt === -1 ? text : text.slice(0, splitAt);
-  const tier = lead.replace(/^Choose\s+/i, '').trim();
-  return (
-    <article className="coaching-guide__cell">
-      <span className="coaching-guide__accent" aria-hidden="true" />
-      <p className="coaching-guide__num">{String(index + 1).padStart(2, '0')}</p>
-      <h3 className="coaching-guide__callout">
-        <span>Choose</span> <span>{tier}</span>
-      </h3>
-      <p className="coaching-guide__choice">{text}</p>
-    </article>
   );
 }
 
@@ -283,6 +271,12 @@ export default function Coaching({ source = 'coaching-page' }) {
         </div>
       </section>
 
+      <section className="band--white coaching-proof" aria-label="Patrick transformation">
+        <div className="shell">
+          <PortfolioEntry entry={PATRICK_CASE} showIndex={false} />
+        </div>
+      </section>
+
       <div data-testid="coaching-copy">
         <section id="coaching-options" className="band--paper coaching-options">
           <div className="shell">
@@ -309,16 +303,38 @@ export default function Coaching({ source = 'coaching-page' }) {
           </div>
         </section>
 
-        <section className="band--white coaching-guide" aria-labelledby="coaching-guide-title">
+        <section className="band--white coaching-compare" aria-labelledby="coaching-compare-title">
           <div className="shell">
-          <p className="kicker">Find your fit</p>
-          <h2 id="coaching-guide-title">{coachingCopy.guide.title}</h2>
-          <div className="coaching-guide__grid">
-            {coachingCopy.guide.choices.map((choice, index) => (
-              <Choice key={choice} text={choice} index={index} />
-            ))}
+          <h2 id="coaching-compare-title">{coachingCopy.comparison.title}</h2>
+          <p className="coaching-compare__hint">Swipe sideways to see every package.</p>
+          <div
+            className="coaching-compare__scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Package comparison"
+          >
+            <table className="coaching-compare__table" aria-label="Package comparison">
+              <thead>
+                <tr>
+                  {coachingCopy.comparison.columns.map((column) => (
+                    <th key={column} scope="col">{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {coachingCopy.comparison.rows.map((row) => (
+                  <tr key={row[0]}>
+                    <th scope="row">{row[0]}</th>
+                    {row.slice(1).map((cell, index) => (
+                      <td key={`${row[0]}-${coachingCopy.comparison.columns[index + 1]}`}>
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="coaching-guide__closing">{coachingCopy.guide.closing}</p>
           </div>
         </section>
 

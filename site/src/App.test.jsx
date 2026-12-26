@@ -289,6 +289,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('184 lb — Starting point')).toBeInTheDocument();
     expect(screen.getByText('172 lb — End of cut')).toBeInTheDocument();
     expect(screen.getByText('183 lb — Growing phase')).toBeInTheDocument();
+    expect(screen.getByText(/4-month cut · 4-month bulk/i)).toBeInTheDocument();
     expect(
       screen.getByText('Nearly the same body weight. A completely different physique.')
     ).toBeInTheDocument();
@@ -297,7 +298,15 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.queryByText(/ron|chris|thomas/i)).not.toBeInTheDocument();
     expect(screen.getByAltText(/patrick at 184 lb, starting point/i)).toHaveAttribute(
       'src',
-      '/images/transformations/patrick-before.jpg'
+      '/photos/patrick-stage1-184lb.jpg'
+    );
+    expect(screen.getByAltText(/patrick at 172 lb, end of cut/i)).toHaveAttribute(
+      'src',
+      '/photos/patrick-stage2-172lb.jpg'
+    );
+    expect(screen.getByAltText(/patrick at 183 lb, growing phase/i)).toHaveAttribute(
+      'src',
+      '/photos/patrick-stage3-183lb.jpg'
     );
     expect(
       screen.queryByRole('heading', { name: /the process behind the proof/i })
@@ -448,18 +457,41 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('Limited Availability')).toBeInTheDocument();
     expect(screen.getByText('Available by application or invitation.')).toBeInTheDocument();
     expect(screen.getByText('Most popular plan')).toBeInTheDocument();
-    expect(screen.getByText(/find your fit/i)).toBeInTheDocument();
+    const patrickHeading = screen.getByRole('heading', { level: 2, name: 'Patrick' });
+    const packagesHeading = screen.getByRole('heading', {
+      level: 2,
+      name: 'MOG LIFE Coaching',
+    });
     expect(
-      screen.getByRole('heading', {
-        level: 2,
+      patrickHeading.compareDocumentPosition(packagesHeading) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      packagesHeading.compareDocumentPosition(
+        screen.getByRole('heading', { level: 2, name: /compare the packages/i })
+      ) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(screen.getByText('184 lb — Starting point')).toBeInTheDocument();
+    expect(screen.getByText('172 lb — End of cut')).toBeInTheDocument();
+    expect(screen.getByText('183 lb — Growing phase')).toBeInTheDocument();
+    expect(screen.getByText(/4-month cut · 4-month bulk/i)).toBeInTheDocument();
+    expect(
+      screen.getByText('Nearly the same body weight. A completely different physique.')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /compare the packages/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: /package comparison/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Complete' })).toBeInTheDocument();
+    expect(screen.getByRole('rowheader', { name: 'Formal check-ins' })).toBeInTheDocument();
+    expect(screen.getByText('Twice weekly')).toBeInTheDocument();
+    expect(screen.getByText('Monthly + as needed')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', {
         name: /which mog life package is right for you/i,
       })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        'Every package is built around the same philosophy: individualized plans, evidence-informed decision-making, and adjustments based on your actual progress.'
-      )
-    ).toBeInTheDocument();
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/find your fit/i)).not.toBeInTheDocument();
     expect(
       screen.getAllByText('The Mog Life Manual (full 122-page digital client guide)')
     ).toHaveLength(4);
@@ -575,7 +607,9 @@ describe('MOG LIFE LABS app', () => {
       name: /application received/i,
     });
     expect(successHeading).toHaveFocus();
-    expect(screen.getByRole('status')).toHaveTextContent(/within 48 hours/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/you'll hear from @MogLifeLabs/i);
+    expect(screen.queryByText(/48 hours/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/48-hour/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
     expect(
       screen.getAllByRole('link', { name: /follow.*moglifelabs.*x/i })[0]
