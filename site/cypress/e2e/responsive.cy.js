@@ -84,7 +84,7 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Patrick').should('be.visible');
       cy.contains('h2', 'Brian').should('be.visible');
       cy.contains('184 lb — Starting point').should('be.visible');
-      cy.contains('4-month cut · 4-month bulk').should('be.visible');
+      cy.contains('4-month cut · 4-month bulk').should('not.exist');
       cy.get('img[src="/photos/patrick-stage1-184lb.jpg"]').should('be.visible');
       cy.get('img[src="/photos/patrick-stage2-172lb.jpg"]').should('be.visible');
       cy.get('img[src="/photos/patrick-stage3-183lb.jpg"]').should('be.visible');
@@ -106,17 +106,17 @@ describe('responsive landing page', () => {
       cy.contains(
         'I earn a commission on purchases made through some of these links and codes.'
       ).should('be.visible');
-      cy.contains('h2', 'Peptide Plugs').should('be.visible');
+      cy.contains('h2', 'Peptide Plugs').should('not.exist');
       cy.contains('h2', 'Cronometer').should('be.visible');
       cy.contains('h2', 'Planet Fitness').should('be.visible');
       cy.contains('h2', 'Tesla').should('be.visible');
-      cy.contains('h2', 'Disguised Alpha').should('be.visible');
+      cy.contains('h2', 'Disguised Alpha').should('not.exist');
       cy.contains('h2', 'Versa Gripps').should('be.visible');
       cy.contains('h2', 'REP Fitness').should('not.exist');
       cy.contains('button', 'Copy code').should('be.visible');
       cy.contains('As an Amazon Associate').should('be.visible');
       cy.contains('h2', 'Brian’s shortlist.').should('be.visible');
-      cy.contains('A discount code is coming soon.').should('be.visible');
+      cy.contains('A discount code is coming soon.').should('not.exist');
       cy.contains('Use your judgment.').should('not.exist');
       cy.contains('MOG PICK').should('not.exist');
       cy.contains('summary', 'Supplements & Recovery').click();
@@ -171,11 +171,12 @@ describe('responsive landing page', () => {
       cy.contains('h1', 'Coaching built around the life you already have.').should(
         'be.visible'
       );
-      cy.contains('h2', 'What coaching includes').should('be.visible');
+      cy.contains('h2', 'What coaching is like.').should('be.visible');
+      cy.contains('Weekly check-ins. Ongoing communication.').should('be.visible');
       cy.contains('No template. No autopilot.').should('not.exist');
       cy.contains('h2', 'Patrick').should('be.visible');
       cy.contains('184 lb — Starting point').should('be.visible');
-      cy.contains('4-month cut · 4-month bulk').should('be.visible');
+      cy.contains('4-month cut · 4-month bulk').should('not.exist');
       cy.contains('h2', 'MOG LIFE Coaching').should('be.visible');
       cy.contains('h2', 'Compare the packages').should('be.visible');
       cy.get('.coaching-compare__table').should('be.visible');
@@ -188,14 +189,17 @@ describe('responsive landing page', () => {
       cy.contains('h3', 'MOG LIFE Natty').should('be.visible');
       cy.contains('h3', 'MOG LIFE VIP').should('be.visible');
       cy.contains('$2,200 — Six Months').should('be.visible');
-      cy.contains('$600 to Start · $600 Month Two · $400/Month Thereafter').should(
+      cy.contains('$600/month for the first two months').should(
         'be.visible'
       );
       cy.contains('$275/Month · Three-Month Commitment').should('be.visible');
       cy.contains('$799/Month · Six-Month Commitment').should('be.visible');
       cy.contains('Limited Availability').should('be.visible');
       cy.contains('Available by application or invitation.').should('be.visible');
-      cy.contains('Ready to get started?').should('be.visible');
+      cy.contains('Then $400/month · Two-month minimum').should('be.visible');
+      cy.get('#seriousness').should('not.exist');
+      cy.contains('Tell me a little about yourself and your goals.').should('be.visible');
+      cy.get('.coaching-option--featured').should('have.length', 1);
       cy.contains('$1,500').should('not.exist');
       cy.contains('$2,500').should('not.exist');
       expectNoOverflow(width);

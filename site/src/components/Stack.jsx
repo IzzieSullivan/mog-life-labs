@@ -8,12 +8,16 @@ import {
 import { STACK_PARTNERS } from '../data/stackPartners';
 
 function PromoCode({ code }) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('idle');
 
   const copyCode = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyStatus('copied');
+      window.setTimeout(() => setCopyStatus('idle'), 1800);
+    } catch {
+      setCopyStatus('unavailable');
+    }
   };
 
   return (
@@ -23,8 +27,11 @@ function PromoCode({ code }) {
         <strong>{code}</strong>
       </div>
       <button type="button" onClick={copyCode} aria-label={`Copy code ${code}`}>
-        {copied ? 'Copied!' : 'Copy code'}
+        {copyStatus === 'copied' ? 'Copied!' : 'Copy code'}
       </button>
+      {copyStatus === 'unavailable' && (
+        <small role="status">Select and copy {code} manually.</small>
+      )}
     </div>
   );
 }
@@ -39,7 +46,7 @@ function AmazonLink({ product, className = '' }) {
       aria-label={`${product.name} on Amazon (paid link)`}
     >
       <span>View on Amazon</span>
-      <span aria-hidden="true">↗</span>
+      <span className="paid-link-label" aria-hidden="true">Paid link</span>
     </a>
   );
 }
@@ -72,6 +79,9 @@ export default function Stack() {
       <section className="band--white amazon-featured" aria-labelledby="amazon-featured-title">
         <div className="shell">
           <h2 id="amazon-featured-title">Brian’s shortlist.</h2>
+          <p className="amazon-disclosure-inline">
+            As an Amazon Associate I earn from qualifying purchases.
+          </p>
           <div className="amazon-featured__grid">
             {FEATURED_AMAZON_PRODUCTS.map((product) => (
               <article className="amazon-featured-card" key={product.id}>
@@ -95,9 +105,9 @@ export default function Stack() {
                 key={item.id}
               >
                 <h2 className="stack-card__name">{item.name}</h2>
-                <h3 className="stack-card__title">{item.title}</h3>
+                {item.title ? <p className="stack-card__title">{item.title}</p> : null}
                 <p className="stack-card__body">{item.body}</p>
-                {item.code ? <PromoCode code={item.code} /> : null}
+                {item.code && item.codeStatus === 'available' ? <PromoCode code={item.code} /> : null}
                 {item.note ? <p className="stack-card__note">{item.note}</p> : null}
                 <div className="stack-card__action">
                   <a
@@ -108,6 +118,8 @@ export default function Stack() {
                   >
                     {item.action}
                   </a>
+                  {item.paidLink ? <small className="paid-link-label">Paid link</small> :
+                    item.referral ? <small className="paid-link-label">Referral link</small> : null}
                 </div>
               </article>
             ))}
@@ -123,17 +135,13 @@ export default function Stack() {
               {AMAZON_PRODUCT_COUNT} picks across training, food, grooming, and
               everyday tools.
             </p>
-            <div className="amazon__disclosure">
-              <strong>Paid links:</strong> As an Amazon Associate I earn from
-              qualifying purchases.
-            </div>
+            <p className="amazon-disclosure-inline">Amazon links in the collection are paid links.</p>
           </div>
 
           <div className="amazon-catalog">
             {AMAZON_CATEGORIES.map((category) => (
               <details className="amazon-category" id={category.id} key={category.id}>
                 <summary className="amazon-category__summary">
-                  <span className="amazon-category__number">{category.number}</span>
                   <div>
                     <h4>{category.title}</h4>
                     <p>{category.intro}</p>

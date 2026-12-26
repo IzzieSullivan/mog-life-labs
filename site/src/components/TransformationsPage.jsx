@@ -20,6 +20,7 @@ export default function TransformationsPage() {
               Here&apos;s what I&apos;ve been able to accomplish with my own
               physique, and what I&apos;ve been working on with my clients.
             </p>
+            <p>Individual results vary.</p>
           </div>
         </div>
       </section>
@@ -31,7 +32,7 @@ export default function TransformationsPage() {
           key={item.id}
         >
           <div className="shell">
-            <PortfolioEntry entry={item} index={index} />
+            <PortfolioEntry entry={item} />
           </div>
         </section>
       ))}

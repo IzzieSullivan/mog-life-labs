@@ -1,6 +1,7 @@
 import Apply from './Apply';
 import ManualPreviewGrid from './ManualPreviewGrid';
 import { trackEvent } from '../utils/analytics';
+import { PILLARS } from '../data/pillars';
 
 const HOME_PREVIEWS = [
   {
@@ -10,7 +11,6 @@ const HOME_PREVIEWS = [
     page: '19',
     title: 'Machines + Free Weights',
     alt: 'Manual page 19 comparing machines and free weights.',
-    caption: '19 — Machines + Free Weights',
   },
   {
     id: 'kitchen-scale',
@@ -19,7 +19,6 @@ const HOME_PREVIEWS = [
     page: '37',
     title: 'How to Use the Scale',
     alt: 'Manual page 37 on how to use the scale.',
-    caption: '37 — How to Use the Scale',
   },
   {
     id: 'eating-out-travel',
@@ -28,22 +27,6 @@ const HOME_PREVIEWS = [
     page: '55',
     title: 'Eating Out & Travel',
     alt: 'Manual page 55 on eating out and travel.',
-    caption: '55 — Eating Out & Travel',
-  },
-];
-
-const PILLARS = [
-  {
-    title: 'Physique',
-    body: 'Muscle development, body composition, training, nutrition and cardio. Building the physique you actually want.',
-  },
-  {
-    title: 'Vitality',
-    body: 'Energy, sleep, recovery and health. Looking better should go hand in hand with feeling better.',
-  },
-  {
-    title: 'Presence',
-    body: "Hair, skincare, grooming and all the other little things that help you mog. It's not all about getting bigger.",
   },
 ];
 
@@ -141,9 +124,8 @@ export default function Home({ source = 'website' }) {
           </div>
           <p className="home-proof__apart">Approximately 16 months apart.</p>
           <p className="home-proof__note">
-            Brian&apos;s own transformation, approximately 16 months apart.
-            Included coaching and pharmacological tools; individual results
-            vary.
+            Brian&apos;s own transformation included coaching and pharmacological
+            tools; individual results vary.
           </p>
         </div>
       </section>

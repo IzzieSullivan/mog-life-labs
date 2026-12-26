@@ -24,7 +24,7 @@ export default function ManualPreviewGrid({ items, showCaptions = true }) {
               <h3>{item.title}</h3>
               <span>P. {item.page}</span>
             </div>
-            {showCaptions && item.caption ? (
+            {showCaptions && item.caption && item.caption !== `${item.page} — ${item.title}` ? (
               <p className="preview-tile__desc">{item.caption}</p>
             ) : null}
           </figcaption>

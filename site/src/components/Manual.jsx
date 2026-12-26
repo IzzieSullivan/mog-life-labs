@@ -105,7 +105,6 @@ export default function Manual() {
 
       <section className="band--white">
         <div className="shell">
-          <p className="kicker">What&apos;s inside</p>
           <h2>What&apos;s inside</h2>
           <ul className="manual-topics">
             <li>Training and building muscle</li>

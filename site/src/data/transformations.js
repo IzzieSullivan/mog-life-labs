@@ -8,12 +8,12 @@ export const TRANSFORMATION_CASES = [
     featured: true,
     stages: [
       {
-        src: '/images/transformations/brian-before.jpg',
+        src: '/photos/brian-before.jpg',
         label: 'Age 40',
         alt: 'Brian Sullivan at age 40',
       },
       {
-        src: '/images/transformations/brian-after.jpg',
+        src: '/photos/brian-after.jpg',
         label: 'Age 41',
         alt: 'Brian Sullivan at age 41',
       },
@@ -21,7 +21,7 @@ export const TRANSFORMATION_CASES = [
     background: '',
     goal: '',
     progress:
-      'Brian’s own transformation, approximately 16 months apart. Included coaching and pharmacological tools; individual results vary.',
+      'Brian’s own transformation included coaching and pharmacological tools; individual results vary.',
     nextObjective: '',
   },
   {
@@ -29,7 +29,7 @@ export const TRANSFORMATION_CASES = [
     name: 'Patrick',
     anonymousId: '',
     label: 'Client transformation',
-    elapsedTime: '4-month cut · 4-month bulk',
+    elapsedTime: '', // Confirm the duration against these images before publishing it.
     featured: true,
     stages: [
       {

@@ -9,14 +9,13 @@ function OptionalCopy({ label, value }) {
   );
 }
 
-export default function PortfolioEntry({ entry, index, showIndex = true }) {
+export default function PortfolioEntry({ entry }) {
   const title = entry.name || entry.anonymousId || 'Client transformation';
   const stages = Array.isArray(entry.stages) ? entry.stages : [];
 
   return (
     <article className={`results-case${entry.featured ? ' results-case--featured' : ''}`}>
       <header className="results-case__header">
-        {showIndex ? <span>{String(index + 1).padStart(2, '0')}</span> : null}
         <h2>{title}</h2>
         {entry.label || entry.elapsedTime ? (
           <p className="results-case__meta">
@@ -32,7 +31,7 @@ export default function PortfolioEntry({ entry, index, showIndex = true }) {
       >
         {stages.map((stage) => (
           <figure key={`${entry.id}-${stage.label}-${stage.src}`}>
-            <img src={stage.src} alt={stage.alt || `${title} ${stage.label}`} />
+            <img src={stage.src} alt={stage.alt || `${title} ${stage.label}`} loading="lazy" />
             {stage.label ? <figcaption>{stage.label}</figcaption> : null}
           </figure>
         ))}

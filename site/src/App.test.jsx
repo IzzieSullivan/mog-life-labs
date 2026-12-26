@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, vi } from 'vitest';
 import App from './App';
@@ -64,6 +64,12 @@ describe('MOG LIFE LABS app', () => {
       screen.getByRole('heading', { name: /apply for coaching/i })
     ).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeRequired();
+    expect(screen.queryByLabelText(/how serious are you/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/tell me a little about yourself and your goals/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Your name')).toBeInTheDocument();
+    const photoHeading = screen.getByRole('heading', { name: /this was me at 40/i });
+    const manualHeading = screen.getByRole('heading', { name: /the stuff your plan doesn't tell you/i });
+    expect(photoHeading.compareDocumentPosition(manualHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole('link', { name: /instagram/i })).toHaveAttribute(
       'href',
       'https://www.instagram.com/moglifelabs/'
@@ -289,7 +295,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('184 lb — Starting point')).toBeInTheDocument();
     expect(screen.getByText('172 lb — End of cut')).toBeInTheDocument();
     expect(screen.getByText('183 lb — Growing phase')).toBeInTheDocument();
-    expect(screen.getByText(/4-month cut · 4-month bulk/i)).toBeInTheDocument();
+    expect(screen.queryByText(/4-month cut · 4-month bulk/i)).not.toBeInTheDocument();
     expect(
       screen.getByText('Nearly the same body weight. A completely different physique.')
     ).toBeInTheDocument();
@@ -322,7 +328,8 @@ describe('MOG LIFE LABS app', () => {
     ).toHaveAttribute('href', '/coaching');
   });
 
-  it('features Cronometer instead of the newsletter on The Stack', () => {
+  it('features verified referrals with clear paid-link disclosures on The Stack', async () => {
+    const user = userEvent.setup();
     window.history.pushState({}, '', '/the-stack');
     render(<App />);
 
@@ -334,9 +341,6 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('Cronometer')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: /cronometer/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 3, name: /track more than calories/i })
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /try cronometer/i })).toHaveAttribute(
       'href',
@@ -351,10 +355,12 @@ describe('MOG LIFE LABS app', () => {
       'href',
       'https://www.planetfitness.com/referrals?referralCode=H797HA8P'
     );
-    expect(
-      screen.getByRole('link', { name: /shop peptide plugs/i })
-    ).toHaveAttribute('href', 'https://peptideplugs.com/?ref=MOGLIFE');
-    expect(screen.getByText(/10% off with code moglife/i)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /shop peptide plugs/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /shop disguised alpha/i })).not.toBeInTheDocument();
+    expect(screen.getAllByText('Paid link').length).toBeGreaterThan(1);
+    await user.click(screen.getByRole('button', { name: /copy code moglife/i }));
+    expect(screen.getByRole('button', { name: /copy code moglife/i })).toHaveTextContent('Copied!');
+    expect(await navigator.clipboard.readText()).toBe('MOGLIFE');
     expect(screen.queryByText(/bucked up fitness/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /explore bloodwork/i })
@@ -367,18 +373,12 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.queryByText(/subscribe on substack/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/rep fitness/i)).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /disguised alpha/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /shop disguised alpha/i })
-    ).toHaveAttribute('href', 'https://disguisedalpha.com/');
-    expect(
       screen.getByRole('heading', { level: 2, name: /versa gripps/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /shop versa gripps/i })
     ).toHaveAttribute('href', 'https://www.versagripps.com/');
-    expect(screen.getAllByText(/coming soon/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/discount code is coming soon/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/mog pick/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/use your judgment/i)).not.toBeInTheDocument();
     expect(screen.getAllByText('Steps while working.').length).toBeGreaterThan(0);
@@ -449,8 +449,11 @@ describe('MOG LIFE LABS app', () => {
     }
     expect(screen.getByText('$2,200 — Six Months')).toBeInTheDocument();
     expect(
-      screen.getByText('$600 to Start · $600 Month Two · $400/Month Thereafter')
+      screen.getByText('$600/month for the first two months')
     ).toBeInTheDocument();
+    expect(screen.getByText('Then $400/month · Two-month minimum')).toBeInTheDocument();
+    expect(screen.getByText('Two-month minimum. No separate setup fee.')).toBeInTheDocument();
+    expect(screen.queryByText(/one-time \$400 onboarding fee/i)).not.toBeInTheDocument();
     expect(screen.getByText('$275/Month · Three-Month Commitment')).toBeInTheDocument();
     expect(screen.getByText('Or $800 for Three Months Paid Upfront')).toBeInTheDocument();
     expect(screen.getByText('$799/Month · Six-Month Commitment')).toBeInTheDocument();
@@ -474,7 +477,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('184 lb — Starting point')).toBeInTheDocument();
     expect(screen.getByText('172 lb — End of cut')).toBeInTheDocument();
     expect(screen.getByText('183 lb — Growing phase')).toBeInTheDocument();
-    expect(screen.getByText(/4-month cut · 4-month bulk/i)).toBeInTheDocument();
+    expect(screen.queryByText(/4-month cut · 4-month bulk/i)).not.toBeInTheDocument();
     expect(
       screen.getByText('Nearly the same body weight. A completely different physique.')
     ).toBeInTheDocument();
@@ -498,7 +501,11 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.queryByText(/mog life merchandise/i)).not.toBeInTheDocument();
     expect(screen.queryByText('$1,500')).not.toBeInTheDocument();
     expect(screen.queryByText('$2,500')).not.toBeInTheDocument();
-    expect(screen.getByText(/regrowing his hair/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /what coaching is like/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /weekly check-ins. ongoing communication/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /natural & enhanced bodybuilding/i })).toBeInTheDocument();
+    expect(screen.getByText(/you don't have to wait until your check-in/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /look better. feel sharper/i })).not.toBeInTheDocument();
     expect(
       screen.getByText(/coaching does not include medical diagnosis or treatment/i)
     ).toBeInTheDocument();
@@ -519,25 +526,25 @@ describe('MOG LIFE LABS app', () => {
     ).toHaveAttribute('aria-current', 'page');
     expect(screen.getByLabelText(/email/i)).toBeRequired();
 
-    const ready = screen.getByRole('heading', { name: 'Ready to get started?' });
-    const readySection = ready.closest('section');
-    expect(readySection.querySelector('a')).toHaveAttribute('href', '#coaching-apply');
-
-    const copyRoot = screen.getByTestId('coaching-copy');
-    const visible = copyRoot.textContent;
-    const strings = [];
-    const walk = (value) => {
-      if (typeof value === 'string') strings.push(value);
-      else if (Array.isArray(value)) value.forEach(walk);
-      else if (value && typeof value === 'object') Object.values(value).forEach(walk);
-    };
-    walk(coachingCopy);
-    let cursor = 0;
-    for (const copy of strings) {
-      const at = visible.indexOf(copy, cursor);
-      expect(at, copy).toBeGreaterThanOrEqual(0);
-      cursor = at + copy.length;
+    for (const pkg of coachingCopy.packages) {
+      const card = screen.getByRole('heading', { level: 3, name: pkg.name }).closest('article');
+      expect(within(card).getByText(`Check-ins: ${pkg.checkIns}`)).toBeInTheDocument();
+      expect(within(card).getByRole('link', { name: /apply for coaching/i })).toHaveAttribute('href', '#coaching-apply');
+      for (const price of pkg.prices) {
+        expect(within(card).getByText(price)).toBeInTheDocument();
+      }
+      expect(card.textContent).toContain(pkg.includedHeading);
+      for (const inclusion of pkg.included) {
+        // The lead-in and description are deliberately rendered as separate inline nodes.
+        expect(card.textContent.replace(/:\s*/g, ': ')).toContain(inclusion);
+      }
     }
+    expect(screen.getByRole('heading', { level: 3, name: 'MOG LIFE Complete' }).closest('article')).toHaveClass('coaching-option--featured');
+    expect(screen.queryByRole('link', { name: /start coaching|pay now|buy now/i })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/how serious are you/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/tell me a little about yourself and your goals/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Your name')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^@MogLifeLabs$/ })).toHaveAttribute('href', 'https://x.com/MogLifeLabs');
   });
 
   it('shows an error when the form service rejects the application', async () => {
@@ -607,7 +614,7 @@ describe('MOG LIFE LABS app', () => {
       name: /application received/i,
     });
     expect(successHeading).toHaveFocus();
-    expect(screen.getByRole('status')).toHaveTextContent(/you'll hear from @MogLifeLabs/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/get back to you through your preferred contact method/i);
     expect(screen.queryByText(/48 hours/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/48-hour/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
@@ -623,6 +630,7 @@ describe('MOG LIFE LABS app', () => {
       'New MOG LIFE LABS coaching application'
     );
     expect(submittedData.get('email')).toBe('jane@example.com');
+    expect(submittedData.has('seriousness')).toBe(false);
     expect(submittedData.get('source')).toBe('website');
     expect(submittedData.get('landing_page')).toBe('/');
   });
