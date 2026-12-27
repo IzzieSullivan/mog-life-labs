@@ -11,6 +11,14 @@ function expectNoOverflow(width) {
 }
 
 describe('responsive landing page', () => {
+  beforeEach(() => {
+    cy.intercept('GET', 'https://www.googletagmanager.com/**', {
+      statusCode: 204,
+      body: '',
+    });
+    cy.intercept({ hostname: /google-analytics\.com$/ }, { statusCode: 204, body: '' });
+  });
+
   viewports.forEach(({ label, width, height }) => {
     it(`has no horizontal overflow on ${label}`, () => {
       cy.viewport(width, height);
@@ -179,8 +187,8 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Patrick').should('be.visible');
       cy.contains('184 lb — Starting point').should('be.visible');
       cy.contains('4-month cut · 4-month growth phase').should('be.visible');
-      cy.get('.results-case').should('have.length', 7);
-      cy.get('.results-case__photos--landscape img').should('have.length', 2);
+      cy.get('.results-case').should('have.length', 1);
+      cy.get('.results-case__photos--three img').should('have.length', 3);
       cy.contains('h2', 'MOG LIFE Coaching').should('be.visible');
       cy.contains('h2', 'Compare the packages').should('be.visible');
       cy.get('.coaching-compare__table').should('be.visible');
