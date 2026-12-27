@@ -270,6 +270,29 @@ describe('MOG LIFE LABS app', () => {
       '/images/brian-izzie-about.jpg'
     );
     expect(
+      screen.getByRole('heading', {
+        name: /it was never just about looking good in the gym/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByAltText(/gray t-shirt before his transformation/i)).toHaveAttribute(
+      'src',
+      '/images/about/brian-before-clothed.webp'
+    );
+    expect(screen.getByAltText(/black t-shirt after his transformation/i)).toHaveAttribute(
+      'src',
+      '/images/about/brian-casual.webp'
+    );
+    expect(screen.getByAltText(/white button-down shirt after his transformation/i)).toHaveAttribute(
+      'src',
+      '/images/about/brian-dressed-up.webp'
+    );
+    expect(screen.getByText('After / Casual')).toBeInTheDocument();
+    expect(screen.getByText('After / Dressed up')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /see client transformations/i })).toHaveAttribute(
+      'href',
+      '/transformations'
+    );
+    expect(
       screen
         .getByRole('navigation', { name: /primary navigation/i })
         .querySelector('a[href="/about"]')

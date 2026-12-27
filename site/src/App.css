@@ -2443,3 +2443,59 @@ p {
 @media (min-width: 961px) and (max-width: 1180px) {
   .nav__links { gap: clamp(12px, 1.4vw, 20px); }
 }
+
+
+/* About Brian: everyday-life transformation, separate from the physique gallery. */
+.about-proof__intro {
+  max-width: 88ch;
+  margin-bottom: 32px;
+}
+
+.about-proof__photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1116px;
+}
+
+.about-proof__photos figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.about-proof__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.about-proof__photos figcaption {
+  margin-top: 10px;
+  color: var(--ml-orange-light);
+  font-family: var(--ml-font-data);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.about-proof .story__footnote {
+  max-width: 100ch;
+  margin: 18px 0 0;
+}
+
+@media (max-width: 640px) {
+  .about-proof__intro {
+    margin-bottom: 22px;
+  }
+
+  .about-proof__photos {
+    gap: 8px;
+  }
+
+  .about-proof__photos figcaption {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}

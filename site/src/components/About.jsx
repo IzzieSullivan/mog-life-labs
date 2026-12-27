@@ -96,35 +96,47 @@ export default function About() {
 
       <section className="band--raised about-proof">
         <div className="shell">
-          <h2>Me at 40. Me at 41.</h2>
-          <div className="compare">
+          <h2>It was never just about looking good in the gym.</h2>
+          <p className="about-proof__intro">
+            I wanted to look good in a T-shirt. Look good dressed up. Feel
+            good walking into a room. I wanted the work I put into my
+            physique to carry over into the rest of my life.
+          </p>
+          <div className="about-proof__photos">
             <figure>
-              <div className="shot-frame">
-                <img
-                  src="/photos/brian-before.jpg"
-                  alt="Brian Sullivan before, age 40"
-                  width="1110"
-                  height="1139"
-                />
-              </div>
-              <figcaption>Age 40</figcaption>
+              <img
+                src="/images/about/brian-before-clothed.webp"
+                alt="Brian standing by his truck in a gray T-shirt before his transformation"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+              <figcaption>Before</figcaption>
             </figure>
             <figure>
-              <div className="shot-frame">
-                <img
-                  src="/photos/brian-after.jpg"
-                  alt="Brian Sullivan after, age 41"
-                  width="1799"
-                  height="2005"
-                />
-              </div>
-              <figcaption>Age 41</figcaption>
+              <img
+                src="/images/about/brian-casual.webp"
+                alt="Brian smiling in his kitchen in a black T-shirt after his transformation"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+              <figcaption>After / Casual</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/images/about/brian-dressed-up.webp"
+                alt="Brian dressed up in a white button-down shirt after his transformation"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+              <figcaption>After / Dressed up</figcaption>
             </figure>
           </div>
           <p className="story__footnote">
-            Approximately 16 months apart. Brian&apos;s own transformation
-            included coaching and pharmacological tools; individual results
-            vary.
+            My own transformation included coaching and pharmacological tools;
+            individual results vary.
           </p>
           <a className="btn btn--primary" href="/transformations">
             See client transformations
