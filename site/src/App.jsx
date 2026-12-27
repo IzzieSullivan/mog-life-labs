@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import './App.css';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
@@ -12,6 +13,7 @@ import TransformationsPage from './components/TransformationsPage';
 import Privacy from './components/Privacy';
 import NotFound from './components/NotFound';
 import usePageMeta from './hooks/usePageMeta';
+import { trackPageView } from './utils/analytics';
 
 function getTrafficSource() {
   const params = new URLSearchParams(window.location.search);
@@ -47,6 +49,10 @@ function HomeRoute({ source }) {
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const source = getTrafficSource();
+
+  useEffect(() => {
+    trackPageView();
+  }, [path]);
 
   if (path === '/start') {
     return (
