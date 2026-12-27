@@ -192,7 +192,14 @@ describe('responsive landing page', () => {
       cy.contains('$600/month for the first two months').should(
         'be.visible'
       );
-      cy.contains('$275/Month · Three-Month Commitment').should('be.visible');
+      cy.contains('$800 — Three Months').should('be.visible');
+      cy.contains('$275/Month').should('not.exist');
+      cy.contains('h2', 'Specialized coaching options').should('be.visible');
+      cy.get('.coaching-options__grid--primary article').should('have.length', 2);
+      cy.get('.coaching-options__grid--specialized article').should('have.length', 2);
+      cy.get('.coaching-option--featured summary').click();
+      cy.get('.coaching-option--featured .coaching-package__body').should('be.visible');
+      cy.get('.coaching-option--featured summary').click();
       cy.contains('$799/Month · Six-Month Commitment').should('be.visible');
       cy.contains('Limited Availability').should('be.visible');
       cy.contains('Available by application or invitation.').should('be.visible');
@@ -201,11 +208,11 @@ describe('responsive landing page', () => {
       cy.contains('Tell me a little about yourself and your goals.').should('be.visible');
       cy.get('.coaching-option--featured').should('have.length', 1);
       cy.get('.coaching-option--featured').within(() => {
-        cy.contains('a', 'Buy Now')
+        cy.contains('a', 'Get started')
           .should('have.attr', 'href', 'https://square.link/u/WOC4oVRO')
           .and('have.attr', 'target', '_blank')
           .and('have.attr', 'rel', 'noopener noreferrer');
-        cy.contains('a', "Let's chat first").should(
+        cy.contains('a', "Let's talk first").should(
           'have.attr',
           'href',
           '#coaching-apply'
@@ -221,8 +228,8 @@ describe('responsive landing page', () => {
               'href',
               '#coaching-apply'
             );
-            cy.contains('a', 'Buy Now').should('not.exist');
-            cy.contains('a', "Let's chat first").should('not.exist');
+            cy.contains('a', 'Get started').should('not.exist');
+            cy.contains('a', "Let's talk first").should('not.exist');
           });
       });
       cy.contains('$1,500').should('not.exist');
