@@ -454,8 +454,11 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('Then $400/month · Two-month minimum')).toBeInTheDocument();
     expect(screen.getByText('Two-month minimum. No separate setup fee.')).toBeInTheDocument();
     expect(screen.queryByText(/one-time \$400 onboarding fee/i)).not.toBeInTheDocument();
-    expect(screen.getByText('$275/Month · Three-Month Commitment')).toBeInTheDocument();
-    expect(screen.getByText('Or $800 for Three Months Paid Upfront')).toBeInTheDocument();
+    expect(screen.getByText('$800 — Three Months')).toBeInTheDocument();
+    expect(screen.queryByText(/\$275/)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Specialized coaching options' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.coaching-options__grid--primary article')).toHaveLength(2);
+    expect(document.querySelectorAll('.coaching-options__grid--specialized article')).toHaveLength(2);
     expect(screen.getByText('$799/Month · Six-Month Commitment')).toBeInTheDocument();
     expect(screen.getByText('Limited Availability')).toBeInTheDocument();
     expect(screen.getByText('Available by application or invitation.')).toBeInTheDocument();
@@ -530,21 +533,21 @@ describe('MOG LIFE LABS app', () => {
       const card = screen.getByRole('heading', { level: 3, name: pkg.name }).closest('article');
       expect(within(card).getByText(`Check-ins: ${pkg.checkIns}`)).toBeInTheDocument();
       if (pkg.name === 'MOG LIFE Complete') {
-        const buyNow = within(card).getByRole('link', { name: /^buy now$/i });
+        const buyNow = within(card).getByRole('link', { name: /^get started$/i });
         expect(buyNow).toHaveAttribute('href', 'https://square.link/u/WOC4oVRO');
         expect(buyNow).toHaveAttribute('target', '_blank');
         expect(buyNow).toHaveAttribute('rel', 'noopener noreferrer');
         expect(
-          within(card).getByRole('link', { name: /let's chat first/i })
+          within(card).getByRole('link', { name: /let's talk first/i })
         ).toHaveAttribute('href', '#coaching-apply');
         expect(
           within(card).queryByRole('link', { name: /apply for coaching/i })
         ).not.toBeInTheDocument();
       } else {
         expect(within(card).getByRole('link', { name: /apply for coaching/i })).toHaveAttribute('href', '#coaching-apply');
-        expect(within(card).queryByRole('link', { name: /^buy now$/i })).not.toBeInTheDocument();
+        expect(within(card).queryByRole('link', { name: /^get started$/i })).not.toBeInTheDocument();
         expect(
-          within(card).queryByRole('link', { name: /let's chat first/i })
+          within(card).queryByRole('link', { name: /let's talk first/i })
         ).not.toBeInTheDocument();
       }
       for (const price of pkg.prices) {
@@ -557,7 +560,7 @@ describe('MOG LIFE LABS app', () => {
       }
     }
     expect(screen.getByRole('heading', { level: 3, name: 'MOG LIFE Complete' }).closest('article')).toHaveClass('coaching-option--featured');
-    expect(screen.getByRole('link', { name: /^buy now$/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^get started$/i })).toHaveAttribute(
       'href',
       'https://square.link/u/WOC4oVRO'
     );
