@@ -19,6 +19,7 @@ describe('trackEvent', () => {
       email: 'brian@example.com',
       firstName: 'Brian',
       utm_source: 'x',
+      package: 'complete',
     });
 
     expect(window.va).toHaveBeenCalledWith('event', {
@@ -27,6 +28,7 @@ describe('trackEvent', () => {
         marketingOptIn: true,
         path: '/manual',
         utm_source: 'x',
+        package: 'complete',
       },
     });
   });

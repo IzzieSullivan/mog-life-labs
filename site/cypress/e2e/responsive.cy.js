@@ -200,6 +200,31 @@ describe('responsive landing page', () => {
       cy.get('#seriousness').should('not.exist');
       cy.contains('Tell me a little about yourself and your goals.').should('be.visible');
       cy.get('.coaching-option--featured').should('have.length', 1);
+      cy.get('.coaching-option--featured').within(() => {
+        cy.contains('a', 'Buy Now')
+          .should('have.attr', 'href', 'https://square.link/u/WOC4oVRO')
+          .and('have.attr', 'target', '_blank')
+          .and('have.attr', 'rel', 'noopener noreferrer');
+        cy.contains('a', "Let's chat first").should(
+          'have.attr',
+          'href',
+          '#coaching-apply'
+        );
+        cy.contains('a', 'Apply for coaching').should('not.exist');
+      });
+      ['MOG LIFE Monthly', 'MOG LIFE Natty', 'MOG LIFE VIP'].forEach((name) => {
+        cy.contains('h3', name)
+          .closest('article')
+          .within(() => {
+            cy.contains('a', 'Apply for coaching').should(
+              'have.attr',
+              'href',
+              '#coaching-apply'
+            );
+            cy.contains('a', 'Buy Now').should('not.exist');
+            cy.contains('a', "Let's chat first").should('not.exist');
+          });
+      });
       cy.contains('$1,500').should('not.exist');
       cy.contains('$2,500').should('not.exist');
       expectNoOverflow(width);
