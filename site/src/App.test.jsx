@@ -123,6 +123,7 @@ describe('MOG LIFE LABS app', () => {
     expect(primaryNav.querySelector('a[href="/manual"]')).toHaveTextContent(
       /the manual/i
     );
+    expect(within(primaryNav).getByRole('link', { name: /get started/i })).toHaveAttribute('href', '/coaching#mog-life-complete');
   });
 
   it('renders the manual landing page and requests a download link', async () => {
@@ -289,13 +290,18 @@ describe('MOG LIFE LABS app', () => {
       screen.getByRole('heading', { level: 2, name: 'Brian' })
     ).toBeInTheDocument();
     expect(screen.queryByText('7 months')).not.toBeInTheDocument();
-    expect(screen.getAllByText('3 months')).toHaveLength(2);
-    expect(screen.getByText('2 months')).toBeInTheDocument();
+    expect(screen.getByText('3 months')).toBeInTheDocument();
+    expect(screen.getByText(/just under 4 months/i)).toBeInTheDocument();
+    expect(screen.getByText(/21 lbs down/i)).toBeInTheDocument();
+    expect(document.querySelectorAll('.results-case')).toHaveLength(7);
+    expect(screen.getAllByText('Coaching ongoing')).toHaveLength(6);
+    expect(screen.getByAltText(/security professional at 201 lb/i)).toHaveAttribute('src', '/images/transformations/client-07-after-anonymous.webp');
+    expect(document.querySelector('.results-case__photos--landscape')).toBeInTheDocument();
     expect(screen.getAllByText(/approximately 16 months apart/i).length).toBeGreaterThan(0);
     expect(screen.getByText('184 lb — Starting point')).toBeInTheDocument();
     expect(screen.getByText('172 lb — End of cut')).toBeInTheDocument();
     expect(screen.getByText('183 lb — Growing phase')).toBeInTheDocument();
-    expect(screen.queryByText(/4-month cut · 4-month bulk/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/4-month cut · 4-month growth phase/i)).toBeInTheDocument();
     expect(
       screen.getByText('Nearly the same body weight. A completely different physique.')
     ).toBeInTheDocument();
@@ -463,6 +469,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('Limited Availability')).toBeInTheDocument();
     expect(screen.getByText('Available by application or invitation.')).toBeInTheDocument();
     expect(screen.getByText('Most popular plan')).toBeInTheDocument();
+    expect(document.getElementById('mog-life-complete')).toHaveTextContent('MOG LIFE Complete');
     const patrickHeading = screen.getByRole('heading', { level: 2, name: 'Patrick' });
     const packagesHeading = screen.getByRole('heading', {
       level: 2,
@@ -480,7 +487,7 @@ describe('MOG LIFE LABS app', () => {
     expect(screen.getByText('184 lb — Starting point')).toBeInTheDocument();
     expect(screen.getByText('172 lb — End of cut')).toBeInTheDocument();
     expect(screen.getByText('183 lb — Growing phase')).toBeInTheDocument();
-    expect(screen.queryByText(/4-month cut · 4-month bulk/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/4-month cut · 4-month growth phase/i)).toBeInTheDocument();
     expect(
       screen.getByText('Nearly the same body weight. A completely different physique.')
     ).toBeInTheDocument();
@@ -560,7 +567,7 @@ describe('MOG LIFE LABS app', () => {
       }
     }
     expect(screen.getByRole('heading', { level: 3, name: 'MOG LIFE Complete' }).closest('article')).toHaveClass('coaching-option--featured');
-    expect(screen.getByRole('link', { name: /^get started$/i })).toHaveAttribute(
+    expect(within(document.getElementById('mog-life-complete')).getByRole('link', { name: /^get started$/i })).toHaveAttribute(
       'href',
       'https://square.link/u/WOC4oVRO'
     );

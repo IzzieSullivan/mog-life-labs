@@ -101,14 +101,14 @@ export default function SiteHeader() {
             );
           })}
           <a
-            href="/coaching#coaching-apply"
+            href="/coaching#mog-life-complete"
             className="btn btn--outline btn--nav"
             onClick={() => {
               setOpen(false);
               trackEvent('coaching_cta_click', { path: window.location.pathname });
             }}
           >
-            Apply
+            Get Started
           </a>
         </nav>
       </div>

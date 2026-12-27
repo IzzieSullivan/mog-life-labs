@@ -27,7 +27,7 @@ export default function PortfolioEntry({ entry }) {
       </header>
 
       <div
-        className={`results-case__photos${stages.length > 2 ? ' results-case__photos--three' : ''}`}
+        className={`results-case__photos${stages.length > 2 ? ' results-case__photos--three' : entry.photoLayout === 'landscape' ? ' results-case__photos--landscape' : ''}`}
       >
         {stages.map((stage) => (
           <figure key={`${entry.id}-${stage.label}-${stage.src}`}>
@@ -40,6 +40,7 @@ export default function PortfolioEntry({ entry }) {
       <OptionalCopy label="Background" value={entry.background} />
       <OptionalCopy label="Goal" value={entry.goal} />
       <OptionalCopy label="" value={entry.progress} />
+      <OptionalCopy label="" value={entry.story} />
       <OptionalCopy label="Next objective" value={entry.nextObjective} />
     </article>
   );

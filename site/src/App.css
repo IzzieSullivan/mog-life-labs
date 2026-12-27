@@ -2429,3 +2429,17 @@ p {
     min-width: 0;
   }
 }
+
+/* Keep intentionally cropped landscape progress photos at their native ratio. */
+.results-case__photos--landscape img {
+  aspect-ratio: 11 / 10;
+  object-fit: contain;
+}
+
+#mog-life-complete {
+  scroll-margin-top: 100px;
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+  .nav__links { gap: clamp(12px, 1.4vw, 20px); }
+}

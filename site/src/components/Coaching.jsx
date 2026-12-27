@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Apply from './Apply';
 import PortfolioEntry from './PortfolioEntry';
 import coachingCopy from '../data/coachingCopy.json';
@@ -39,6 +40,7 @@ function PackageCard({ pkg }) {
 
   return (
     <article
+      id={featured ? 'mog-life-complete' : undefined}
       className={`coaching-option coaching-package${featured ? ' coaching-option--featured' : ''}${pkg.availability ? ' coaching-package--limited' : ''}`}
     >
       <header className="coaching-package__header">
@@ -142,6 +144,12 @@ export default function Coaching({ source = 'coaching-page' }) {
       'Individualized training, nutrition and coaching that fit the life you already have.',
     canonical: 'https://www.moglifelabs.com/coaching',
   });
+
+  useEffect(() => {
+    if (window.location.hash === '#mog-life-complete') {
+      document.getElementById('mog-life-complete')?.scrollIntoView?.({ block: 'start' });
+    }
+  }, []);
 
   return (
     <>
