@@ -51,42 +51,21 @@ function PackageCard({ pkg }) {
             </p>
           ))}
         </div>
+        {pkg.priceNote && <p className="coaching-package__price-note">{pkg.priceNote}</p>}
         <p className="coaching-package__cadence">Check-ins: {pkg.checkIns}</p>
         {pkg.availability && (
           <p className="coaching-package__availability">{pkg.availability}</p>
         )}
       </header>
-      <div className="coaching-package__body">
+      <div className="coaching-package__overview">
         {pkg.lead.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <h4>{pkg.includedHeading}</h4>
-        <ul className="coaching-package__list">
-          {pkg.included.map((item) => (
-            <IncludedItem key={item} text={item} />
-          ))}
+        <ul className="coaching-package__highlights">
+          {pkg.highlights.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        {pkg.details.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-        {pkg.investment === 'Investment:' ? (
-          <>
-            <h4>{pkg.investment}</h4>
-            <ul className="coaching-package__list">
-              {pkg.investmentBullets.map((item) => (
-                <IncludedItem key={item} text={item} />
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p>{pkg.investment}</p>
-        )}
-        {pkg.investmentNotes.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
       </div>
       <footer className="coaching-package__footer">
-        <BestFor text={pkg.bestFor} />
         {pkg.closing && <p className="coaching-package__closing">{pkg.closing}</p>}
         {featured ? (
           <div className="coaching-package__actions">
@@ -102,14 +81,14 @@ function PackageCard({ pkg }) {
                 })
               }
             >
-              Buy Now
+              Get started
             </a>
             <a
               className="btn btn--secondary-outline"
               href="#coaching-apply"
               onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
             >
-              Let&apos;s chat first
+              Let&apos;s talk first
             </a>
           </div>
         ) : (
@@ -122,6 +101,36 @@ function PackageCard({ pkg }) {
           </a>
         )}
       </footer>
+      <details className="coaching-package__details">
+        <summary>Full package details</summary>
+        <div className="coaching-package__body">
+          <h4>{pkg.includedHeading}</h4>
+          <ul className="coaching-package__list">
+            {pkg.included.map((item) => (
+              <IncludedItem key={item} text={item} />
+            ))}
+          </ul>
+          {pkg.details.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {pkg.investment === 'Investment:' ? (
+            <>
+              <h4>{pkg.investment}</h4>
+              <ul className="coaching-package__list">
+                {pkg.investmentBullets.map((item) => (
+                  <IncludedItem key={item} text={item} />
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p>{pkg.investment}</p>
+          )}
+          {pkg.investmentNotes.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <BestFor text={pkg.bestFor} />
+        </div>
+      </details>
     </article>
   );
 }
@@ -240,11 +249,19 @@ export default function Coaching({ source = 'coaching-page' }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="coaching-options__grid">
-            {coachingCopy.packages.map((pkg) => (
+          <div className="coaching-options__grid coaching-options__grid--primary">
+            {coachingCopy.packages.slice(0, 2).map((pkg) => (
               <PackageCard key={pkg.name} pkg={pkg} />
             ))}
           </div>
+          <section className="coaching-options__specialized" aria-labelledby="specialized-coaching-title">
+            <h2 id="specialized-coaching-title">Specialized coaching options</h2>
+            <div className="coaching-options__grid coaching-options__grid--specialized">
+              {coachingCopy.packages.slice(2).map((pkg) => (
+                <PackageCard key={pkg.name} pkg={pkg} />
+              ))}
+            </div>
+          </section>
           </div>
         </section>
 

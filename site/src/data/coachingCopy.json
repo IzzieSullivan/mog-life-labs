@@ -2,7 +2,7 @@
   "intro": {
     "title": "MOG LIFE Coaching",
     "paragraphs": [
-      "Complete is my flagship package and the one I recommend for most people. The other options differ in commitment, scope and level of support."
+      "Complete is my flagship package and the one I recommend for most people. Monthly is the alternative if you prefer a shorter initial commitment."
     ]
   },
   "packages": [
@@ -32,11 +32,19 @@
       "investment": "Investment: $2,200 paid upfront for six months of coaching.",
       "investmentBullets": [],
       "investmentNotes": [
-        "Equivalent to approximately $367/month, with onboarding and all included services covered by the package price."
+        "Onboarding and all included services are covered by the package price. At six months, Complete costs $600 less than Monthly and includes broader support."
       ],
       "bestFor": "Best for: Guys ready to commit six months to building their physique with my most comprehensive standard coaching package.",
       "closing": null,
-      "checkIns": "Weekly"
+      "checkIns": "Weekly",
+      "priceNote": "Paid upfront · Equivalent to about $367/month.",
+      "highlights": [
+        "Individualized training, nutrition and activity",
+        "Weekly check-ins and ongoing direct messaging",
+        "Natural and enhanced athlete education",
+        "Recovery, supplementation and broader lifestyle support",
+        "Hair, skincare and grooming guidance"
+      ]
     },
     {
       "name": "MOG LIFE Monthly",
@@ -69,13 +77,18 @@
       ],
       "bestFor": "Best for: Guys who want the core coaching experience without paying for six months upfront.",
       "closing": null,
-      "checkIns": "Weekly"
+      "checkIns": "Weekly",
+      "highlights": [
+        "Individualized training, nutrition and activity",
+        "Weekly check-ins and ongoing direct messaging",
+        "Natural and enhanced athlete education",
+        "Comprehensive onboarding"
+      ]
     },
     {
       "name": "MOG LIFE Natty",
       "prices": [
-        "$275/Month · Three-Month Commitment",
-        "Or $800 for Three Months Paid Upfront"
+        "$800 — Three Months"
       ],
       "availability": null,
       "lead": [
@@ -95,17 +108,21 @@
       "details": [
         "Natty uses a streamlined onboarding process. It excludes enhanced-athlete/PED or bloodwork education, advanced supplementation, hair, skincare, grooming, cognitive and broader lifestyle services, and calls. Training programs are updated when there’s a reason to change them."
       ],
-      "investment": "Investment:",
-      "investmentBullets": [
-        "$275/month with a three-month commitment ($825 total), or",
-        "$800 paid upfront for three months."
-      ],
+      "investment": "Investment: $800 paid upfront for three months.",
+      "investmentBullets": [],
       "investmentNotes": [
         "Coaching can continue after the initial three-month period."
       ],
       "bestFor": "Best for: Natural lifters, beginners, and experienced trainees who want professional training and nutrition guidance without the additional services included in our comprehensive coaching packages.",
       "closing": null,
-      "checkIns": "Every other week"
+      "checkIns": "Every other week",
+      "priceNote": "Paid upfront.",
+      "highlights": [
+        "Personalized training and nutrition",
+        "Check-ins every other week",
+        "Training and nutrition messaging",
+        "Basic supplementation"
+      ]
     },
     {
       "name": "MOG LIFE VIP",
@@ -134,7 +151,13 @@
       "investmentNotes": [],
       "bestFor": "Best for: Guys who want the highest level of attention and support across all the areas we work on.",
       "closing": "Available by application or invitation.",
-      "checkIns": "Twice weekly"
+      "checkIns": "Twice weekly",
+      "highlights": [
+        "Everything in Complete",
+        "Twice-weekly check-ins",
+        "Priority communication",
+        "Monthly strategy calls"
+      ]
     }
   ],
   "comparison": {
