@@ -529,7 +529,24 @@ describe('MOG LIFE LABS app', () => {
     for (const pkg of coachingCopy.packages) {
       const card = screen.getByRole('heading', { level: 3, name: pkg.name }).closest('article');
       expect(within(card).getByText(`Check-ins: ${pkg.checkIns}`)).toBeInTheDocument();
-      expect(within(card).getByRole('link', { name: /apply for coaching/i })).toHaveAttribute('href', '#coaching-apply');
+      if (pkg.name === 'MOG LIFE Complete') {
+        const buyNow = within(card).getByRole('link', { name: /^buy now$/i });
+        expect(buyNow).toHaveAttribute('href', 'https://square.link/u/WOC4oVRO');
+        expect(buyNow).toHaveAttribute('target', '_blank');
+        expect(buyNow).toHaveAttribute('rel', 'noopener noreferrer');
+        expect(
+          within(card).getByRole('link', { name: /let's chat first/i })
+        ).toHaveAttribute('href', '#coaching-apply');
+        expect(
+          within(card).queryByRole('link', { name: /apply for coaching/i })
+        ).not.toBeInTheDocument();
+      } else {
+        expect(within(card).getByRole('link', { name: /apply for coaching/i })).toHaveAttribute('href', '#coaching-apply');
+        expect(within(card).queryByRole('link', { name: /^buy now$/i })).not.toBeInTheDocument();
+        expect(
+          within(card).queryByRole('link', { name: /let's chat first/i })
+        ).not.toBeInTheDocument();
+      }
       for (const price of pkg.prices) {
         expect(within(card).getByText(price)).toBeInTheDocument();
       }
@@ -540,7 +557,11 @@ describe('MOG LIFE LABS app', () => {
       }
     }
     expect(screen.getByRole('heading', { level: 3, name: 'MOG LIFE Complete' }).closest('article')).toHaveClass('coaching-option--featured');
-    expect(screen.queryByRole('link', { name: /start coaching|pay now|buy now/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^buy now$/i })).toHaveAttribute(
+      'href',
+      'https://square.link/u/WOC4oVRO'
+    );
+    expect(screen.queryByRole('link', { name: /start coaching|pay now/i })).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/how serious are you/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/tell me a little about yourself and your goals/i)).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Your name')).toBeInTheDocument();

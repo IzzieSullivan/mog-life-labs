@@ -8,6 +8,7 @@ const ALLOWED_PROP_KEYS = new Set([
   'utm_source',
   'utm_medium',
   'utm_campaign',
+  'package',
 ]);
 
 function sanitizeProps(props) {

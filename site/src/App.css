@@ -1544,6 +1544,29 @@ p {
   color: var(--ml-ink);
 }
 
+.coaching-package__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.coaching-package__actions .btn {
+  min-height: 48px;
+}
+
+.coaching-package__footer .btn--secondary-outline {
+  background: transparent;
+  border: 1.5px solid #191A1A;
+  color: #191A1A;
+}
+
+.coaching-package__footer .btn--secondary-outline:hover {
+  background: #191A1A;
+  color: #F4F1EB;
+}
+
 .about-hero__grid,
 .about-backstory__grid {
   display: grid;
@@ -2089,6 +2112,10 @@ p {
   min-width: 240px;
 }
 
+.coaching-option--featured .coaching-package__actions .btn {
+  min-height: 48px;
+}
+
 .form-privacy-note,
 .amazon-disclosure-inline {
   font-size: 14px;
@@ -2243,6 +2270,14 @@ p {
   .coaching-option--featured .coaching-package__footer .btn {
     width: 100%;
     min-width: 0;
+  }
+
+  .coaching-package__actions {
+    gap: 10px;
+  }
+
+  .coaching-package__actions .btn {
+    width: 100%;
   }
 
   .home-proof__compare,

@@ -88,13 +88,39 @@ function PackageCard({ pkg }) {
       <footer className="coaching-package__footer">
         <BestFor text={pkg.bestFor} />
         {pkg.closing && <p className="coaching-package__closing">{pkg.closing}</p>}
-        <a
-          className="btn btn--primary"
-          href="#coaching-apply"
-          onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
-        >
-          Apply for coaching
-        </a>
+        {featured ? (
+          <div className="coaching-package__actions">
+            <a
+              className="btn btn--primary"
+              href="https://square.link/u/WOC4oVRO"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('coaching_buy_now_click', {
+                  path: '/coaching',
+                  package: 'complete',
+                })
+              }
+            >
+              Buy Now
+            </a>
+            <a
+              className="btn btn--secondary-outline"
+              href="#coaching-apply"
+              onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+            >
+              Let&apos;s chat first
+            </a>
+          </div>
+        ) : (
+          <a
+            className="btn btn--primary"
+            href="#coaching-apply"
+            onClick={() => trackEvent('coaching_cta_click', { path: '/coaching' })}
+          >
+            Apply for coaching
+          </a>
+        )}
       </footer>
     </article>
   );
