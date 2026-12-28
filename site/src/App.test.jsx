@@ -407,6 +407,21 @@ describe('MOG LIFE LABS app', () => {
     expect(
       screen.getByRole('link', { name: /shop versa gripps/i })
     ).toHaveAttribute('href', 'https://www.versagripps.com/');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /^tyr$/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/\$10 off your first order/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/enter your email in the popup/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/first-order referral offer\. programs and terms can change/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /shop tyr/i })
+    ).toHaveAttribute('href', 'https://oken.do/znjbujof');
     expect(screen.queryByText(/discount code is coming soon/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/mog pick/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/use your judgment/i)).not.toBeInTheDocument();

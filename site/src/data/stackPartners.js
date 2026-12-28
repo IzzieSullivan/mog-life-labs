@@ -46,6 +46,17 @@ export const STACK_PARTNERS = [
     featured: false,
   },
   {
+    id: 'tyr',
+    name: 'TYR',
+    body: 'Athletic and training gear. Use this referral, enter your email in the popup, and get a coupon for $10 off your first order. There is no static code.',
+    note: 'First-order referral offer. Programs and terms can change. Check TYR’s current terms before you order.',
+    action: 'Shop TYR',
+    href: 'https://oken.do/znjbujof',
+    paidLink: false,
+    referral: true,
+    featured: false,
+  },
+  {
     id: 'tesla',
     name: 'Tesla',
     title: 'The Cybertruck is part of the vibe. Obviously.',
