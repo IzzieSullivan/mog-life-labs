@@ -122,6 +122,13 @@ describe('responsive landing page', () => {
       cy.contains('h2', 'Tesla').should('be.visible');
       cy.contains('h2', 'Disguised Alpha').should('not.exist');
       cy.contains('h2', 'Versa Gripps').should('be.visible');
+      cy.contains('h2', 'TYR').should('be.visible');
+      cy.contains('$10 off your first order').should('be.visible');
+      cy.contains('a', 'Shop TYR').should(
+        'have.attr',
+        'href',
+        'https://oken.do/znjbujof'
+      );
       cy.contains('h2', 'REP Fitness').should('not.exist');
       cy.contains('button', 'Copy code').should('be.visible');
       cy.contains('As an Amazon Associate').should('be.visible');
