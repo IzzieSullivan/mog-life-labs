@@ -396,7 +396,41 @@ describe('POST /api/manual-download', () => {
     expect(emailPayload.htmlContent).toContain(
       'Download The Mog Life Manual (PDF)'
     );
+    expect(emailPayload.textContent).toContain('r2.cloudflarestorage.com');
     expect(emailCall[1].headers['api-key']).toBe('brevo-secret');
+  });
+
+  it('emails a stable site link when MANUAL_DOWNLOAD_TOKEN_SECRET is set', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ messageId: 'msg-1' }),
+    });
+    const res = await invoke(
+      createReq(),
+      {
+        ...TEST_ENV,
+        MANUAL_DOWNLOAD_TOKEN_SECRET: 'manual-download-secret',
+        BREVO_API_KEY: 'brevo-secret',
+        BREVO_SENDER_EMAIL: 'brian@moglifelabs.com',
+      },
+      fetchImpl
+    );
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.expiresIn).toBe(900);
+    expect(res.body.emailExpiresIn).toBeNull();
+    expect(res.body.downloadUrl).toContain('X-Amz-Expires=900');
+
+    const emailCall = fetchImpl.mock.calls.find(([url]) =>
+      String(url).endsWith('/v3/smtp/email')
+    );
+    expect(emailCall).toBeTruthy();
+    const emailPayload = JSON.parse(emailCall[1].body);
+    expect(emailPayload.textContent).toContain(
+      'http://localhost:5173/api/manual-file?t='
+    );
+    expect(emailPayload.textContent).not.toContain('X-Amz-Expires=');
+    expect(emailPayload.htmlContent).toContain('/api/manual-file?t=');
   });
 
   it('starts Brevo double opt-in only after an explicit marketing opt-in', async () => {
