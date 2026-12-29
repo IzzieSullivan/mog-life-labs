@@ -83,7 +83,7 @@ export default function Privacy() {
             <li>
               <strong>Cloudflare R2:</strong> Private hosting for{' '}
               <em>The Mog Life Manual</em> PDF using short-lived signed download
-              links (15 minutes on the page, 24 hours in email).
+              links (15 minutes on the page; emailed links do not expire).
             </li>
             <li>
               <strong>Vercel:</strong> Website hosting and infrastructure.

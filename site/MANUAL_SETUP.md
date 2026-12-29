@@ -1,6 +1,6 @@
 # Manual download setup
 
-The `/manual` page posts `{ email, marketingOptIn, source, website }` to `/api/manual-download`. The handler mints two Cloudflare R2 presigned GET URLs and can capture/send through Brevo.
+The `/manual` page posts `{ email, marketingOptIn, source, website }` to `/api/manual-download`. The handler mints a 15-minute Cloudflare R2 presigned GET URL for the on-page download. When `MANUAL_DOWNLOAD_TOKEN_SECRET` is set, the emailed link is a stable `/api/manual-file?t=<token>` URL that does not expire; that endpoint verifies the HMAC token and 302-redirects to a fresh short-lived R2 URL. If the secret is unset, email falls back to a 24-hour R2 presigned URL.
 
 ## Required server environment
 
@@ -16,7 +16,8 @@ Set these in Vercel. Do not prefix them with `VITE_`.
 | `R2_ENDPOINT` | Optional override. Defaults to `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com` |
 | `R2_DOWNLOAD_FILENAME` | Attachment filename, default `The-Mog-Life-Manual.pdf` |
 | `R2_SIGNED_URL_TTL_SECONDS` | Instant download TTL, default `900` (15 minutes) |
-| `R2_EMAIL_SIGNED_URL_TTL_SECONDS` | Emailed download TTL, default `86400` (24 hours), clamped to 60..604800 |
+| `R2_EMAIL_SIGNED_URL_TTL_SECONDS` | Fallback emailed download TTL when `MANUAL_DOWNLOAD_TOKEN_SECRET` is unset, default `86400` (24 hours), clamped to 60..604800 |
+| `MANUAL_DOWNLOAD_TOKEN_SECRET` | HMAC secret for never-expiring emailed download tokens. Add this in Vercel. Rotating it invalidates every previously emailed stable link. If unset, delivery falls back to the 24-hour R2 presigned URL |
 | `BREVO_API_KEY` | Brevo REST API key |
 | `BREVO_SENDER_EMAIL` | Confirmed sender address for the delivery email |
 | `BREVO_REPLY_TO` | Optional reply-to address |
@@ -49,7 +50,7 @@ After the email format check, the handler looks up the domain with Node `dns/pro
 
 ## Vercel Firewall
 
-Add a rate-limiting rule for `/api/manual-download` in Vercel Firewall. The handler also keeps a best-effort in-memory limit of 5 requests per IP per 10 minutes, but that memory is not shared across serverless instances.
+Add a rate-limiting rule for `/api/manual-download` in Vercel Firewall. The handler also keeps a best-effort in-memory limit of 5 requests per IP per 10 minutes, but that memory is not shared across serverless instances. Also rate-limit `/api/manual-file`, which mints a fresh short-lived R2 URL for each valid emailed token.
 
 ## Brevo delivery
 

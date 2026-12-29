@@ -1,5 +1,6 @@
 import dnsPromises from 'node:dns/promises';
 import { deliverManualLead } from './_lib/brevo.js';
+import { createManualStableEmailDownloadLink } from './_lib/manualEmailToken.js';
 import {
   createManualDownloadLink,
   createManualEmailDownloadLink,
@@ -344,7 +345,9 @@ export default async function handler(req, res, options = {}) {
   let emailed;
   try {
     instant = createManualDownloadLink(env);
-    emailed = createManualEmailDownloadLink(env);
+    emailed =
+      createManualStableEmailDownloadLink(env, { origin }) ||
+      createManualEmailDownloadLink(env);
   } catch (error) {
     if (error.code === 'R2_UNCONFIGURED') {
       return json(res, 503, {
